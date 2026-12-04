@@ -1,0 +1,406 @@
+<?xml version="1.0" encoding="utf-8"?>
+<annotations>
+  <version>1.1</version>
+  <meta>
+    <task>
+      <id>43</id>
+      <name>teamA_c04_ann3</name>
+      <size>20</size>
+      <mode>annotation</mode>
+      <overlap>0</overlap>
+      <bugtracker></bugtracker>
+      <created>2026-12-04 07:51:18.842347+00:00</created>
+      <updated>2026-12-04 09:02:19.708995+00:00</updated>
+      <subset>default</subset>
+      <start_frame>0</start_frame>
+      <stop_frame>19</stop_frame>
+      <frame_filter></frame_filter>
+      <segments>
+        <segment>
+          <id>41</id>
+          <start>0</start>
+          <stop>19</stop>
+          <url>http://localhost:8080/api/tasks/43/dataset/export/api/jobs/41</url>
+        </segment>
+      </segments>
+      <owner>
+        <username>levinhkhai</username>
+        <email>levinhkhai17092005@gmail.com</email>
+      </owner>
+      <assignee></assignee>
+      <labels>
+        <label>
+          <name>lane</name>
+          <color>#ffcc00</color>
+          <type>polyline</type>
+          <attributes>
+            <attribute>
+              <name>position</name>
+              <mutable>True</mutable>
+              <input_type>select</input_type>
+              <default_value>L1</default_value>
+              <values>L1
+R1
+L2
+R2
+other</values>
+            </attribute>
+            <attribute>
+              <name>style</name>
+              <mutable>False</mutable>
+              <input_type>select</input_type>
+              <default_value>solid</default_value>
+              <values>solid
+dashed</values>
+            </attribute>
+            <attribute>
+              <name>color</name>
+              <mutable>False</mutable>
+              <input_type>select</input_type>
+              <default_value>white</default_value>
+              <values>white
+yellow
+other</values>
+            </attribute>
+            <attribute>
+              <name>kind</name>
+              <mutable>False</mutable>
+              <input_type>select</input_type>
+              <default_value>single</default_value>
+              <values>single
+double</values>
+            </attribute>
+          </attributes>
+        </label>
+        <label>
+          <name>drivable</name>
+          <color>#33cc33</color>
+          <type>polygon</type>
+          <attributes>
+            <attribute>
+              <name>area_type</name>
+              <mutable>False</mutable>
+              <input_type>select</input_type>
+              <default_value>direct</default_value>
+              <values>direct
+alternative</values>
+            </attribute>
+          </attributes>
+        </label>
+        <label>
+          <name>traffic_light</name>
+          <color>#ff3333</color>
+          <type>rectangle</type>
+          <attributes>
+            <attribute>
+              <name>color</name>
+              <mutable>True</mutable>
+              <input_type>select</input_type>
+              <default_value>red</default_value>
+              <values>red
+yellow
+green
+off
+unknown</values>
+            </attribute>
+            <attribute>
+              <name>type</name>
+              <mutable>False</mutable>
+              <input_type>select</input_type>
+              <default_value>vehicle</default_value>
+              <values>vehicle
+pedestrian
+beacon</values>
+            </attribute>
+            <attribute>
+              <name>facing</name>
+              <mutable>False</mutable>
+              <input_type>select</input_type>
+              <default_value>front</default_value>
+              <values>front
+side
+back</values>
+            </attribute>
+          </attributes>
+        </label>
+        <label>
+          <name>traffic_sign</name>
+          <color>#3366ff</color>
+          <type>rectangle</type>
+          <attributes>
+            <attribute>
+              <name>group</name>
+              <mutable>False</mutable>
+              <input_type>select</input_type>
+              <default_value>prohibitory</default_value>
+              <values>prohibitory
+mandatory
+warning
+information
+supplementary
+other</values>
+            </attribute>
+            <attribute>
+              <name>facing</name>
+              <mutable>False</mutable>
+              <input_type>select</input_type>
+              <default_value>front</default_value>
+              <values>front
+side
+back</values>
+            </attribute>
+          </attributes>
+        </label>
+        <label>
+          <name>crosswalk</name>
+          <color>#00ccff</color>
+          <type>polygon</type>
+          <attributes>
+          </attributes>
+        </label>
+      </labels>
+    </task>
+    <dumped>2026-12-04 09:43:08.510909+00:00</dumped>
+  </meta>
+  <track id="0" label="drivable" source="manual">
+    <polygon frame="0" keyframe="1" outside="0" occluded="0" points="549.90,739.90;661.50,731.90;824.10,732.40;959.00,742.00;1000.60,743.70;890.90,704.20;723.40,659.90;658.60,615.90;643.70,616.30;608.90,655.80" z_order="0">
+      <attribute name="area_type">direct</attribute>
+    </polygon>
+    <polygon frame="1" keyframe="0" outside="0" occluded="0" points="549.90,739.90;661.50,731.90;824.10,732.40;959.00,742.00;1000.60,743.70;890.90,704.20;723.40,659.90;659.80,615.00;643.70,616.30;608.90,655.80" z_order="0">
+      <attribute name="area_type">direct</attribute>
+    </polygon>
+    <polygon frame="2" keyframe="0" outside="0" occluded="0" points="549.90,739.90;661.50,731.90;824.10,732.40;959.00,742.00;1000.60,743.70;890.90,704.20;723.40,659.90;661.00,614.10;643.70,616.30;608.90,655.80" z_order="0">
+      <attribute name="area_type">direct</attribute>
+    </polygon>
+    <polygon frame="3" keyframe="0" outside="0" occluded="0" points="549.90,739.90;661.50,731.90;824.10,732.40;959.00,742.00;1000.60,743.70;890.90,704.20;723.40,659.90;662.20,613.20;643.70,616.30;608.90,655.80" z_order="0">
+      <attribute name="area_type">direct</attribute>
+    </polygon>
+    <polygon frame="4" keyframe="1" outside="0" occluded="0" points="549.90,739.90;661.50,731.90;824.10,732.40;959.00,742.00;1000.60,743.70;890.90,704.20;723.40,659.90;663.40,612.30;643.70,616.30;608.90,655.80" z_order="0">
+      <attribute name="area_type">direct</attribute>
+    </polygon>
+    <polygon frame="5" keyframe="0" outside="0" occluded="0" points="549.90,739.90;661.50,731.90;824.10,732.40;959.00,742.00;997.80,741.60;858.00,700.00;731.10,658.50;664.50,609.45;657.10,609.20;647.25,611.20;608.90,655.80" z_order="0">
+      <attribute name="area_type">direct</attribute>
+    </polygon>
+    <polygon frame="6" keyframe="1" outside="0" occluded="0" points="549.90,739.90;661.50,731.90;824.10,732.40;959.00,742.00;995.00,739.50;825.10,695.80;738.80,657.10;665.60,606.60;650.80,606.10;608.90,655.80" z_order="0">
+      <attribute name="area_type">direct</attribute>
+    </polygon>
+    <polygon frame="7" keyframe="0" outside="0" occluded="0" points="549.90,739.90;661.50,731.90;824.10,732.40;959.00,742.00;997.80,741.60;848.90,702.80;740.90,653.60;666.05,605.50;651.65,605.00;608.90,655.80" z_order="0">
+      <attribute name="area_type">direct</attribute>
+    </polygon>
+    <polygon frame="8" keyframe="1" outside="0" occluded="0" points="549.90,739.90;661.50,731.90;824.10,732.40;959.00,742.00;1000.60,743.70;872.70,709.80;743.00,650.10;666.50,604.40;652.50,603.90;608.90,655.80" z_order="0">
+      <attribute name="area_type">direct</attribute>
+    </polygon>
+    <polygon frame="9" keyframe="0" outside="0" occluded="0" points="549.90,739.90;661.50,731.90;824.10,732.40;933.80,740.60;979.80,742.85;1000.60,743.70;874.10,710.50;743.50,651.35;666.95,603.30;652.50,603.90;608.90,655.80" z_order="0">
+      <attribute name="area_type">direct</attribute>
+    </polygon>
+    <polygon frame="10" keyframe="1" outside="0" occluded="0" points="549.90,739.90;661.50,731.90;824.10,732.40;908.60,739.20;1000.60,743.70;875.50,711.20;744.00,652.60;667.40,602.20;652.50,603.90;608.90,655.80" z_order="0">
+      <attribute name="area_type">direct</attribute>
+    </polygon>
+    <polygon frame="11" keyframe="0" outside="0" occluded="0" points="549.90,739.90;661.50,731.90;824.10,732.40;908.60,739.20;1000.60,743.70;875.50,711.20;744.00,652.60;665.95,601.35;653.65,601.00;608.90,655.80" z_order="0">
+      <attribute name="area_type">direct</attribute>
+    </polygon>
+    <polygon frame="12" keyframe="1" outside="0" occluded="0" points="549.90,739.90;661.50,731.90;824.10,732.40;908.60,739.20;1000.60,743.70;875.50,711.20;744.00,652.60;664.50,600.50;654.80,598.10;608.90,655.80" z_order="0">
+      <attribute name="area_type">direct</attribute>
+    </polygon>
+    <polygon frame="13" keyframe="0" outside="0" occluded="0" points="549.90,739.90;661.50,731.90;824.10,732.40;908.60,739.20;1000.60,743.70;875.50,711.20;744.00,652.60;664.50,600.50;654.63,598.51;608.90,655.80" z_order="0">
+      <attribute name="area_type">direct</attribute>
+    </polygon>
+    <polygon frame="14" keyframe="0" outside="0" occluded="0" points="549.90,739.90;661.50,731.90;824.10,732.40;908.60,739.20;1000.60,743.70;875.50,711.20;744.00,652.60;664.50,600.50;654.46,598.93;608.90,655.80" z_order="0">
+      <attribute name="area_type">direct</attribute>
+    </polygon>
+    <polygon frame="15" keyframe="0" outside="0" occluded="0" points="549.90,739.90;661.50,731.90;824.10,732.40;908.60,739.20;1000.60,743.70;875.50,711.20;744.00,652.60;664.50,600.50;654.29,599.34;608.90,655.80" z_order="0">
+      <attribute name="area_type">direct</attribute>
+    </polygon>
+    <polygon frame="16" keyframe="0" outside="0" occluded="0" points="549.90,739.90;661.50,731.90;824.10,732.40;908.60,739.20;1000.60,743.70;875.50,711.20;744.00,652.60;664.50,600.50;654.11,599.76;608.90,655.80" z_order="0">
+      <attribute name="area_type">direct</attribute>
+    </polygon>
+    <polygon frame="17" keyframe="0" outside="0" occluded="0" points="549.90,739.90;661.50,731.90;824.10,732.40;908.60,739.20;1000.60,743.70;875.50,711.20;744.00,652.60;664.50,600.50;653.94,600.17;608.90,655.80" z_order="0">
+      <attribute name="area_type">direct</attribute>
+    </polygon>
+    <polygon frame="18" keyframe="0" outside="0" occluded="0" points="549.90,739.90;661.50,731.90;824.10,732.40;908.60,739.20;1000.60,743.70;875.50,711.20;744.00,652.60;664.50,600.50;653.77,600.59;608.90,655.80" z_order="0">
+      <attribute name="area_type">direct</attribute>
+    </polygon>
+    <polygon frame="19" keyframe="1" outside="0" occluded="0" points="549.90,739.90;661.50,731.90;824.10,732.40;908.60,739.20;1000.60,743.70;875.50,711.20;744.00,652.60;664.50,600.50;653.60,601.00;608.90,655.80" z_order="0">
+      <attribute name="area_type">direct</attribute>
+    </polygon>
+  </track>
+  <track id="1" label="traffic_light" source="manual">
+    <box frame="0" keyframe="1" outside="0" occluded="0" xtl="626.92" ytl="478.40" xbr="640.69" ybr="490.55" z_order="0">
+      <attribute name="color">off</attribute>
+      <attribute name="type">vehicle</attribute>
+      <attribute name="facing">back</attribute>
+    </box>
+    <box frame="1" keyframe="0" outside="0" occluded="0" xtl="627.44" ytl="471.23" xbr="641.21" ybr="483.38" z_order="0">
+      <attribute name="color">off</attribute>
+      <attribute name="type">vehicle</attribute>
+      <attribute name="facing">back</attribute>
+    </box>
+    <box frame="2" keyframe="1" outside="0" occluded="0" xtl="627.97" ytl="464.05" xbr="641.74" ybr="476.20" z_order="0">
+      <attribute name="color">off</attribute>
+      <attribute name="type">vehicle</attribute>
+      <attribute name="facing">back</attribute>
+    </box>
+    <box frame="3" keyframe="0" outside="0" occluded="0" xtl="628.49" ytl="452.85" xbr="642.26" ybr="465.00" z_order="0">
+      <attribute name="color">off</attribute>
+      <attribute name="type">vehicle</attribute>
+      <attribute name="facing">back</attribute>
+    </box>
+    <box frame="4" keyframe="1" outside="0" occluded="0" xtl="629.02" ytl="441.65" xbr="642.79" ybr="453.80" z_order="0">
+      <attribute name="color">off</attribute>
+      <attribute name="type">vehicle</attribute>
+      <attribute name="facing">back</attribute>
+    </box>
+    <box frame="5" keyframe="0" outside="0" occluded="0" xtl="627.79" ytl="425.73" xbr="643.29" ybr="439.65" z_order="0">
+      <attribute name="color">off</attribute>
+      <attribute name="type">vehicle</attribute>
+      <attribute name="facing">back</attribute>
+    </box>
+    <box frame="6" keyframe="1" outside="0" occluded="0" xtl="626.57" ytl="409.80" xbr="643.80" ybr="425.50" z_order="0">
+      <attribute name="color">off</attribute>
+      <attribute name="type">vehicle</attribute>
+      <attribute name="facing">back</attribute>
+    </box>
+    <box frame="7" keyframe="0" outside="0" occluded="0" xtl="625.52" ytl="389.32" xbr="643.60" ybr="407.45" z_order="0">
+      <attribute name="color">off</attribute>
+      <attribute name="type">vehicle</attribute>
+      <attribute name="facing">back</attribute>
+    </box>
+    <box frame="8" keyframe="1" outside="0" occluded="0" xtl="624.46" ytl="368.85" xbr="643.40" ybr="389.40" z_order="0">
+      <attribute name="color">off</attribute>
+      <attribute name="type">vehicle</attribute>
+      <attribute name="facing">back</attribute>
+    </box>
+    <box frame="9" keyframe="0" outside="0" occluded="0" xtl="621.49" ytl="340.15" xbr="641.85" ybr="365.05" z_order="0">
+      <attribute name="color">off</attribute>
+      <attribute name="type">vehicle</attribute>
+      <attribute name="facing">back</attribute>
+    </box>
+    <box frame="10" keyframe="1" outside="0" occluded="0" xtl="618.51" ytl="311.44" xbr="640.30" ybr="340.70" z_order="0">
+      <attribute name="color">off</attribute>
+      <attribute name="type">vehicle</attribute>
+      <attribute name="facing">back</attribute>
+    </box>
+    <box frame="11" keyframe="0" outside="0" occluded="0" xtl="613.46" ytl="272.66" xbr="639.75" ybr="305.85" z_order="0">
+      <attribute name="color">off</attribute>
+      <attribute name="type">vehicle</attribute>
+      <attribute name="facing">back</attribute>
+    </box>
+    <box frame="12" keyframe="1" outside="0" occluded="0" xtl="608.40" ytl="233.87" xbr="639.20" ybr="271.00" z_order="0">
+      <attribute name="color">off</attribute>
+      <attribute name="type">vehicle</attribute>
+      <attribute name="facing">back</attribute>
+    </box>
+    <box frame="13" keyframe="0" outside="0" occluded="0" xtl="603.07" ytl="177.69" xbr="636.47" ybr="220.56" z_order="0">
+      <attribute name="color">off</attribute>
+      <attribute name="type">vehicle</attribute>
+      <attribute name="facing">back</attribute>
+    </box>
+    <box frame="14" keyframe="1" outside="0" occluded="0" xtl="597.73" ytl="121.51" xbr="633.74" ybr="170.12" z_order="0">
+      <attribute name="color">off</attribute>
+      <attribute name="type">vehicle</attribute>
+      <attribute name="facing">back</attribute>
+    </box>
+    <box frame="15" keyframe="0" outside="0" occluded="0" xtl="597.73" ytl="121.51" xbr="633.74" ybr="170.12" z_order="0">
+      <attribute name="color">off</attribute>
+      <attribute name="type">vehicle</attribute>
+      <attribute name="facing">back</attribute>
+    </box>
+    <box frame="16" keyframe="1" outside="1" occluded="0" xtl="597.73" ytl="121.51" xbr="633.74" ybr="170.12" z_order="0">
+      <attribute name="color">off</attribute>
+      <attribute name="type">vehicle</attribute>
+      <attribute name="facing">back</attribute>
+    </box>
+  </track>
+  <track id="2" label="traffic_light" source="manual">
+    <box frame="0" keyframe="1" outside="0" occluded="0" xtl="592.13" ytl="480.43" xbr="602.21" ybr="495.41" z_order="0">
+      <attribute name="color">off</attribute>
+      <attribute name="facing">front</attribute>
+      <attribute name="type">vehicle</attribute>
+    </box>
+    <box frame="1" keyframe="0" outside="0" occluded="0" xtl="590.20" ytl="473.08" xbr="601.01" ybr="488.06" z_order="0">
+      <attribute name="color">off</attribute>
+      <attribute name="facing">front</attribute>
+      <attribute name="type">vehicle</attribute>
+    </box>
+    <box frame="2" keyframe="1" outside="0" occluded="0" xtl="588.28" ytl="465.73" xbr="599.80" ybr="480.70" z_order="0">
+      <attribute name="color">off</attribute>
+      <attribute name="facing">front</attribute>
+      <attribute name="type">vehicle</attribute>
+    </box>
+    <box frame="3" keyframe="0" outside="0" occluded="0" xtl="586.00" ytl="454.70" xbr="598.40" ybr="471.75" z_order="0">
+      <attribute name="color">off</attribute>
+      <attribute name="facing">front</attribute>
+      <attribute name="type">vehicle</attribute>
+    </box>
+    <box frame="4" keyframe="1" outside="0" occluded="0" xtl="583.73" ytl="443.68" xbr="597.00" ybr="462.80" z_order="0">
+      <attribute name="color">off</attribute>
+      <attribute name="facing">front</attribute>
+      <attribute name="type">vehicle</attribute>
+    </box>
+    <box frame="5" keyframe="0" outside="0" occluded="0" xtl="578.83" ytl="427.58" xbr="593.85" ybr="447.90" z_order="0">
+      <attribute name="color">off</attribute>
+      <attribute name="facing">front</attribute>
+      <attribute name="type">vehicle</attribute>
+    </box>
+    <box frame="6" keyframe="1" outside="0" occluded="0" xtl="573.93" ytl="411.47" xbr="590.70" ybr="433.00" z_order="0">
+      <attribute name="color">off</attribute>
+      <attribute name="facing">front</attribute>
+      <attribute name="type">vehicle</attribute>
+    </box>
+    <box frame="7" keyframe="0" outside="0" occluded="0" xtl="569.55" ytl="394.67" xbr="586.32" ybr="416.20" z_order="0">
+      <attribute name="color">off</attribute>
+      <attribute name="facing">front</attribute>
+      <attribute name="type">vehicle</attribute>
+    </box>
+    <box frame="8" keyframe="1" outside="0" occluded="0" xtl="565.17" ytl="377.87" xbr="581.95" ybr="399.40" z_order="0">
+      <attribute name="color">off</attribute>
+      <attribute name="facing">front</attribute>
+      <attribute name="type">vehicle</attribute>
+    </box>
+    <box frame="9" keyframe="0" outside="0" occluded="0" xtl="556.07" ytl="352.32" xbr="574.95" ybr="376.62" z_order="0">
+      <attribute name="color">off</attribute>
+      <attribute name="facing">front</attribute>
+      <attribute name="type">vehicle</attribute>
+    </box>
+    <box frame="10" keyframe="1" outside="0" occluded="0" xtl="546.97" ytl="326.77" xbr="567.95" ybr="353.85" z_order="0">
+      <attribute name="color">off</attribute>
+      <attribute name="facing">front</attribute>
+      <attribute name="type">vehicle</attribute>
+    </box>
+    <box frame="11" keyframe="0" outside="0" occluded="0" xtl="533.48" ytl="287.42" xbr="558.38" ybr="322.37" z_order="0">
+      <attribute name="color">off</attribute>
+      <attribute name="facing">front</attribute>
+      <attribute name="type">vehicle</attribute>
+    </box>
+    <box frame="12" keyframe="1" outside="0" occluded="0" xtl="519.99" ytl="248.07" xbr="548.80" ybr="290.90" z_order="0">
+      <attribute name="color">off</attribute>
+      <attribute name="facing">front</attribute>
+      <attribute name="type">vehicle</attribute>
+    </box>
+    <box frame="13" keyframe="0" outside="0" occluded="0" xtl="505.36" ytl="203.13" xbr="535.72" ybr="245.96" z_order="0">
+      <attribute name="color">off</attribute>
+      <attribute name="facing">front</attribute>
+      <attribute name="type">vehicle</attribute>
+    </box>
+    <box frame="14" keyframe="1" outside="0" occluded="0" xtl="490.73" ytl="158.18" xbr="522.64" ybr="201.01" z_order="0">
+      <attribute name="color">off</attribute>
+      <attribute name="facing">front</attribute>
+      <attribute name="type">vehicle</attribute>
+    </box>
+    <box frame="15" keyframe="0" outside="0" occluded="0" xtl="461.63" ytl="91.29" xbr="497.28" ybr="134.12" z_order="0">
+      <attribute name="color">off</attribute>
+      <attribute name="facing">front</attribute>
+      <attribute name="type">vehicle</attribute>
+    </box>
+    <box frame="16" keyframe="1" outside="0" occluded="0" xtl="432.53" ytl="24.40" xbr="471.92" ybr="67.23" z_order="0">
+      <attribute name="color">off</attribute>
+      <attribute name="facing">front</attribute>
+      <attribute name="type">vehicle</attribute>
+    </box>
+    <box frame="17" keyframe="1" outside="1" occluded="0" xtl="432.53" ytl="24.40" xbr="471.92" ybr="67.23" z_order="0">
+      <attribute name="color">off</attribute>
+      <attribute name="facing">front</attribute>
+      <attribute name="type">vehicle</attribute>
+    </box>
+  </track>
+</annotations>
