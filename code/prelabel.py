@@ -3,9 +3,9 @@
 để "Upload annotations" vào task CVAT (local hoặc của lớp).
 
 Model (đúng gợi ý của đề, chạy được trên CPU / Mac M-series):
-  - Đèn, biển : YOLO của Ultralytics
-        * yolov8n-oiv7.pt (Open Images V7: có lớp "Traffic light", "Traffic sign", "Stop sign")
-        * nếu không tải được -> yolo11n.pt (COCO: "traffic light", "stop sign")
+  - Đèn : YOLO11s (COCO, lớp "traffic light")            -- chạy ở 1280 px để thấy đèn nhỏ
+  - Biển: YOLOv8s-OIV7 (Open Images V7, "Traffic sign", "Stop sign")
+        không tải được -> tự lùi về yolov8n-oiv7.pt / yolo11n.pt
         Track ID qua các frame bằng ByteTrack có sẵn trong Ultralytics.
         traffic_light.color: đoán bằng màu HSV của vùng sáng nhất trong hộp.
         traffic_sign.group : đoán theo màu chủ đạo (đỏ -> prohibitory, xanh dương -> mandatory,
@@ -42,6 +42,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from lab20 import cvat_io  # noqa: E402
 from lab20.config import ROOT, load_config  # noqa: E402
 from lab20.cvat_io import Annotation, Shape, Track  # noqa: E402
+from lab20.geometry import line_distance  # noqa: E402
 
 try:
     import cv2
@@ -108,55 +109,65 @@ def box_shape(f, x1, y1, x2, y2, attrs):
 
 
 # ---------------------------------------------------------------- đèn + biển (YOLO + ByteTrack)
-def detect_lights_signs(frames, ann, yolo_name, device, conf):
+def _open_yolo(names_try):
     from ultralytics import YOLO
-    tried = [yolo_name] + ([] if yolo_name == "yolo11n.pt" else ["yolo11n.pt"])
-    model = None
-    for name in tried:
+    for name in names_try:
         try:
-            model = YOLO(name)
-            break
-        except Exception as e:  # không tải được trọng số
+            return YOLO(name), name
+        except Exception as e:
             print(f"  ! không mở được {name}: {e}")
-    if model is None:
-        print("  ! bỏ qua đèn/biển: không có model YOLO")
-        return
-    names = {k: v.lower() for k, v in model.names.items()}
-    wanted = [k for k, v in names.items() if v in LIGHT_NAMES | SIGN_NAMES]
-    print(f"  YOLO: {Path(model.ckpt_path or yolo_name).name} · lớp dùng: {[names[k] for k in wanted]}")
-    next_id = 1000
-    idmap = {}
+    return None, None
+
+
+def detect_lights_signs(frames, ann, light_model, sign_model, device, conf, imgsz, sign_conf=0.1, min_frames=3):
+    """Đèn: YOLO COCO (lớp traffic light rất tốt). Biển: YOLO Open Images V7 (có lớp Traffic sign).
+    Chạy ở imgsz=1280 (ảnh gốc) để không mất đèn/biển nhỏ."""
+    jobs = [("traffic_light", [light_model, "yolo11n.pt"], LIGHT_NAMES, "L"),
+            ("traffic_sign", [sign_model, "yolov8n-oiv7.pt", "yolo11n.pt"], SIGN_NAMES, "S")]
     n_raw = {"traffic_light": 0, "traffic_sign": 0}
-    for f, path in enumerate(frames):
-        img = cv2.imread(str(path))
-        res = model.track(img, persist=True, classes=wanted, conf=conf, device=device, verbose=False,
-                          tracker="bytetrack.yaml")[0]
-        if res.boxes is None:
+    imgs = [cv2.imread(str(p)) for p in frames]
+    for label, tries, wanted_names, prefix in jobs:
+        model, used = _open_yolo(tries)
+        if model is None:
+            print(f"  ! bỏ qua {label}: không có model YOLO")
             continue
-        for b in res.boxes:
-            x1, y1, x2, y2 = [float(v) for v in b.xyxy[0].tolist()]
-            if y2 - y1 < MIN_BOX_H:
+        names = {k: v.lower() for k, v in model.names.items()}
+        wanted = [k for k, v in names.items() if v in wanted_names]
+        if not wanted:
+            print(f"  ! {used} không có lớp {wanted_names}")
+            continue
+        print(f"  YOLO {label}: {used} · lớp {[names[k] for k in wanted]} · imgsz={imgsz}")
+        next_id = 100000
+        for f, img in enumerate(imgs):
+            res = model.track(img, persist=True, classes=wanted, conf=sign_conf if label == "traffic_sign" else conf,
+                              imgsz=imgsz, device=device,
+                              verbose=False, tracker="bytetrack.yaml")[0]
+            if res.boxes is None:
                 continue
-            cls = names[int(b.cls)]
-            tid = int(b.id) if b.id is not None else None
-            if tid is None:
-                tid = next_id
-                next_id += 1
-            label = "traffic_light" if cls in LIGHT_NAMES else "traffic_sign"
-            n_raw[label] += 1
-            key = (label, tid)
-            if key not in idmap:
-                idmap[key] = f"{'L' if label == 'traffic_light' else 'S'}{tid}"
-            track_id = idmap[key]
-            crop = img[int(max(0, y1)):int(y2), int(max(0, x1)):int(x2)]
-            if label == "traffic_light":
-                attrs = {"color": light_color(crop), "type": "vehicle", "facing": "front"}
-            else:
-                attrs = {"group": sign_group(crop), "facing": "front"}
-            t = ann.tracks.setdefault(track_id, Track(track_id, label, "box"))
-            t.shapes[f] = box_shape(f, x1, y1, x2, y2, attrs)
-    print(f"  YOLO phát hiện (cộng 20 frame, conf>={conf}): đèn {n_raw['traffic_light']}, biển {n_raw['traffic_sign']}"
+            for b in res.boxes:
+                x1, y1, x2, y2 = [float(v) for v in b.xyxy[0].tolist()]
+                if y2 - y1 < MIN_BOX_H:
+                    continue
+                n_raw[label] += 1
+                if b.id is not None:
+                    tid = int(b.id)
+                else:
+                    tid = next_id
+                    next_id += 1
+                track_id = f"{prefix}{tid}"
+                crop = img[int(max(0, y1)):int(y2), int(max(0, x1)):int(x2)]
+                if label == "traffic_light":
+                    attrs = {"color": light_color(crop), "type": "vehicle", "facing": "front"}
+                else:
+                    attrs = {"group": sign_group(crop), "facing": "front"}
+                t = ann.tracks.setdefault(track_id, Track(track_id, label, "box"))
+                t.shapes[f] = box_shape(f, x1, y1, x2, y2, attrs)
+    print(f"  YOLO phát hiện (cộng {len(frames)} frame, conf>={conf}): đèn {n_raw['traffic_light']}, biển {n_raw['traffic_sign']}"
           + ("  -> ít quá? thử --conf 0.15" if sum(n_raw.values()) == 0 else ""))
+    # bỏ hộp chỉ xuất hiện < min_frames frame (thường là nhiễu: băng rôn đỏ, đèn xe...)
+    for k in [k for k, t in ann.tracks.items() if t.label in ("traffic_light", "traffic_sign")
+              and len(t.shapes) < min_frames]:
+        del ann.tracks[k]
     # biển: group cố định cả track -> lấy giá trị xuất hiện nhiều nhất
     for t in ann.tracks.values():
         if t.label == "traffic_sign":
@@ -237,7 +248,7 @@ def drivable_polygon(da):
     return [(float(x), float(y)) for x, y in ap] if len(ap) >= 3 else None
 
 
-def lane_lines(ll, img, min_rows=25):
+def lane_lines(ll, img, min_rows=40):
     """Tách mask vạch thành từng vạch, mỗi vạch -> polyline gần->xa + thuộc tính."""
     H, W = ll.shape
     k = cv2.getStructuringElement(cv2.MORPH_RECT, (5, 15))
@@ -279,7 +290,7 @@ def lane_lines(ll, img, min_rows=25):
         comp = np.isin(lab, members)
         ys_all = np.where(comp.any(axis=1))[0]
         y, h = int(ys_all.min()), int(ys_all.max() - ys_all.min() + 1)
-        if h < min_rows or comp.sum() < 150:
+        if h < min_rows or comp.sum() < 300:
             continue
         pts = []
         for yy in range(y + h - 1, y - 1, -max(4, h // 12)):  # từ dưới (gần xe) lên trên
@@ -308,7 +319,7 @@ def lane_lines(ll, img, min_rows=25):
     return out
 
 
-def detect_lanes_drivable(frames, ann, device, max_gap=5, match_px=60):
+def detect_lanes_drivable(frames, ann, device, max_gap=5, match_px=40, min_frames=4):
     model = load_yolop(device)
     print("  YOLOP: hustvl/yolop (BDD100K) · drivable + lane")
     lane_tracks = []  # [{id, last_frame, bottom_x}]
@@ -328,15 +339,15 @@ def detect_lanes_drivable(frames, ann, device, max_gap=5, match_px=60):
             for lt in lane_tracks:
                 if lt["id"] in used or f - lt["last"] > max_gap:
                     continue
-                d = abs(lt["bx"] - l["bottom_x"])
+                d = line_distance(lt["pts"], l["points"])  # so cả hình dạng vạch, không chỉ chân vạch
                 if d < bd:
                     best, bd = lt, d
             if best is None:
-                best = {"id": f"V{next_id}", "last": f, "bx": l["bottom_x"]}
+                best = {"id": f"V{next_id}", "last": f, "pts": l["points"]}
                 next_id += 1
                 lane_tracks.append(best)
             used.add(best["id"])
-            best["last"], best["bx"] = f, l["bottom_x"]
+            best["last"], best["pts"] = f, l["points"]
             t = ann.tracks.setdefault(best["id"], Track(best["id"], "lane", "polyline"))
             xs, ys = [p[0] for p in l["points"]], [p[1] for p in l["points"]]
             t.shapes[f] = Shape(f, "polyline", l["points"],
@@ -345,6 +356,11 @@ def detect_lanes_drivable(frames, ann, device, max_gap=5, match_px=60):
                                 bbox=(min(xs), min(ys), max(xs), max(ys)))
     if drv.shapes:
         ann.tracks["D1"] = drv
+    # bỏ vạch chỉ sống < min_frames frame (nhiễu, mẩu vụn) -> người đỡ phải xoá
+    short = [k for k, t in ann.tracks.items() if t.label == "lane" and len(t.shapes) < min_frames]
+    for k in short:
+        del ann.tracks[k]
+    lane_tracks = [lt for lt in lane_tracks if lt["id"] not in short]
     print(f"  YOLOP: drivable ở {len(drv.shapes)}/{len(frames)} frame · {len(lane_tracks)} track vạch")
     # style/color/kind cố định theo track -> lấy giá trị nhiều nhất
     for t in ann.tracks.values():
@@ -372,8 +388,11 @@ def main():
     ap.add_argument("--clip", required=True, help="mã clip, vd c03")
     ap.add_argument("--frames", help="thư mục ảnh (mặc định frames/<clip>)")
     ap.add_argument("--out", help="file ra (mặc định cvat_export/<team>_<clip>_prelabel.xml)")
-    ap.add_argument("--yolo", default="yolov8n-oiv7.pt", help="model YOLO cho đèn/biển")
-    ap.add_argument("--conf", type=float, default=0.25)
+    ap.add_argument("--light-model", default="yolo11s.pt", help="YOLO cho đèn (COCO)")
+    ap.add_argument("--sign-model", default="yolov8s-oiv7.pt", help="YOLO cho biển (Open Images V7)")
+    ap.add_argument("--conf", type=float, default=0.2, help="ngưỡng tin cậy cho đèn")
+    ap.add_argument("--sign-conf", type=float, default=0.1, help="ngưỡng cho biển (model kém với biển VN nên để thấp)")
+    ap.add_argument("--imgsz", type=int, default=1280, help="kích thước ảnh đưa vào YOLO (giữ 1280 để thấy đèn/biển nhỏ)")
     ap.add_argument("--device", default="auto", help="auto / cpu / mps / cuda")
     ap.add_argument("--no-lane", action="store_true", help="bỏ YOLOP (vạch làn, vùng xe chạy)")
     ap.add_argument("--no-light-sign", action="store_true", help="bỏ YOLO (đèn, biển)")
@@ -392,7 +411,7 @@ def main():
 
     ann = Annotation(path="", width=w, height=h, n_frames=len(frames))
     if not a.no_light_sign:
-        detect_lights_signs(frames, ann, a.yolo, device, a.conf)
+        detect_lights_signs(frames, ann, a.light_model, a.sign_model, device, a.conf, a.imgsz, a.sign_conf)
     if not a.no_lane:
         try:
             detect_lanes_drivable(frames, ann, device)

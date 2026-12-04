@@ -6,7 +6,7 @@ Nhóm tự thu thập **10 video giao thông Việt Nam** quay từ camera trên
 
 > 🧑‍💻 **Lớp không cung cấp sẵn script** — nhóm tự viết code (Python + ffmpeg) và nộp trong thư mục **`code/`**. Được dùng trợ lý AI, nhưng nhóm phải giải thích được code tính số liệu thế nào: xem [`docs/giai_thich_code.md`](docs/giai_thich_code.md) và chạy `make handcheck` (ví dụ tính tay) trước khi chạy dữ liệu thật.
 
-> 🔒 **Dữ liệu không nằm trong repo.** `raw/` (video) và `frames/` (ảnh) đã có trong `.gitignore`. Theo đề, dữ liệu chỉ lưu trong thư mục Drive của lớp, không đăng công khai. Repo chỉ chứa script, guideline, file nhãn CVAT (XML) và báo cáo.
+> 🔒 **Dữ liệu không nằm trong repo.** `raw/` (video) và `frames/` (ảnh) đã có trong `.gitignore`. Dữ liệu chỉ chuyền nội bộ qua Drive nhóm, không đăng công khai. Nộp bài = link repo này. Repo chỉ chứa script, guideline, file nhãn CVAT (XML) và báo cáo.
 
 ---
 
@@ -66,7 +66,7 @@ Sửa `team.json` → `"team": "<tên nhóm>"` (dùng cho tên file `<team>_c01_
 ├── sources.csv                # nguồn + giấy phép từng clip (bắt buộc trước khi gán)
 ├── raw/                       # video gốc v01.mp4 … (KHÔNG commit)
 ├── frames/cXX/                # 20 frame mỗi clip (KHÔNG commit)
-├── contact/, contact_sheet.jpg# ảnh ghép xem nhanh (KHÔNG commit, nộp lên Drive)
+├── contact/, contact_sheet.jpg# ảnh ghép xem nhanh (KHÔNG commit)
 ├── guideline/
 │   ├── guideline_v0.md        # → xuất guideline_v0.pdf
 │   ├── guideline_v1.md        # → xuất guideline_v1.pdf
@@ -170,9 +170,9 @@ Không có `make` (Windows): chạy trực tiếp các lệnh `python3 code/...`
 
 **Quyền riêng tư:** ảnh đưa vào slide/form/bảng chung phải làm mờ biển số, mặt người, che toạ độ GPS.
 
-## 8. Checklist nộp (thư mục Drive nhóm)
+## 8. Checklist nộp (link repo GitHub — tất cả đã merge vào `main`)
 
-- [ ] `sources.csv`, `contact_sheet.jpg`, `frames/` (10 × 20) — *không gửi video gốc qua email*
+- [ ] `sources.csv` — *ảnh/video KHÔNG lên repo*
 - [ ] `guideline_v0.pdf`, `guideline_v1.pdf`, `changelog.md`
 - [ ] `cvat_export/` (mỗi clip 1 file; overlap mỗi người 1 file + team-gold)
 - [ ] `iaa_report.md` (v0 và v1)
