@@ -310,7 +310,7 @@ back</values>
       <attribute name="kind">single</attribute>
     </polyline>
     <polyline frame="9" keyframe="1" outside="0" occluded="0" points="471.00,694.00;456.57,690.00;447.67,686.00;462.39,682.00;468.50,678.00;476.00,674.00;481.00,670.00;488.50,666.00;496.00,662.00;497.50,658.00" z_order="0">
-      <attribute name="position">L2</attribute>
+      <attribute name="position">L1</attribute>
       <attribute name="style">solid</attribute>
       <attribute name="color">white</attribute>
       <attribute name="kind">single</attribute>
