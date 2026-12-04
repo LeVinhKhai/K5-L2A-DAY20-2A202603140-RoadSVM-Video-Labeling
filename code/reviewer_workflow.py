@@ -11,13 +11,13 @@ import csv
 import random
 import re
 import sys
-from collections import Counter
+from collections import Counter, defaultdict
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "code"))
 from lab20 import cvat_io  # noqa: E402
-from lab20.geometry import greedy_match  # noqa: E402
+from lab20.geometry import greedy_match, similarity  # noqa: E402
 
 
 def clip_id(path):
@@ -25,8 +25,86 @@ def clip_id(path):
     return m.group(1) if m else Path(path).stem
 
 
+def source_role(path):
+    """Separate candidates, annotator exports, gold, and backups by filename."""
+    stem = Path(path).stem.lower()
+    if "backup" in stem or "bak" in stem:
+        return "backup"
+    if "gold" in stem:
+        return "gold"
+    if "prelabel" in stem or "candidate" in stem:
+        return "ai_generated"
+    if re.search(r"_(ann|annotator)[a-z0-9-]*$", stem):
+        return "annotator_export_unverified"
+    return "unknown"
+
+
 def read_annotations(paths):
-    return [(Path(p), cvat_io.load(p)) for p in paths]
+    paths = [Path(p) for p in paths]
+    clips = {clip_id(p) for p in paths}
+    if len(clips) != 1:
+        raise SystemExit(f"Refusing cross-clip comparison: {sorted(clips)}")
+    roles = {source_role(p) for p in paths}
+    if len(roles) != 1 or "unknown" in roles or "backup" in roles or "gold" in roles or "ai_generated" in roles:
+        raise SystemExit(f"Compare only like-for-like annotator exports; source roles={sorted(roles)}")
+    loaded = [(p, cvat_io.load(p)) for p in paths]
+    sizes = {(a.n_frames, a.width, a.height) for _, a in loaded}
+    if len(sizes) != 1:
+        raise SystemExit(f"Inconsistent frame indexing or image dimensions: {sorted(sizes)}")
+    for path, ann in loaded:
+        validate_annotation(path, ann)
+    return loaded
+
+
+def _segments_intersect(a, b, c, d):
+    def orient(p, q, r):
+        return (q[0]-p[0])*(r[1]-p[1])-(q[1]-p[1])*(r[0]-p[0])
+    o1, o2, o3, o4 = orient(a,b,c), orient(a,b,d), orient(c,d,a), orient(c,d,b)
+    return o1 * o2 < 0 and o3 * o4 < 0
+
+
+def validate_annotation(path, ann):
+    errors = []
+    known_labels = {"lane", "drivable", "traffic_light", "traffic_sign", "crosswalk",
+                    "road_curb", "stop_line", "road_arrow", "road_text"}
+    for track in ann.tracks.values():
+        if track.label not in known_labels:
+            errors.append(f"track {track.id}: unknown label {track.label}")
+        for frame, shape in track.shapes.items():
+            if not (0 <= frame < ann.n_frames):
+                errors.append(f"track {track.id}: frame {frame} outside [0,{ann.n_frames})")
+            if len(shape.points) < (3 if shape.kind == "polygon" else 2):
+                errors.append(f"track {track.id} frame {frame}: too few points")
+            for x, y in shape.points:
+                if not (0 <= x <= ann.width and 0 <= y <= ann.height):
+                    errors.append(f"track {track.id} frame {frame}: point outside image ({x:.1f},{y:.1f})")
+            if track.label == "lane":
+                allowed = {"position": {"L1", "R1", "L2", "R2", "other"},
+                           "style": {"solid", "dashed"}, "color": {"white", "yellow", "other"},
+                           "kind": {"single", "double"}}
+                for name, values in allowed.items():
+                    if shape.attrs.get(name) not in values:
+                        errors.append(f"track {track.id} frame {frame}: invalid lane {name}={shape.attrs.get(name)!r}")
+            elif track.label == "drivable" and shape.attrs.get("area_type") not in {"direct", "alternative"}:
+                errors.append(f"track {track.id} frame {frame}: invalid area_type")
+            if track.label == "traffic_light":
+                allowed = {"color": {"red", "yellow", "green", "off", "unknown"},
+                           "type": {"vehicle", "pedestrian", "beacon"},
+                           "facing": {"front", "side", "back"}}
+                for name, values in allowed.items():
+                    if shape.attrs.get(name) not in values:
+                        errors.append(f"track {track.id} frame {frame}: invalid traffic_light {name}")
+            if track.label == "traffic_sign":
+                if shape.attrs.get("group") not in {"prohibitory", "mandatory", "warning", "information", "supplementary", "other"} or shape.attrs.get("facing") not in {"front", "side", "back"}:
+                    errors.append(f"track {track.id} frame {frame}: invalid traffic_sign attributes")
+            if shape.kind == "polygon" and len(shape.points) >= 3:
+                edges = list(zip(shape.points, shape.points[1:] + shape.points[:1]))
+                n = len(edges)
+                if any(_segments_intersect(a,b,c,d) for i,(a,b) in enumerate(edges)
+                       for j,(c,d) in enumerate(edges) if abs(i-j) > 1 and not (i == 0 and j == n-1)):
+                    errors.append(f"track {track.id} frame {frame}: self-intersecting polygon")
+    if errors:
+        raise SystemExit(f"Invalid annotation {Path(path).name}: " + "; ".join(errors[:12]))
 
 
 def pair_frame(ann_a, ann_b, frame):
@@ -50,7 +128,12 @@ def pair_frame(ann_a, ann_b, frame):
             if diffs:
                 has_disagreement = True
                 rows.append((label, "attribute", f"{ta.id}/{tb.id}: {','.join(diffs)}", 2))
-            if dist is not None and dist > 5:
+            if sa.kind in ("box", "polygon"):
+                score, _ok, _dist = similarity(sa, sb)
+                if score < 0.999:
+                    has_disagreement = True
+                    rows.append((label, "geometry", f"{ta.id}/{tb.id}: IoU {score:.3f}", 2 if score < 0.70 else 1))
+            elif dist is not None and dist > 5:
                 has_disagreement = True
                 rows.append((label, "geometry", f"{ta.id}/{tb.id}: line distance {dist:.1f}px", 2 if dist > 20 else 1))
     return rows, has_disagreement
@@ -114,22 +197,53 @@ def compare_mode(paths, image_dir, out_dir):
 
 
 def qc_mode(paths, count, seed, output):
-    pool = []
-    for path, ann in read_annotations(paths):
+    if not paths:
+        raise SystemExit("QC sampling requires at least one annotator-reviewed XML source.")
+    if any(source_role(p) != "annotator_export_unverified" for p in paths):
+        raise SystemExit("QC sampling excludes AI candidates, gold, backups, and unknown XML sources.")
+    loaded = [(Path(p), cvat_io.load(p)) for p in paths]
+    per_clip_sizes = defaultdict(set)
+    for path, ann in loaded:
+        validate_annotation(path, ann)
+        per_clip_sizes[clip_id(path)].add((ann.n_frames, ann.width, ann.height))
+    inconsistent = {clip: dims for clip, dims in per_clip_sizes.items() if len(dims) != 1}
+    if inconsistent:
+        raise SystemExit(f"Inconsistent indexing/dimensions within clips: {inconsistent}")
+    buckets = defaultdict(list)
+    seen = set()
+    for path, ann in loaded:
         clip = clip_id(path)
         for track in ann.tracks.values():
             for frame in track.frames():
-                pool.append((clip, frame + 1, track.id, track.label, path.name))
-    if len(pool) < count:
-        raise SystemExit(f"Only {len(pool)} annotation instances available; need {count} (data errors are not labels).")
-    chosen = random.Random(seed).sample(pool, count)
-    fields = ["sample_id", "clip", "frame", "track_id", "label", "error_code", "severity", "note", "checked_by"]
+                key = (str(path.resolve()).casefold(), frame, track.id)
+                if key in seen:
+                    continue
+                seen.add(key)
+                buckets[(clip, track.label)].append((clip, frame + 1, track.id, track.label, str(path.resolve())))
+    pool_size = sum(map(len, buckets.values()))
+    if pool_size < count:
+        raise SystemExit(f"Only {pool_size} distinct annotation instances available; need {count}.")
+    rng = random.Random(seed)
+    for items in buckets.values():
+        rng.shuffle(items)
+    chosen = []
+    keys = sorted(buckets)
+    while len(chosen) < count:
+        progressed = False
+        for key in keys:
+            if buckets[key] and len(chosen) < count:
+                chosen.append(buckets[key].pop())
+                progressed = True
+        if not progressed:
+            break
+    fields = ["sample_id", "clip", "frame", "track_id", "label", "source_xml", "review_origin", "error_code", "severity", "note", "checked_by"]
     output.parent.mkdir(parents=True, exist_ok=True)
     with output.open("w", encoding="utf-8-sig", newline="") as f:
         w = csv.DictWriter(f, fieldnames=fields); w.writeheader()
-        for i, (clip, frame, tid, label, _src) in enumerate(chosen, 1):
+        for i, (clip, frame, tid, label, src) in enumerate(chosen, 1):
             w.writerow({"sample_id": f"QC-{i:03d}", "clip": clip, "frame": frame,
-                        "track_id": tid, "label": label, "error_code": "", "severity": "",
+                        "track_id": tid, "label": label, "source_xml": src,
+                        "review_origin": "annotator export; human-review status unverified", "error_code": "", "severity": "",
                         "note": "", "checked_by": ""})
     print(f"Created {count} blank review rows (seed={seed}) at {output}")
     print("No checked_by, QC outcome, or accuracy result was filled in.")
