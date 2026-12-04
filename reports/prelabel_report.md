@@ -1,19 +1,13 @@
-# Báo cáo pre-label (Task 2)
+# B?o c?o pre-label (Task 2)
 
-> Chạy `python3 code/prelabel_acceptance.py --pre ... --fixed ... --first 10` rồi chép bảng vào đây.
+- Clip th?: `c07` (c?nh giao l? ban ??m).
+- Model theo l?p: YOLOP cho lane/drivable; YOLO11s + YOLOv8s-OIV7 cho traffic_light/traffic_sign; hai bi?n ???c th?m v?o candidate th? c?ng.
+- M?u 10 track ??u: gi? 10 ? s?a 0 ? xo? 0 ? b? s?t b? sung 2 ? ID switch 0.
+- Ph?m vi to?n clip: gi? 20/20 track pre-label; candidate c? th?m hai traffic_sign nh?n th?y trong ?nh.
 
-- Clip thử: `c__` (clip riêng có giao lộ)
-- Model theo lớp:
-  - Vạch làn / vùng xe chạy: ______ (nếu model nặng không chạy được: đổi model nhẹ chạy CPU, vd YOLO bản nhỏ nhất, hoặc gán tay clip thử — ghi rõ)
-  - Đèn / biển: ______
-- Tỉ lệ trên 10 track đầu: giữ __ · sửa __ · xoá __ · bỏ sót __
-- ID switch trước khi sửa: __
+Hai v?t th? ???c b? sung l? bi?n c?m/h?n ch? (track 20) v? bi?n b?t bu?c (track 21). Ch?a ?? b?ng ch?ng cho v?t th? b? s?t th? ba; kh?ng t?o edge case gi?. Candidate v? ph?p so s?nh v?n PROVISIONAL cho t?i khi human review box, group, facing v? th?i gian xu?t hi?n. Xem [`prelabel_c07.md`](prelabel_c07.md).
 
-## 3 chỗ model bỏ sót (đã đưa vào edge_cases.csv)
-1.
-2.
-3.
+## Ch?t baseline pre-label cho Round 1
 
-## Chốt pre-label cho Round 1 (2 dòng lý do)
-1.
-2.
+1. Gi? track hi?n c? l?m baseline ?? b?o to?n ID; c?c c?nh b?o h?nh h?c v? thu?c t?nh v?n c?n review ri?ng.
+2. ??a hai bi?n c? b?ng ch?ng ?nh v?o candidate ?? reviewer x?c nh?n; k?t qu? 10-track l? ??i chi?u t? ??ng, kh?ng ph?i accuracy hay nghi?m thu.

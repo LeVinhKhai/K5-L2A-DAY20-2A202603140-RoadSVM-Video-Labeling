@@ -1,37 +1,24 @@
-# Đánh giá pre-label · clip c07
+# ??nh gi? pre-label ? clip c07
 
-Acceptance status: PROVISIONAL — chưa có human review.
+**Acceptance status: PROVISIONAL.** ??y l? ??i chi?u t? ??ng, kh?ng ph?i human acceptance hay ??nh gi? accuracy.
 
-> Các con số bên dưới là kết quả đối chiếu tự động giữa pre-label và candidate. “Giữ” chỉ nghĩa là track được giữ nguyên trong candidate; không phải accuracy, human acceptance hay nghiệm thu chính thức.
+- Model: YOLO11s + YOLOv8s-OIV7 + YOLOP; hai track traffic_sign ???c b? sung v?o candidate ?? reviewer x?c nh?n.
+- Pre-label: `teamA_c07_prelabel.xml`; fixed candidate: `teamA_c07_signs_pending_review.xml`.
+- M?u theo y?u c?u: 10 track pre-label ??u, ???c ??i chi?u v?i to?n b? candidate.
+- Track geometry/attributes ? c? 10 track m?u kh?p nguy?n tr?ng.
 
-- Model: YOLO11s + YOLOv8s-OIV7 + YOLOP; hai traffic-sign track được bổ sung thủ công ở candidate.
-- File pre-label: `teamA_c07_prelabel.xml` · candidate: `teamA_c07_signs_pending_review.xml`
-- SHA-256 pre-label: `8fe0741d335c1c1cdecb6ea312f40e95b68a4a2e4ee90ec0cfce60764212ef6f`
-- SHA-256 candidate: `231260857643cf3f051d6eb0e268221b56c82ab568154e1f345724779005bc7b`
-- Số track pre-label được đối chiếu: 20
-
-| Kết quả đối chiếu tự động | Số track | Tỉ lệ |
+| K?t qu? ??i chi?u t? ??ng | S? track | T? l? tr?n m?u 10 track |
 |---|---:|---:|
-| Track pre-label giữ nguyên trong candidate | 20 | 100% |
-| Track pre-label chỉnh sửa | 0 | 0% |
-| Track pre-label bị xóa | 0 | 0% |
-| Track mới được bổ sung | 2 | — |
-| ID switch được checker phát hiện | 0 | — |
+| Gi? nguy?n | 10 | 100% |
+| S?a | 0 | 0% |
+| Xo? | 0 | 0% |
+| B? s?t ???c b? sung trong candidate | 2 | ? |
+| ID switch ph?t hi?n | 0 | ? |
 
-| Lớp | Giữ nguyên | Chỉnh sửa | Xóa | Bổ sung |
-|---|---:|---:|---:|---:|
-| drivable | 1 | 0 | 0 | 0 |
-| lane | 14 | 0 | 0 | 0 |
-| traffic_light | 5 | 0 | 0 | 0 |
-| traffic_sign | 0 | 0 | 0 | 2 |
+Hai track b? sung ???c th?y trong ?nh g?c: track 20 l? bi?n c?m/h?n ch?; track 21 l? bi?n b?t bu?c. C? hai c?n human review v? box, group, facing v? th?i gian xu?t hi?n. Ch?a x?c nh?n v?t th? b? s?t th? ba.
 
-## Các vật thể bị bỏ sót có bằng chứng
+## Whole-clip context
 
-- Track 20 — traffic_sign, prohibitory: biển nhỏ ở xa, phía trái giao lộ; mặt biển nhìn thấy qua nhiều frame nhưng chiếm ít pixel trong cảnh đêm.
-- Track 21 — traffic_sign, mandatory: biển nhỏ ở cùng cụm phía trái giao lộ; kích thước nhỏ và tương phản thấp khiến pre-label không tạo track.
-- Chưa xác nhận ca bỏ sót thứ ba; không thêm mục phỏng đoán. Hai track trên vẫn cần người review box, group, facing và thời gian xuất hiện.
+Tr?n 20 track pre-label, ??i chi?u t? ??ng gi? 20, s?a 0, xo? 0; candidate c? th?m 2 track v? kh?ng ph?t hi?n ID switch. C?c con s? n?y ch? m? t? ph?p so s?nh candidate v?i pre-label.
 
-## Lý do chọn pre-label làm baseline Round 1
-
-1. Giữ nguyên 20 track ban đầu để bảo toàn ID và trạng thái theo frame làm baseline cần review; cảnh báo checker và sai lệch hình học vẫn phải được xử lý riêng.
-2. Bổ sung hai biển báo có thể nhìn thấy trong ảnh gốc vào candidate để người review xác nhận; đây là candidate chưa nghiệm thu, không phải bản final.
+CVAT task 29 hi?n ??c l?i ???c 22 track / 158 shape. Candidate ch?a ???c ??nh d?u Coach-approved ho?c final.
