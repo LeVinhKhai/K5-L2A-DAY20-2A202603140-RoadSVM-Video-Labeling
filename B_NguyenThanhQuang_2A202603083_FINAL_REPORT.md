@@ -7,7 +7,7 @@
 ## Git và Flow
 
 - Nhánh đang dùng: `ThanhQuang`; HEAD `034f87c88fb594d162f287ed2d7a773c9247e040`. Sau `git fetch origin`, `origin/ThanhQuang` và `origin/main` tồn tại và cùng commit với HEAD; nhánh local track `origin/ThanhQuang`.
-- Chưa commit, push hoặc tạo PR; chưa có artifact cuối đã được con người duyệt để commit.
+- Commit `481c18a` đã push lên `origin/ThanhQuang`. Draft PR [#1](https://github.com/LeVinhKhai/K5-L2A-DAY20-2A202603140-RoadSVM-Video-Labeling/pull/1) vào `main` đã mở để Khải xem xét; chưa merge. Candidate c07 vẫn không phải annotation cuối.
 - File riêng `Flow_Lab_Day_20_latestupdates.html` không có trong workspace/Downloads. `docs/flow.html` ở HEAD mô tả 10 clip và overlap c01/c02; yêu cầu tiếp tục do người dùng gửi chỉ định clip B hiện tại c07/c02/c04/c05/c06. Không thay thế Flow bị thiếu bằng suy đoán. `team.json:n_clips` được giữ ở **10** theo cấu hình chuẩn; dữ liệu hiện có là 9 clip và `min_clips` là 8.
 
 ## Workspace và dữ liệu
@@ -81,7 +81,7 @@
 | IAA/team-gold | BLOCKED | Thiếu đủ Round 1/2 exports và guideline v1 được duyệt. |
 | QC ≥60 | BLOCKED | Không có XML annotation c09 của D và chưa có nhãn được người kiểm; c08 cũng thiếu. |
 | Slide 3 | BLOCKED | Chưa có metric IAA/gold thực tế. |
-| Commit/PR | PARTIAL | `origin/ThanhQuang` đã tồn tại; chưa commit artifact hoàn chỉnh hoặc push. |
+| Commit/PR | PARTIAL | `481c18a` đã push; draft PR #1 mở vào `main`, chờ Khải review. |
 
 ## Cần để tiếp tục đến hết
 
