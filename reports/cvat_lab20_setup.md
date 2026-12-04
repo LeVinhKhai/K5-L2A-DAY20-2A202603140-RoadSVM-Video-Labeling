@@ -9,13 +9,13 @@
 | Clip/task | Task ID | Job ID | Candidate tracks | URL |
 |---|---:|---:|---:|---|
 | c07 / `teamA_c07_prelabel` | 29 | 29 | 20 | http://localhost:8080/tasks/29/jobs/29 |
-| c02 / `teamA_c02_ann2` | 30 | 30 | 20 | http://localhost:8080/tasks/30/jobs/30 |
+| c02 / `teamA_c02_ann2` | 30 | 30 | 21 (20 existing + 1 crosswalk) | http://localhost:8080/tasks/30/jobs/30 |
 | c04 / `teamA_c04_ann2` | 31 | 31 | 12 | http://localhost:8080/tasks/31/jobs/31 |
-| c05 / `teamA_c05_ann2` | 32 | 32 | 11 | http://localhost:8080/tasks/32/jobs/32 |
+| c05 / `teamA_c05_ann2` | 32 | 32 | 15 (11 existing + 2 signs + 2 crosswalks) | http://localhost:8080/tasks/32/jobs/32 |
 | c06 / `teamA_c06_ann2` | 33 | 33 | 11 | http://localhost:8080/tasks/33/jobs/33 |
 
 ## Status and review needs
 
-All five tasks contain unreviewed annotations. The original pre-label sources remain unchanged. c02 now has two pending-review sign tracks (turn restriction and 40 km/h), imported into task 30 with all 18 other tracks preserved. The current c06 candidate in `cvat_export/candidates/teamA_c06_drivable_pending_review.xml` has a valid 20-frame polygon contour and was re-imported to task 33; c07 has a two-sign candidate in `cvat_export/candidates/teamA_c07_signs_pending_review.xml`. The c07 automated comparison is PROVISIONAL only. The c04 live candidate has a confirmed geometry defect: all 20 drivable polygons extend beyond image bounds, and frame index 1 self-intersects. c02 and c04/c05 lane extents still need frame-level review. No final accepted XML or human acceptance has been produced.
+All five tasks contain unreviewed annotations. The original pre-label sources remain unchanged. c02 now has two pending-review sign tracks and one crosswalk track (frames 9-16, occluded), imported into task 30 with all 20 previous tracks preserved. c05 has two blue information-sign tracks and two crosswalk candidates imported into task 32; all 11 existing tracks were verified unchanged. The current c06 candidate in `cvat_export/candidates/teamA_c06_drivable_pending_review.xml` has a valid 20-frame polygon contour and was re-imported to task 33; c07 has a two-sign candidate in `cvat_export/candidates/teamA_c07_signs_pending_review.xml`. The c07 automated comparison is PROVISIONAL only. The c04 source frames are 1280x960. All 20 drivable polygons were redrawn to the user-selected wider direct corridor and pass topology/bounds validation; full-resolution review remains pending. c02 and c04/c05 lane extents still need frame-level review. No final accepted XML or human acceptance has been produced.
 
 Dataset blocker c08 remains: no verified c08 frames were found. Reviewer Round 2 and 60-label QC remain blocked pending approved guideline v1 and other annotators' annotation exports, including D's c09 XML.
