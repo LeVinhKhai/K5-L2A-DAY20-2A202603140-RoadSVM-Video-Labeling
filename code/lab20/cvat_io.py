@@ -171,8 +171,9 @@ def dump(ann: Annotation, path: str | Path):
                 el = ET.SubElement(tr, s.kind, points=pts, **common)
             for k, v in s.attrs.items():
                 ET.SubElement(el, "attribute", name=k).text = v
-            # đóng track bằng outside=1 ở frame sau frame cuối (giống CVAT)
-            if i == len(frames) - 1 and f + 1 < ann.n_frames:
+            # đóng track bằng outside=1 ở frame ngay sau mỗi đoạn liên tục (cuối track hoặc trước khoảng trống)
+            nxt = frames[i + 1] if i + 1 < len(frames) else None
+            if (nxt is None or nxt > f + 1) and f + 1 < ann.n_frames:
                 close = dict(common, frame=str(f + 1), outside="1")
                 if s.kind == "box":
                     ET.SubElement(tr, "box", xtl=f"{x1:.2f}", ytl=f"{y1:.2f}",

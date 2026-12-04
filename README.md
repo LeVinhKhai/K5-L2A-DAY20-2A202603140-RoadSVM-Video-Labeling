@@ -96,6 +96,7 @@ Chỉ dùng Python chuẩn + ffmpeg, không cần cài thư viện. Phần dùng
 | `make_clips.py` | T0 | Đọc `sources.csv`, cắt `raw/<video_file>` từ `start_time` thành 20 frame 1280 px, đặt tên đúng mẫu, tạo contact sheet. Bỏ qua clip chưa có giấy phép. |
 | `import_frames.py` | T0 | Chép frame đã cắt sẵn ở nơi khác vào `frames/cXX/` và đổi tên đúng mẫu. |
 | `check_dataset.py` | T0, T6 | Kiểm QCD-25 (nguồn, giấy phép), QCD-27 (20 frame, 1280 px, tên/thứ tự, frame trùng), đủ 4 loại cảnh, đúng 2 overlap. |
+| `prelabel.py` | T2, T3 | **Pre-label tự động**: YOLO11s (COCO) cho đèn + YOLOv8s-OIV7 cho biển, chạy ở 1280 px (có track ID, đoán màu đèn và nhóm biển theo màu), YOLOP (`hustvl/yolop`) cho vạch làn (polyline, L1/R1/L2/R2, solid/dashed, white/yellow) + vùng xe chạy (polygon). Xuất CVAT for video 1.1 để **Upload annotations** vào task. Cài trong venv: `python3 -m venv .venv && source .venv/bin/activate && pip install -r code/requirements-prelabel.txt`. |
 | `prelabel_acceptance.py` | T2 | So pre-label với bản đã sửa: giữ / sửa / xoá / bỏ sót theo track, ID switch trước khi sửa. |
 | `iaa_video.py` | T4, T6 | F1 theo lớp (IoU ≥ 0,5), độ lệch đường vạch (đạt ≤ 5 px), Cohen's kappa theo thuộc tính, ID switch, flicker; 3 chỗ thấp nhất; so v0 → v1. |
 | `check_tracks.py` | T3, T6 | Gợi ý lỗi QCV-21…24 (đứt/trùng/đổi ID, flicker, hình giật > 10 px, vòng đời track). |
@@ -113,7 +114,12 @@ make check                         # = python3 code/check_dataset.py
 # đã có frame cắt sẵn ở chỗ khác:
 python3 code/import_frames.py ~/Downloads/lab_day20_clips/c01 c01
 
-# T2 — pre-label (export cả bản trước và sau khi sửa)
+# T2/T3 — pre-label tự động. Cài 1 lần (Python Homebrew bắt buộc dùng venv):
+#   python3 -m venv .venv && source .venv/bin/activate && pip install -r code/requirements-prelabel.txt
+# Mỗi terminal mới: source .venv/bin/activate
+make prelabel CLIP=c03 FRAMES=~/Downloads/c03    # -> cvat_export/<team>_c03_prelabel.xml
+# CVAT: task c03 -> Actions -> Upload annotations -> CVAT 1.1 -> chọn file xml -> sửa từng track
+# T2 — đánh giá pre-label (export cả bản trước và sau khi sửa)
 # Không có pre-label dự phòng của lớp: model nặng không chạy được thì đổi model nhẹ chạy CPU
 # (vd YOLO bản nhỏ nhất) hoặc gán tay clip thử — ghi rõ trong reports/prelabel_report.md
 python3 code/prelabel_acceptance.py --pre cvat_export/teamA_c03_prelabel.xml \

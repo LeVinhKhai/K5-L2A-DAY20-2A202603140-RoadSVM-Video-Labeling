@@ -28,3 +28,4 @@ venv/
 .tmp_sheet/
 .vscode/
 .idea/
+*.pt

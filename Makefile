@@ -39,3 +39,5 @@ decide:
 	$(PY) code/decide.py
 report:
 	$(PY) code/report.py
+prelabel:
+	$(PY) code/prelabel.py --clip $(CLIP) $(if $(FRAMES),--frames "$(FRAMES)",)

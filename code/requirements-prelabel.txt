@@ -1,0 +1,9 @@
+# Chỉ cần cho code/prelabel.py (các code khác chỉ dùng Python chuẩn + ffmpeg)
+# Cài:  python3 -m venv .venv && source .venv/bin/activate && pip install -r code/requirements-prelabel.txt
+ultralytics>=8.3      # YOLO (đèn, biển) + kéo theo torch, opencv, numpy
+yacs                  # YOLOP (torch.hub hustvl/yolop)
+prefetch_generator
+scipy
+tqdm
+matplotlib
+tensorboardX

@@ -1,21 +1,28 @@
 # Kết quả check_dataset
 
-Nhóm: `teamA` · Số clip: 2
+Nhóm: `teamA` · Số clip: 9
 
 ## Lỗi
 
-- Chỉ có 2 clip trong sources.csv (< 8): dùng gói dự phòng, tối đa 3/10 điểm thu thập
-- Cần đúng 2 overlap clip (overlap=yes), đang có 0
-- Loại cảnh 'giao lộ có đèn': 1 clip (cần >= 2)
-- Loại cảnh 'vạch rõ': 0 clip (cần >= 2)
-- Loại cảnh 'hẻm / vạch mờ / không vạch': 1 clip (cần >= 2)
-- Loại cảnh 'nhiều biển': 1 clip (cần >= 2)
+- Không có
 
 ## Cảnh báo
 
-- Không có
+- Có 9/10 clip (>= 8 được làm tiếp, ghi vào memo)
 
 ## Đạt
 
+- Đúng 2 overlap clip
+- Loại cảnh 'giao lộ có đèn': 4 clip
+- Loại cảnh 'vạch rõ': 3 clip
+- Loại cảnh 'hẻm / vạch mờ / không vạch': 3 clip
+- Loại cảnh 'nhiều biển': 6 clip
 - c01: 20 frame, rộng 1280px, tên đúng mẫu
 - c02: 20 frame, rộng 1280px, tên đúng mẫu
+- c03: 20 frame, rộng 1280px, tên đúng mẫu
+- c04: 20 frame, rộng 1280px, tên đúng mẫu
+- c05: 20 frame, rộng 1280px, tên đúng mẫu
+- c06: 20 frame, rộng 1280px, tên đúng mẫu
+- c07: 20 frame, rộng 1280px, tên đúng mẫu
+- c08: 20 frame, rộng 1280px, tên đúng mẫu
+- c09: 20 frame, rộng 1280px, tên đúng mẫu
