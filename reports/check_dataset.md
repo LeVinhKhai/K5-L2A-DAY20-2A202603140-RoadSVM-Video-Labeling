@@ -4,7 +4,7 @@ Nhóm: `teamA` · Số clip: 9
 
 ## Lỗi
 
-- Không có
+- QCD-27 c08: chưa có thư mục frames/c08
 
 ## Cảnh báo
 
@@ -24,5 +24,4 @@ Nhóm: `teamA` · Số clip: 9
 - c05: 20 frame, rộng 1280px, tên đúng mẫu
 - c06: 20 frame, rộng 1280px, tên đúng mẫu
 - c07: 20 frame, rộng 1280px, tên đúng mẫu
-- c08: 20 frame, rộng 1280px, tên đúng mẫu
 - c09: 20 frame, rộng 1280px, tên đúng mẫu

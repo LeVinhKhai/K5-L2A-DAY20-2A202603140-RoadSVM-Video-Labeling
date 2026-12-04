@@ -208,10 +208,10 @@ back</values>
     <polygon frame="14" keyframe="1" outside="0" occluded="0" points="1279.00,536.00;6.00,582.00;0.00,719.00;1279.00,719.00" z_order="0">
       <attribute name="area_type">direct</attribute>
     </polygon>
-    <polygon frame="15" keyframe="1" outside="0" occluded="0" points="1279.00,719.00;1279.00,534.00;122.00,574.00;0.00,604.00;4.00,647.00;54.00,658.00;54.00,689.00;26.00,690.00;18.00,713.00" z_order="0">
+    <polygon frame="15" keyframe="1" outside="0" occluded="0" points="1279.00,719.00;1279.00,534.00;122.00,574.00;0.00,604.00;0.00,719.00" z_order="0">
       <attribute name="area_type">direct</attribute>
     </polygon>
-    <polygon frame="16" keyframe="1" outside="0" occluded="0" points="1279.00,530.00;26.00,600.00;22.00,645.00;54.00,652.00;58.00,719.00;1279.00,719.00" z_order="0">
+    <polygon frame="16" keyframe="1" outside="0" occluded="0" points="1279.00,719.00;1279.00,530.00;0.00,601.00;0.00,719.00" z_order="0">
       <attribute name="area_type">direct</attribute>
     </polygon>
     <polygon frame="17" keyframe="1" outside="0" occluded="0" points="1279.00,532.00;0.00,604.00;0.00,719.00;1279.00,719.00" z_order="0">

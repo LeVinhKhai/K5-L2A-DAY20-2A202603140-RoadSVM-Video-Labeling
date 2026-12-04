@@ -59,4 +59,7 @@ QC-057,c03,19,9,traffic_sign,,ok,"Đã đối chiếu khung hình gốc và nhã
 QC-058,c05,18,4,crosswalk,,ok,"Đã đối chiếu khung hình gốc và nhãn được chọn; không thấy sai lệch rõ ràng trong khung mẫu. QC hỗ trợ bằng AI, không phải human review/Coach approval.",Codex (AI visual QC)
 QC-059,c05,15,0,drivable,,ok,"Đã đối chiếu khung hình gốc và nhãn được chọn; không thấy sai lệch rõ ràng trong khung mẫu. QC hỗ trợ bằng AI, không phải human review/Coach approval.",Codex (AI visual QC)
 QC-060,c05,1,2,traffic_sign,,ok,"Đã đối chiếu khung hình gốc và nhãn được chọn; không thấy sai lệch rõ ràng trong khung mẫu. QC hỗ trợ bằng AI, không phải human review/Coach approval.",Codex (AI visual QC)
-QCD-27-c08,c08,,,dataset,QCD-27,chính,"Thiếu thư mục frames/c08; check_dataset báo QCD-27. Dòng này là kiểm tra dữ liệu, không tính trong 60 nhãn.",Codex (automated dataset check)
+QCD-25-source,teamA,,,dataset,QCD-25,ok,"check_dataset.py kiểm tra sources.csv: đủ cột; 9 dòng clip có source_type, url_or_owner và licence_or_consent hợp lệ; không có lỗi/cảnh báo QCD-25.",Codex (automated dataset check)
+QCD-26-privacy,teamA,,,dataset,QCD-26,ok,Task này không gửi ảnh bằng chứng ra ngoài nhóm; không phát sinh ảnh cần làm mờ biển số/mặt hoặc che GPS. QCD-26 chưa bị kích hoạt trong lần bàn giao này.,Codex (scope check)
+QCD-27-c08,c08,,,dataset,QCD-27,nhẹ,"check_dataset.py: frames/c08 chưa có; tám clip còn lại đủ 20 frame, 1280px, tên và thứ tự đạt. Lỗi quy cách dữ liệu, không tính trong 60 nhãn.",Codex (automated dataset check)
+QCV-23-c05-f16-f17,c05,16-17,0,drivable,QCV-23,nhẹ,"Visual QC thấy polygon bị khuyết, bỏ sót mặt đường sát mép trái tại frame 16-17; đã sửa polygon hai frame trong PR #10. Không tính vào 60 mẫu ngẫu nhiên.",Codex (AI visual QC)
