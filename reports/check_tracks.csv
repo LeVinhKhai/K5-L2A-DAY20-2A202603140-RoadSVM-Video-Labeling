@@ -146,11 +146,13 @@ teamA_c05_prelabel_candidate,QCV-24,chính,10,lane,19,track chỉ có 1 frame
 teamA_c05_prelabel_candidate,QCV-21,chính,5,lane,15,track 5 nối tiếp track 4 ở cùng vị trí (đổi ID giữa chừng?)
 teamA_c05_prelabel_candidate,QCV-21,chính,8,lane,17,track 8 nối tiếp track 5 ở cùng vị trí (đổi ID giữa chừng?)
 teamA_c05_prelabel_candidate,QCV-21,chính,10,lane,19,track 10 nối tiếp track 9 ở cùng vị trí (đổi ID giữa chừng?)
+teamA_c06_drivable_pending_review,QCV-23,nhẹ,0,drivable,1,nhảy 11px so với chuyển động trung bình của track
 teamA_c06_drivable_pending_review,QCV-23,nhẹ,0,drivable,3,nhảy 20px so với chuyển động trung bình của track
 teamA_c06_drivable_pending_review,QCV-23,nhẹ,0,drivable,4,nhảy 21px so với chuyển động trung bình của track
 teamA_c06_drivable_pending_review,QCV-23,nhẹ,0,drivable,7,nhảy 25px so với chuyển động trung bình của track
 teamA_c06_drivable_pending_review,QCV-23,nhẹ,0,drivable,15,nhảy 15px so với chuyển động trung bình của track
-teamA_c06_drivable_pending_review,QCV-23,nhẹ,0,drivable,18,nhảy 12px so với chuyển động trung bình của track
+teamA_c06_drivable_pending_review,QCV-23,nhẹ,0,drivable,17,nhảy 13px so với chuyển động trung bình của track
+teamA_c06_drivable_pending_review,QCV-23,nhẹ,0,drivable,18,nhảy 15px so với chuyển động trung bình của track
 teamA_c06_drivable_pending_review,QCV-21,chính,1,lane,1,"track mất từ frame 1 đến 1 rồi xuất hiện lại (nếu bị che: giữ shape + occluded, nếu vật khác: tách track)"
 teamA_c06_drivable_pending_review,QCV-21,chính,1,lane,3,"track mất từ frame 3 đến 3 rồi xuất hiện lại (nếu bị che: giữ shape + occluded, nếu vật khác: tách track)"
 teamA_c06_drivable_pending_review,QCV-21,chính,1,lane,8,"track mất từ frame 8 đến 8 rồi xuất hiện lại (nếu bị che: giữ shape + occluded, nếu vật khác: tách track)"

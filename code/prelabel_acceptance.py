@@ -57,52 +57,59 @@ def main():
     a = ap.parse_args()
     pre, fix = cvat_io.load(a.pre), cvat_io.load(a.fixed)
 
-    pre_tracks = sorted(pre.tracks.values(), key=lambda t: (min(t.shapes), int(t.id) if t.id.isdigit() else 0))
-    if a.first:
-        pre_tracks = pre_tracks[:a.first]
+    all_pre_tracks = sorted(pre.tracks.values(), key=lambda t: (min(t.shapes), int(t.id) if t.id.isdigit() else 0))
+    pre_tracks = all_pre_tracks[:a.first] if a.first else all_pre_tracks
 
     links = []
-    for tp in pre_tracks:
+    for tp in all_pre_tracks:
         for tf in fix.tracks.values():
-            s = track_link(tp, tf)
-            if s >= 0.5:
-                links.append((s, tp.id, tf.id))
+            score = track_link(tp, tf)
+            if score >= 0.5:
+                links.append((score, tp.id, tf.id))
     links.sort(reverse=True)
     pre_to_fix = {}
     fix_to_pre = defaultdict(list)
-    for s, p, f in links:
-        if p in pre_to_fix:
+    for score, pre_id, fixed_id in links:
+        if pre_id in pre_to_fix:
             continue
-        pre_to_fix[p] = f
-        fix_to_pre[f].append(p)
+        pre_to_fix[pre_id] = fixed_id
+        fix_to_pre[fixed_id].append(pre_id)
 
-    status = {}
-    per_label = defaultdict(Counter)
-    for tp in pre_tracks:
-        f = pre_to_fix.get(tp.id)
-        if f is None:
-            st = "delete"
-        else:
-            tf = fix.tracks[f]
-            same_frames = set(tp.shapes) == set(tf.shapes)
-            same = same_frames and all(
-                shape_identical(tp.shapes[k], tf.shapes[k]) and tp.shapes[k].attrs == tf.shapes[k].attrs
-                for k in tp.shapes)
-            st = "accept" if same else "edit"
-        status[tp.id] = st
-        per_label[tp.label][st] += 1
+    def summarize_tracks(tracks):
+        per_label = defaultdict(Counter)
+        statuses = {}
+        selected_ids = {t.id for t in tracks}
+        for tp in tracks:
+            fixed_id = pre_to_fix.get(tp.id)
+            if fixed_id is None:
+                st = "delete"
+            else:
+                tf = fix.tracks[fixed_id]
+                same_frames = set(tp.shapes) == set(tf.shapes)
+                same = same_frames and all(
+                    shape_identical(tp.shapes[k], tf.shapes[k]) and tp.shapes[k].attrs == tf.shapes[k].attrs
+                    for k in tp.shapes)
+                st = "accept" if same else "edit"
+            statuses[tp.id] = st
+            per_label[tp.label][st] += 1
 
-    scope_fix = set(fix.tracks)
-    if a.first:  # bỏ sót: chỉ tính trong khoảng frame của các track đã xét
-        fr = {f for t in pre_tracks for f in t.shapes}
-        scope_fix = {k for k, t in fix.tracks.items() if set(t.shapes) & fr}
-    missed = [k for k in scope_fix if k not in fix_to_pre]
-    for k in missed:
-        per_label[fix.tracks[k].label]["missed"] += 1
-    idsw = sum(len(v) - 1 for v in fix_to_pre.values() if len(v) > 1)
+        # A sampled comparison still matches fixed tracks against all source IDs.
+        # This prevents out-of-sample source objects from becoming false misses.
+        sample_frames = {frame for t in tracks for frame in t.shapes}
+        scope_fix = {k for k, t in fix.tracks.items() if set(t.shapes) & sample_frames}
+        missed = [k for k in scope_fix if k not in fix_to_pre]
+        for k in missed:
+            per_label[fix.tracks[k].label]["missed"] += 1
+        idsw = sum(max(0, len([pid for pid in pids if pid in selected_ids]) - 1)
+                   for pids in fix_to_pre.values())
+        return statuses, per_label, missed, idsw
 
+    status, per_label, missed, idsw = summarize_tracks(pre_tracks)
+    full_status, full_per_label, full_missed, full_idsw = summarize_tracks(all_pre_tracks)
     tot = Counter(status.values())
+    full_tot = Counter(full_status.values())
     n = len(pre_tracks)
+    full_n = len(all_pre_tracks)
     pct = lambda x: f"{100 * x / n:.0f}%" if n else "-"
     clip = Path(a.fixed).stem.split("_")[1] if "_" in Path(a.fixed).stem else Path(a.fixed).stem
     pre_hash = hashlib.sha256(Path(a.pre).read_bytes()).hexdigest()
@@ -124,6 +131,10 @@ def main():
           "| Lớp | Giữ | Sửa | Xoá | Bỏ sót |", "|---|---|---|---|---|"]
     for l, c in sorted(per_label.items()):
         md.append(f"| {l} | {c['accept']} | {c['edit']} | {c['delete']} | {c['missed']} |")
+    if a.first:
+        md += ["", f"## Whole-clip context ({full_n} source tracks; separate from the sample)",
+               f"- Accept: {full_tot['accept']} ? edit: {full_tot['edit']} ? delete: {full_tot['delete']}",
+               f"- New/unmatched tracks: {len(full_missed)} ? ID switches: {full_idsw}", ""]
     md += ["", "## 3 chỗ model bỏ sót (điền tay, đưa vào edge_cases.csv)", ""]
     for k in missed[:3]:
         t = fix.tracks[k]

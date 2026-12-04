@@ -20,10 +20,10 @@
 | CHƯA CÓ | Đồng thuận v1 | chưa chạy | make iaa-v1 |
 | CHƯA ĐẠT | Có cả v0 và v1 | thiếu | v0 + v1 |
 | | **4. Edge case và form (13đ)** | | |
-| CHƯA ĐẠT | Edge case có bằng chứng | 1 ca | ≥5 |
+| CHƯA ĐẠT | Edge case có bằng chứng | 2 ca | ≥5 |
 | CHƯA ĐẠT | Form đề xuất đã gửi | 0 form | ≥3 |
 | CHƯA ĐẠT | Form được Approve | 0 form | ≥1 |
-|  | Phân loại bất đồng | ?:1 |  |
+|  | Phân loại bất đồng | ?:1 · B:1 |  |
 | | **5. Kiểm tra và quyết định (13đ) + Chất lượng nhãn (22đ)** | | |
 | CHƯA CÓ | Phiếu QC 2 | reports/qc2_sheet.csv trống | ≥60 nhãn |
 | CHƯA CÓ | So với team-gold | thiếu gold XML c02/c04 hoặc report có metric | gold + gold_compare |

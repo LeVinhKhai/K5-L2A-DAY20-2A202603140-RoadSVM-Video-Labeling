@@ -16,6 +16,6 @@
 
 ## Status and review needs
 
-All five tasks currently contain unreviewed AI candidate annotations. The original candidate XMLs remain unchanged locally. Review is required for all 80 Round 1 frames and all 20 c07 frames. Initial visual inspection found likely missed road markings/signs in c07 and crosswalk markings in c02; these are candidate observations that need frame-level validation in CVAT. No corrected/final XML, acceptance metrics, human QC entries, gold, IAA, or Slide 3 metrics have been produced.
+All five tasks contain unreviewed annotations. The original pre-label sources remain unchanged. The current c06 candidate in `cvat_export/candidates/teamA_c06_drivable_pending_review.xml` has a valid 20-frame polygon contour and was re-imported to task 33; c07 has a two-sign candidate in `cvat_export/candidates/teamA_c07_signs_pending_review.xml`. The c07 automated comparison is PROVISIONAL only. The c04 live candidate has a confirmed geometry defect: all 20 drivable polygons extend beyond image bounds, and frame index 1 self-intersects. c02 and c04/c05 lane extents still need frame-level review. No final accepted XML or human acceptance has been produced.
 
 Dataset blocker c08 remains: no verified c08 frames were found. Reviewer Round 2 and 60-label QC remain blocked pending approved guideline v1 and other annotators' annotation exports, including D's c09 XML.

@@ -155,6 +155,11 @@ def main():
                            "--fixed", "cvat_export/teamT_c03_ann1.xml", "--model", "test"])
     step("prelabel_acceptance: đếm giữ/sửa/xoá/bỏ sót", code == 0 and "| Xoá (delete) | 1 |" in out
          and "| Bỏ sót (missed, người vẽ thêm) | 1 |" in out, out)
+    code, out = run(root, ["prelabel_acceptance.py", "--pre", "cvat_export/teamT_c03_prelabel.xml",
+                           "--fixed", "cvat_export/teamT_c03_ann1.xml", "--model", "test", "--first", "1"])
+    step("prelabel_acceptance --first scopes sample and whole clip separately",
+         code == 0 and "| Bỏ sót (missed, người vẽ thêm) | 1 |" in out
+         and "Whole-clip context (5 source tracks" in out and "New/unmatched tracks: 1" in out, out)
 
     code, out = run(root, ["iaa_video.py", "--clips", "c01", "c02", "--tag", "v0"])
     step("iaa_video v0: chạy và ghi báo cáo", code == 0 and (rep / "iaa_v0.csv").exists(), out)
