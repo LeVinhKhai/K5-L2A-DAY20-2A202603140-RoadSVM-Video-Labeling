@@ -2,15 +2,41 @@
   "team": "teamA",
   "repo": "K5-L2A-DAY20-2A202603140-RoadSVM-Video-Labeling",
   "members": {
-    "A": "Người gán nhãn kiêm Data lead",
-    "B": "Người gán nhãn",
-    "C": "Người gán nhãn",
-    "D": "Reviewer",
-    "E": "Guideline owner"
+    "A": {
+      "name": "Nguyễn Viết Tiến",
+      "github": "viettien161204",
+      "round1": "Gán nhãn ann1 (c01, c02, c03, c04) + Data lead",
+      "round2": "Sửa ann1 c02, c04 theo guideline v1"
+    },
+    "B": {
+      "name": "Nguyễn Thanh Quang",
+      "github": "ThanhQuangPK03714",
+      "round1": "Gán nhãn ann2 (c02, c04, c05, c06)",
+      "round2": "Reviewer: sửa c05, c06, Phiếu QC 2 (61 nhãn)"
+    },
+    "C": {
+      "name": "Lê Vĩnh Khải",
+      "github": "LeVinhKhai",
+      "round1": "Gán nhãn ann3 (c02, c04, c07, c08), Lead repo, IAA v0",
+      "round2": "Guideline owner: team-gold, IAA v1, quyết định"
+    },
+    "D": {
+      "name": "Phạm Thanh Tùng",
+      "github": "tungpham1824",
+      "round1": "Gán nhãn ann4 (c09), edge case",
+      "round2": "Sửa ann2 c02, c04 theo guideline v1"
+    },
+    "E": {
+      "name": "Phạm Lâm Anh",
+      "github": "sui462003",
+      "round1": "Guideline v0, form CR, prelabel report",
+      "round2": "Sửa ann3 c02, c04 theo guideline v1"
+    }
   },
   "fps": 5,
   "frames_per_clip": 20,
   "frame_width": 1280,
   "n_clips": 10,
-  "min_clips": 8
+  "min_clips": 8,
+  "n_clips_done": 9
 }
