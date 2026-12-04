@@ -1,5 +1,23 @@
 # Đồng thuận v0 → v1
 
+Overlap `c02`, `c04` · v0 = 3 bản độc lập Round 1 (A ann1, B ann2, C ann3) · v1 = cùng 3 bản sau khi sửa theo guideline v1 (A sửa ann1, D sửa ann2, E sửa ann3). Chi tiết: `iaa_v0.md`, `iaa_v1.md`; so team-gold: `gold_compare.md`.
+
+| Chỉ số (tổng 2 clip) | v0 | v1 | Đánh giá |
+|---|---|---|---|
+| F1 chung | 0.230 | **0.424** | tăng +0.194 |
+| Độ lệch vạch | 3.0 px | 3.6 px | cả hai ĐẠT ≤ 5 px |
+| Kappa TB | 0.816 | 0.713 | giảm: v1 có thêm 2 cặp `occluded` (CR-3) chưa thống nhất, kappa = 0.000 |
+| ID switch | 1 | **0** | hết |
+| Flicker | 2 | **0** | hết (lane.position của ann2 đã sửa) |
+
+## Phân tích bất đồng
+
+1. **CR hiệu quả:** `traffic_light.color` c02 kappa 0.328 → **1.000** (CR-5) · `crosswalk` c02 F1 0.000 → 0.207 (CR-3, A thêm crosswalk) · `traffic_light` c04 F1 0.190 → **0.623** và `facing` c04 kappa 0.000 → 0.333 (CR-6) · `drivable` c04 F1 0.033 → 0.267 (CR-2).
+2. **Còn thấp:** `occluded` của crosswalk/traffic_light c02 kappa 0.000 — CR-3 nói "bật occluded" nhưng không nói rõ frame nào, mỗi người bật một khác; `traffic_sign.group` c02 0.333 (chưa có CR); `lane.position` c02 0.556; `lane` c04 F1 0.000 vì theo CR-2 chỉ ann1 còn giữ 1 vạch mờ.
+3. **Nếu bỏ 2 cặp `occluded` mới phát sinh,** kappa TB: c02 0.822 → **0.889** (tăng); c04 0.875 → 0.833 (giảm nhẹ vì v1 không còn cặp `lane` để so, 4 thuộc tính lane = 1.000 ở v0 biến mất).
+
+## Bảng đầy đủ (sinh bởi `iaa_video.py --compare v0 v1`)
+
 | Clip | Chỉ số | Mục | v0 | v1 | Thay đổi |
 |---|---|---|---|---|---|
 | TOTAL | f1 | ALL | 0.2304 | 0.4241 | +0.194 |

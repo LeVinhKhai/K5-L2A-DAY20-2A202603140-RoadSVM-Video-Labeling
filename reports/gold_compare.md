@@ -14,6 +14,6 @@
 
 ## Gợi ý quyết định (theo qc2_sheet.csv)
 
-- Mẫu kiểm: 61 nhãn · lỗi nặng 0 · lỗi chính 0.0% · lỗi nhẹ 2 · form chờ duyệt 0
+- Mẫu kiểm: 61 nhãn · lỗi nặng 0 · lỗi chính 0.0% · lỗi nhẹ 1 · form chờ duyệt 0
 - Điểm lỗi chính ≤ 5% (9đ): đạt
 - **Release** — không có lỗi nặng, lỗi chính 0.0% ≤ 5%, không còn ca chờ duyệt
