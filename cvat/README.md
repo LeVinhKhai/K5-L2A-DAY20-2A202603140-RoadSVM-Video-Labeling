@@ -1,8 +1,10 @@
 # Cấu hình nhãn cho CVAT
 
-`labels_road_v2.json` gồm đủ 9 lớp phần tử đường. Khi tạo Project/Task trong CVAT: tab **Constructor → Raw**, dán nội dung file, rồi **xoá các lớp nhóm không chọn** trong guideline v0.
+- `labels_road_v2.json`: **5 lớp nhóm đã chọn trong guideline v0** (lane, drivable, traffic_light, traffic_sign, crosswalk). Tên và giá trị thuộc tính giữ đúng Road v1.0 (Ngày 11). **Mọi người dùng đúng file này** để code đo đồng thuận ghép được nhãn.
+- `labels_road_v2_all9.json`: đủ 9 lớp phần tử đường, chỉ dùng khi nhóm đổi lựa chọn lớp.
 
-> Thuộc tính ở đây là bản gợi ý. **Đối chiếu và sửa theo Guideline Road v2.0 phát trong buổi** trước khi tạo task.
-> `traffic_light.color` để `mutable: true` (màu đổi theo thời gian); các thuộc tính khác cố định theo track.
+Cách dùng: khi tạo task trong CVAT, mở **Constructor → Raw**, dán nội dung file, rồi bấm **Done**.
+Advanced → **Sorting method: Lexicographical** (để frame 0–19 khớp ảnh 001–020 ở máy mọi người).
 
-Mỗi clip tạo 1 task từ 20 ảnh trong `frames/cXX/`. Overlap clip: mỗi người gán nhãn 1 task riêng (`teamA_c01_ann1`, `teamA_c01_ann2`, …).
+`mutable: true` (thuộc tính được đổi theo frame) chỉ có `traffic_light.color` và `lane.position`. Các thuộc tính khác cố định suốt track.
+Không có nhãn xe hay người: đề không gán các vật này. Phần tử đường bị chúng che thì bật cờ `occluded` có sẵn trong CVAT.

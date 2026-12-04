@@ -5,15 +5,26 @@
     "type": "polyline",
     "attributes": [
       {
-        "name": "type",
+        "name": "position",
+        "mutable": true,
+        "input_type": "select",
+        "default_value": "L1",
+        "values": [
+          "L1",
+          "R1",
+          "L2",
+          "R2",
+          "other"
+        ]
+      },
+      {
+        "name": "style",
         "mutable": false,
         "input_type": "select",
         "default_value": "solid",
         "values": [
           "solid",
-          "dashed",
-          "double_solid",
-          "solid_dashed"
+          "dashed"
         ]
       },
       {
@@ -23,28 +34,38 @@
         "default_value": "white",
         "values": [
           "white",
-          "yellow"
+          "yellow",
+          "other"
+        ]
+      },
+      {
+        "name": "kind",
+        "mutable": false,
+        "input_type": "select",
+        "default_value": "single",
+        "values": [
+          "single",
+          "double"
         ]
       }
     ]
   },
   {
-    "name": "road_curb",
-    "color": "#ff8800",
-    "type": "polyline",
-    "attributes": []
-  },
-  {
-    "name": "crosswalk",
-    "color": "#00ccff",
-    "type": "polygon",
-    "attributes": []
-  },
-  {
     "name": "drivable",
     "color": "#33cc33",
     "type": "polygon",
-    "attributes": []
+    "attributes": [
+      {
+        "name": "area_type",
+        "mutable": false,
+        "input_type": "select",
+        "default_value": "direct",
+        "values": [
+          "direct",
+          "alternative"
+        ]
+      }
+    ]
   },
   {
     "name": "traffic_light",
@@ -63,6 +84,28 @@
           "off",
           "unknown"
         ]
+      },
+      {
+        "name": "type",
+        "mutable": false,
+        "input_type": "select",
+        "default_value": "vehicle",
+        "values": [
+          "vehicle",
+          "pedestrian",
+          "beacon"
+        ]
+      },
+      {
+        "name": "facing",
+        "mutable": false,
+        "input_type": "select",
+        "default_value": "front",
+        "values": [
+          "front",
+          "side",
+          "back"
+        ]
       }
     ]
   },
@@ -75,32 +118,32 @@
         "name": "group",
         "mutable": false,
         "input_type": "select",
-        "default_value": "cam",
+        "default_value": "prohibitory",
         "values": [
-          "cam",
-          "nguy_hiem",
-          "hieu_lenh",
-          "chi_dan",
-          "phu"
+          "prohibitory",
+          "mandatory",
+          "warning",
+          "information",
+          "supplementary",
+          "other"
+        ]
+      },
+      {
+        "name": "facing",
+        "mutable": false,
+        "input_type": "select",
+        "default_value": "front",
+        "values": [
+          "front",
+          "side",
+          "back"
         ]
       }
     ]
   },
   {
-    "name": "stop_line",
-    "color": "#ffffff",
-    "type": "polyline",
-    "attributes": []
-  },
-  {
-    "name": "road_arrow",
-    "color": "#cc66ff",
-    "type": "polygon",
-    "attributes": []
-  },
-  {
-    "name": "road_text",
-    "color": "#66ffcc",
+    "name": "crosswalk",
+    "color": "#00ccff",
     "type": "polygon",
     "attributes": []
   }

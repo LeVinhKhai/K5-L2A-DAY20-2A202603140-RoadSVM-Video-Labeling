@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flow làm bài · Lab Day 20 · Xưởng nhãn video Road/SVM</title>
+<style>
+  :root{--bg:#f5f4ef;--card:#fff;--ink:#1c1c1a;--muted:#6b6a64;--line:#e3e1d9;
+    --A:#2563eb;--B:#0891b2;--C:#7c3aed;--D:#d97706;--E:#059669;--ALL:#374151;--ok:#15803d;--warn:#b91c1c}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;font-size:15px}
+  .wrap{max-width:1100px;margin:0 auto;padding:24px 18px 80px}
+  h1{font-size:25px;margin:0 0 2px}
+  .sub{color:var(--muted);margin:0 0 16px}
+  .bar{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0;border-bottom:1px solid var(--line);margin-bottom:14px}
+  .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  .names{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-bottom:10px}
+  .names label{font-size:12px;color:var(--muted);display:flex;flex-direction:column;gap:3px}
+  input[type=text],input[type=time]{font:inherit;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:#fff}
+  .btn{font:inherit;font-size:13px;padding:6px 12px;border-radius:99px;border:1px solid var(--line);background:#fff;cursor:pointer}
+  .btn.on{color:#fff;border-color:transparent}
+  .prog{font-size:13px;color:var(--muted);margin-left:auto}
+  .tag{display:inline-block;padding:1px 8px;border-radius:99px;font-size:12px;font-weight:600;color:#fff;white-space:nowrap}
+  .A{background:var(--A)}.B{background:var(--B)}.C{background:var(--C)}.D{background:var(--D)}.E{background:var(--E)}.ALL{background:var(--ALL)}
+  .step{background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:14px;overflow:hidden}
+  .step>header{display:flex;gap:12px;align-items:baseline;padding:12px 16px;background:#efede5;cursor:pointer}
+  .step>header h2{font-size:17px;margin:0;flex:1}
+  .time{font-variant-numeric:tabular-nums;font-weight:700;white-space:nowrap}
+  .dur{color:var(--muted);font-size:13px;white-space:nowrap}
+  .sdone{font-size:12px;color:var(--muted);white-space:nowrap}
+  .body{padding:12px 16px}
+  .goal{font-size:14px;margin:0 0 10px;color:#333}
+  .task{display:grid;grid-template-columns:78px 1fr;gap:10px;padding:10px 0;border-top:1px dashed var(--line)}
+  .task:first-of-type{border-top:none}
+  .who{padding-top:2px}
+  .role{font-size:11px;color:var(--muted);margin-top:3px;line-height:1.2}
+  .cp{display:flex;gap:8px;align-items:flex-start;margin:4px 0}
+  .cp input{margin-top:4px;width:16px;height:16px;flex:none;cursor:pointer}
+  .cp.done span{color:#8a8a84;text-decoration:line-through}
+  pre{background:#1c1c1a;color:#f2f1ea;padding:8px 10px;border-radius:7px;overflow-x:auto;font-size:12.5px;margin:6px 0 6px 24px;white-space:pre-wrap}
+  code{background:#efede5;padding:1px 5px;border-radius:4px;font-size:13px}
+  pre code{background:none;padding:0}
+  .done-when{margin:6px 0 0 24px;font-size:13px;color:var(--ok)}
+  .hand{margin:4px 0 0 24px;font-size:13px;color:#555}
+  .warn{background:#fdecec;border:1px solid #f3b4b4;border-radius:8px;padding:8px 12px;font-size:13.5px;margin:8px 0}
+  .note{background:#fff8e6;border:1px solid #f1d58a;border-radius:8px;padding:8px 12px;font-size:13.5px;margin:8px 0}
+  .gate{background:#ecfdf3;border:1px solid #9ee0b8;border-radius:8px;padding:8px 12px;font-size:13.5px;margin-top:10px}
+  table{width:100%;border-collapse:collapse;font-size:13.5px;background:#fff}
+  th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+  th{background:#efede5}
+  .hidden{display:none}
+  @media print{.bar{position:static}.btn,.names{display:none}.body{display:block!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Flow làm bài · Lab Day 20 · Xưởng nhãn video Road/SVM</h1>
+<p class="sub">Nhóm 5 người · mỗi người chỉ cần chọn tên mình ở thanh trên, làm lần lượt từng ô ☐ từ trên xuống, tick khi xong. Hết các ô = đủ bài nộp.<br>
+Repo: <code>github.com/LeVinhKhai/K5-L2A-DAY20-2A202603140-RoadSVM-Video-Labeling</code> · mọi lệnh chạy ở thư mục gốc repo.</p>
+
+<div class="bar">
+  <div class="names">
+    <label>A · Gán nhãn + Data lead<input type="text" data-p="A" placeholder="Tên A"></label>
+    <label>B · Gán nhãn → Reviewer (R2)<input type="text" data-p="B" placeholder="Tên B"></label>
+    <label>C · Gán nhãn → Guideline owner (R2)<input type="text" data-p="C" placeholder="Tên C"></label>
+    <label>D · Reviewer → Gán nhãn (R2)<input type="text" data-p="D" placeholder="Tên D"></label>
+    <label>E · Guideline owner → Gán nhãn (R2)<input type="text" data-p="E" placeholder="Tên E"></label>
+    <label>Giờ bắt đầu<input type="time" id="start" value="09:30"></label>
+  </div>
+  <div class="row" id="filters">
+    <button class="btn on ALL" data-f="ALL">Cả nhóm</button>
+    <button class="btn" data-f="A">A</button><button class="btn" data-f="B">B</button>
+    <button class="btn" data-f="C">C</button><button class="btn" data-f="D">D</button><button class="btn" data-f="E">E</button>
+    <button class="btn" id="reset" title="Bỏ tick tất cả">↺ Bỏ tick</button>
+    <span class="prog" id="prog"></span>
+  </div>
+</div>
+
+<div class="note"><b>Quy tắc buổi (mất điểm nếu vi phạm):</b> mọi quyết định về quy tắc phải ghi lại · không sửa guideline bằng lời, mọi thay đổi qua form (−5) · mọi kết luận có số liệu cụ thể, không "khoảng", "chắc là" (−5 mỗi lần) · clip chưa có nguồn hợp lệ thì chưa gán · ảnh đưa ra ngoài nhóm phải làm mờ biển số, mặt người, che GPS · không dùng clip quay khi người quay đang lái (thu thập = 0/10).</div>
+
+<div id="steps"></div>
+
+<h2 style="font-size:18px;margin-top:28px">Bảng nộp cuối buổi (thư mục Drive nhóm)</h2>
+<table id="deliver">
+  <tr><th>File</th><th>Ai chịu trách nhiệm</th><th>Tạo ở bước</th><th>Lệnh / nguồn</th></tr>
+</table>
+<p class="sub" style="margin-top:10px">Không gửi video gốc qua email. Video và ảnh không đẩy lên GitHub (đã chặn bằng <code>.gitignore</code>); chúng chỉ nằm trên Drive lớp.</p>
+</div>
+
+<script>
+const P = {A:"Gán nhãn + Data lead",B:"Gán nhãn → Reviewer",C:"Gán nhãn → Guideline owner",D:"Reviewer → Gán nhãn",E:"Guideline owner → Gán nhãn"};
+// mỗi task: [người, [checkpoint...]] ; checkpoint: {t: text, c: code?, d: done-when?}
+const STEPS = [
+{id:"s0",dur:0,title:"Bước 0 · Chuẩn bị máy (làm ngay, trước Kickoff)",goal:"Ai cũng có repo, chạy được code, biết vai của mình.",tasks:[
+ ["A",[{t:"Đẩy repo lên GitHub lần đầu (nếu chưa):",c:"bash ~/Documents/AITHUCCHIENL23/Lab4_12/push_lab20.sh",d:"Trang GitHub của repo hiện README và thư mục code/."},
+       {t:"Sửa tên nhóm trong <code>team.json</code> → <code>\"team\": \"&lt;tên nhóm&gt;\"</code>, rồi đặt lại tên 2 clip đã có:",c:"python3 code/import_frames.py ~/Downloads/lab_day20_clips/c01 c01\npython3 code/import_frames.py ~/Downloads/lab_day20_clips/c02 c02\ngit add -A && git commit -m \"team name\" && git push"},
+       {t:"Thêm 4 bạn còn lại làm collaborator: GitHub → Settings → Collaborators → Add people."}]],
+ ["ALL",[{t:"Clone repo và tự kiểm code (cần python3 + ffmpeg; macOS: <code>brew install ffmpeg</code>):",c:"git clone https://github.com/LeVinhKhai/K5-L2A-DAY20-2A202603140-RoadSVM-Video-Labeling.git\ncd K5-L2A-DAY20-2A202603140-RoadSVM-Video-Labeling\nmake handcheck   # phải ra: TẤT CẢ ĐÚNG\nmake selftest    # phải ra: TẤT CẢ ĐẠT",d:"Cả 2 lệnh đều đạt."},
+         {t:"Đăng nhập được CVAT của lớp và thư mục Drive của nhóm."},
+         {t:"Mỗi người có sẵn ≥ 2 video đúng quy cách (tự quay, người quay KHÔNG phải người lái; hoặc dashcam người thân có đồng ý; hoặc link YouTube <b>Creative Commons</b>) + ghi sẵn nguồn: ai quay, ngày, nơi / URL + giấy phép."}]]
+]},
+{id:"s1",dur:10,title:"Kickoff · chia vai",goal:"Chốt tên A–E ở thanh trên. Coach xem nhanh video mỗi người mang theo.",tasks:[
+ ["ALL",[{t:"Điền tên 5 người vào thanh trên cùng; mỗi người bấm nút tên mình để chỉ xem việc của mình."},
+         {t:"Đọc lại vai: A điều phối dữ liệu · B, C gán nhãn · D Reviewer · E Guideline owner. Round 2 (Task 6) đổi: B → Reviewer, C → Guideline owner, A/D/E gán nhãn."}]]
+]},
+{id:"s2",dur:25,title:"Task 0 · Thu thập & chuẩn hoá dữ liệu",goal:"10 clip × 20 frame, sources.csv đủ, task CVAT tạo xong. Coach kiểm ở cuối bước.",tasks:[
+ ["ALL",[{t:"(7′) Đưa video vào thư mục <code>raw/</code> trên Drive nhóm, tên <code>v03.mp4 … v10.mp4</code> (v01, v02 đã có = 2 clip YouTube CC). Gửi cho A thông tin nguồn của video mình."}]],
+ ["A",[{t:"(7′) Loại video sai quy cách: tua nhanh, quay dọc, rung mạnh, chữ/logo che &gt;10%, quay trong cabin, tai nạn, đã ghép/chỉnh màu mạnh, quay khi đang lái."},
+       {t:"(6′) Mỗi video chọn 1 đoạn 4 s nhìn rõ mặt đường, điền 1 dòng <code>sources.csv</code> cho mỗi clip (đủ cột: clip_id, video_file, source_type, url_or_owner, licence_or_consent, recorded_date, location, start_time, scene, conditions, overlap, note)."},
+       {t:"Ghi <code>overlap = yes</code> cho 2 clip khó nhất. Gợi ý: <b>c01</b> (vạch mờ, Hà Nội) + <b>c02</b> (giao lộ có đèn, xe máy che vạch) — đã đúng yêu cầu ≥1 giao lộ có đèn + ≥1 vạch mờ."},
+       {t:"(7′) Cắt frame + contact sheet, rồi kiểm:",c:"cp <video> raw/v03.mp4 ...      # chép video vào raw/ của repo\nmake clips                       # cắt 20 frame/clip + contact_sheet.jpg\nmake check                       # dòng cuối phải là: KẾT LUẬN: ĐẠT",d:"make check ra KẾT LUẬN: ĐẠT (đủ 10 clip, 4 loại cảnh, 2 overlap, QCD-25/27 = 0 lỗi)."},
+       {t:"(5′) CVAT: tạo 1 task / clip từ 20 ảnh (nhãn: dán <code>cvat/labels_road_v2.json</code> vào Constructor → Raw, xoá lớp không dùng). Overlap: mỗi người gán nhãn 1 task riêng: <code>&lt;nhóm&gt;_c01_ann1</code>, <code>_ann2</code>, <code>_ann3</code> (tương tự c02)."},
+       {t:"Upload <code>sources.csv</code>, <code>contact_sheet.jpg</code>, <code>frames/</code> lên Drive; commit <code>sources.csv</code>:",c:"git add sources.csv && git commit -m \"T0 sources\" && git push"}]],
+ ["B",[{t:"Nếu thiếu video: tìm YouTube → Bộ lọc → <b>Creative Commons</b> (tối đa 7′). Mở trang video kiểm dòng giấy phép \"Creative Commons Attribution\" <b>trước</b> khi tải, ghi URL + tên kênh + giấy phép + start_time cho A.",c:"yt-dlp -f \"bv*[height<=1080]\" -o raw/v05.mp4 URL"},
+       {t:"Hỗ trợ A chọn đoạn 4 s và đánh dấu loại cảnh từng clip."}]],
+ ["C",[{t:"Mở <code>contact_sheet.jpg</code> + <code>contact/cXX.jpg</code>: báo A clip nào mờ, chói nắng, không thấy phần tử đường để thay trước 10:05."}]],
+ ["D",[{t:"Kiểm chéo <code>sources.csv</code>: mỗi clip có nguồn + giấy phép/đồng ý; không có YouTube giấy phép chuẩn / TikTok / Facebook không rõ chủ; đủ ≥2 mỗi loại cảnh (giao lộ có đèn · vạch rõ · hẻm/vạch mờ/không vạch · nhiều biển)."},
+       {t:"Soạn câu trả lời coach: <i>\"Nhóm đã loại clip nào, vì sao?\"</i> (có số: loại mấy video, lý do)."}]],
+ ["E",[{t:"Tạo trên Drive nhóm các thư mục: <code>raw/ frames/ cvat_export/ guideline/ reports/ present/ code/</code>; mở Sheet lớp, tìm dòng của nhóm."},
+       {t:"Mở <code>guideline/guideline_v0.md</code> để chuẩn bị cho Task 1."}]]
+],gate:"Mốc coach kiểm: đủ 10 clip × 20 frame; mỗi clip có nguồn + giấy phép; đủ 4 loại cảnh; không clip quay khi đang lái. Nếu chỉ có ≥ 8 clip hợp lệ: làm tiếp (vẫn đủ 2 overlap), ghi vào memo. &lt; 8 clip: nhận gói dự phòng của coach (thu thập tối đa 3/10). Sau mốc này không thu thập thêm."},
+{id:"s3",dur:15,title:"Task 1 · Guideline v0 (1 trang)",goal:"guideline_v0 + edge-case log ≥ 3 dòng.",tasks:[
+ ["E",[{t:"Cả nhóm xem contact sheet, liệt kê phần tử đường. Chọn <b>4–5 lớp</b> trong Road v2.0 + lý do có số liệu (vd: \"4/10 clip là hẻm không vạch nên ưu tiên drivable, traffic_sign\")."},
+       {t:"Điền <code>guideline/guideline_v0.md</code>: lớp + thuộc tính bắt buộc; <b>5 quy tắc video</b> (giữ ID, bị xe máy che tối đa bao nhiêu frame thì giữ ID, khi nào kết thúc track, khi nào mở track mới, đổi thuộc tính theo thời gian); vùng không gán (chữ giờ/tốc độ/GPS, nắp capo, vết bẩn kính); danh sách ca chưa rõ."},
+       {t:"Xuất PDF <code>guideline_v0.pdf</code> (VS Code: Markdown PDF, hoặc dán vào Google Doc → Tải PDF), bỏ vào Drive + repo:",c:"git add guideline && git commit -m \"guideline v0\" && git push",d:"Có guideline_v0.pdf một trang."}]],
+ ["A",[{t:"Gán thử <b>1 frame</b> (frame khác B, C) trong CVAT theo v0; chỗ phân vân → báo D ghi edge-case."}]],
+ ["B",[{t:"Gán thử <b>1 frame</b> khác (nên lấy frame khó nhất của overlap c02)."}]],
+ ["C",[{t:"Gán thử <b>1 frame</b> khác; tìm quy tắc nào có thể hiểu theo 2 cách."}]],
+ ["D",[{t:"Ghi <code>reports/edge_cases.csv</code> ≥ 3 dòng (cột: case_id, clip, frame, description, annotator_1/2/3, type_ABCD, cr_id, resolution).",d:"edge_cases.csv có ≥ 3 dòng."}]]
+]},
+{id:"s4",dur:15,title:"Task 2 · Chọn & đánh giá pre-label",goal:"Bảng giữ / sửa / xoá / bỏ sót trên 10 track đầu của 1 clip riêng có giao lộ.",tasks:[
+ ["B",[{t:"Chọn model (gợi ý: vạch/vùng: YOLOP, CLRNet/UFLD, SegFormer; đèn/biển: YOLO-COCO). Chạy trên 1 clip riêng có giao lộ (vd c03). <b>Model không chạy được → đổi model nhẹ chạy CPU (YOLO bản nhỏ nhất) hoặc gán tay clip đó và ghi rõ trong báo cáo.</b>"},
+       {t:"Đưa kết quả vào CVAT. <b>Export ngay bản chưa sửa</b> → <code>cvat_export/&lt;nhóm&gt;_c03_prelabel.xml</code> (CVAT for video 1.1)."},
+       {t:"Sửa 10 track đầu, export bản đã sửa → <code>&lt;nhóm&gt;_c03_prelabel_fixed.xml</code>, rồi chạy:",c:"python3 code/prelabel_acceptance.py --pre cvat_export/<nhóm>_c03_prelabel.xml \\\n  --fixed cvat_export/<nhóm>_c03_prelabel_fixed.xml --model \"<tên model>\" --first 10",d:"In ra bảng giữ / sửa / xoá / bỏ sót + ID switch trước khi sửa; ghi reports/prelabel_c03.md."}]],
+ ["D",[{t:"Cùng B đếm và chọn <b>3 chỗ model bỏ sót</b> → thêm vào <code>edge_cases.csv</code>."}]],
+ ["E",[{t:"Điền <code>reports/prelabel_report.md</code>: model cho lớp nào, tỉ lệ giữ/sửa/xoá/bỏ sót, ID switch, 3 chỗ bỏ sót, <b>2 dòng lý do</b> chốt pre-label cho Round 1.",d:"prelabel_report.md đủ số liệu."}]],
+ ["A",[{t:"Đẩy pre-label đã chốt vào các task CVAT (nếu dùng) cho Round 1."}]],
+ ["C",[{t:"Đọc trước định nghĩa F1, kappa, ID switch, flicker trong <code>docs/giai_thich_code.md</code> (C chạy đo đồng thuận ở Task 4)."}]]
+]},
+{id:"s5",dur:30,title:"Task 3 · Round 1: gán nhãn độc lập",goal:"Mọi clip có file export CVAT for video 1.1. Overlap: 3 người, 3 bản riêng, KHÔNG trao đổi.",tasks:[
+ ["ALL",[{t:"Quy tắc khi gán: vật còn trong cảnh giữ nguyên ID · vạch bị xe máy che rồi hiện lại: chắc cùng vạch thì giữ ID, không chắc thì mở track mới + ghi edge-case · đèn đổi màu thật thì đổi <code>color</code> đúng tại frame đổi, không để nhảy qua lại · vẽ ở keyframe, để CVAT nội suy, chỉ sửa frame lệch · không vẽ vào vùng không gán · mỗi người ghi ≥ 2 chỗ đã sửa pre-label."},
+         {t:"Export: Menu task → Export → <b>CVAT for video 1.1</b>, tên <code>nhom_clip_nguoigan.xml</code>, bỏ vào thư mục Drive <code>cvat_export/</code> (hoặc commit vào repo)."}]],
+ ["A",[{t:"Gán <b>c01, c02</b> trên task <code>_ann1</code> (ngồi tách, không trao đổi) → export <code>&lt;nhóm&gt;_c01_ann1.xml</code>, <code>&lt;nhóm&gt;_c02_ann1.xml</code>."},{t:"Gán clip riêng <b>c03, c04</b> → export <code>&lt;nhóm&gt;_c03_ann1.xml</code>, <code>&lt;nhóm&gt;_c04_ann1.xml</code>.",d:"4 file XML."}]],
+ ["B",[{t:"Gán <b>c01, c02</b> trên task <code>_ann2</code> → <code>&lt;nhóm&gt;_c01_ann2.xml</code>, <code>&lt;nhóm&gt;_c02_ann2.xml</code>."},{t:"Gán clip riêng <b>c05, c06</b> → <code>&lt;nhóm&gt;_c05_ann2.xml</code>, <code>&lt;nhóm&gt;_c06_ann2.xml</code>.",d:"4 file XML."}]],
+ ["C",[{t:"Gán <b>c01, c02</b> trên task <code>_ann3</code> → <code>&lt;nhóm&gt;_c01_ann3.xml</code>, <code>&lt;nhóm&gt;_c02_ann3.xml</code>."},{t:"Gán clip riêng <b>c07, c08</b> → <code>&lt;nhóm&gt;_c07_ann3.xml</code>, <code>&lt;nhóm&gt;_c08_ann3.xml</code>.",d:"4 file XML."}]],
+ ["D",[{t:"Gán clip riêng <b>c09</b> → <code>&lt;nhóm&gt;_c09_ann4.xml</code>."},
+       {t:"Kiểm chéo clip riêng của A, B, C, E bằng code rồi xem lại bằng mắt; lỗi thật ghi theo mã QC:",c:"python3 code/check_tracks.py cvat_export/<nhóm>_c0[3-9]_*.xml cvat_export/<nhóm>_c10_*.xml",d:"reports/check_tracks.md; báo người gán sửa lỗi QCV-21…24."}]],
+ ["E",[{t:"Gán clip riêng <b>c10</b> → <code>&lt;nhóm&gt;_c10_ann5.xml</code>."},{t:"Gom đủ 6 file overlap + 8 file clip riêng vào <code>cvat_export/</code> của repo, commit:",c:"git add cvat_export && git commit -m \"Round 1 export\" && git push",d:"Đủ 14 file XML."}]]
+],gate:"Trễ quá 5′ thì bớt clip riêng. KHÔNG bao giờ bớt overlap clip, Task 4, Task 5. Tỉ lệ sửa pre-label = 0 là dấu hiệu chưa xem kỹ từng track."},
+{id:"s6",dur:15,title:"Task 4 · Đo đồng thuận v0",goal:"Báo cáo đồng thuận v0 + 3 chỗ thấp nhất.",tasks:[
+ ["C",[{t:"<code>git pull</code> để lấy đủ 6 file overlap, chạy:",c:"git pull\nmake iaa-v0 OVERLAP=\"c01 c02\"\n# chưa chạy kịp code? tính tay 5 frame/clip:\n# python3 code/iaa_video.py --clips c01 c02 --tag v0 --sample 5",d:"Terminal in KẾT LUẬN v0: F1, độ lệch vạch (đạt ≤5 px), kappa (≥0,8 tốt, <0,6 sửa quy tắc), ID switch, flicker; ghi reports/iaa_v0.md + .csv."},
+       {t:"Điền tab <b>\"Bảng đồng thuận\"</b> trong Sheet lớp (1 dòng/nhóm, ghi cả loại cảnh của 2 overlap clip)."},
+       {t:"Chép <b>3 chỗ đồng thuận thấp nhất</b> (cuối báo cáo) cho D và E.",c:"git add reports && git commit -m \"IAA v0\" && git push"}]],
+ ["D",[{t:"Đọc <code>reports/iaa_v0.md</code>; nếu F1 &gt; 0,95 → kiểm lại: có ai giữ nguyên pre-label / nhìn bài nhau / overlap quá dễ không."}]],
+ ["ALL",[{t:"Lưu ý: chỉ so v0 với v1 của chính nhóm; so với nhóm khác chỉ khi cùng loại cảnh."}]]
+]},
+{id:"s7",dur:10,title:"Nghỉ 10′",goal:"",tasks:[]},
+{id:"s8",dur:20,title:"Task 5 · Xử lý bất đồng & sửa guideline",goal:"edge-case log ≥ 5 ca, ≥ 3 form (≥ 1 được Approve), guideline v1 + changelog.",tasks:[
+ ["D",[{t:"(8′) Dẫn cả nhóm phân loại từng chỗ khác nhau trên overlap: <b>A</b> một người gán sai · <b>B</b> quy tắc chưa rõ, đọc ra 2 cách · <b>C</b> hình quá mờ/khó, \"không gán\" cũng đúng · <b>D</b> lỗi dữ liệu (chữ in trên hình, chói, kính bẩn, frame trùng)."},
+       {t:"Ghi <code>reports/edge_cases.csv</code> đủ <b>≥ 5 ca</b>: clip, frame, mô tả, cách gán của từng người, loại A–D.",d:"≥ 5 dòng có bằng chứng (clip + frame)."}]],
+ ["A",[{t:"Lỗi loại <b>D</b>: ghi vào cột <code>note</code> của <code>sources.csv</code> + báo E thêm vào vùng không gán. Không thay clip."},
+       {t:"Lỗi loại <b>A</b> của chính mình: tự sửa nhãn (không gửi form cho loại A — sẽ bị Reject)."}]],
+ ["B",[{t:"Tự sửa lỗi loại A của mình; chụp ảnh bằng chứng cho form (<b>làm mờ biển số, mặt người, che GPS</b>)."}]],
+ ["C",[{t:"Tự sửa lỗi loại A của mình; giúp E viết <code>proposed_rule</code> cụ thể, kiểm tra được."}]],
+ ["E",[{t:"Gửi <b>≥ 3 form</b> Google Form của lớp cho ca loại B/C. Mỗi form: bằng chứng (vd <code>c02 f08–f15</code> + ảnh đã làm mờ), quy tắc đang dùng, vấn đề (2 cách hiểu), quy tắc đề xuất, ảnh hưởng (lớp nào, bao nhiêu track)."},
+       {t:"Chép từng form vào <code>reports/cr_forms.csv</code> (cr_id = CR-&lt;nhóm&gt;-số); coach trả lời thì điền <code>status</code> = Approve / Reject / Need info + <code>coach_note</code>. Need info → bổ sung clip + frame + quy tắc cụ thể, gửi lại.",d:"≥ 3 form, ≥ 1 Approve."},
+       {t:"Tạo <code>guideline/guideline_v1.md</code> (chép v0 + sửa theo form Approve, ghi mã form), thêm 1 dòng/thay đổi vào <code>guideline/changelog.md</code>; xuất <code>guideline_v1.pdf</code>:",c:"git add guideline reports && git commit -m \"guideline v1\" && git push",d:"guideline_v1.pdf + changelog mỗi dòng có mã form."}]]
+]},
+{id:"s9",dur:20,title:"Task 6 · ĐỔI VAI · Round 2 · QC · Quyết định",goal:"Vai mới: A, D, E gán nhãn · B Reviewer · C Guideline owner. Ra đồng thuận v1, team-gold, Phiếu QC 2 ≥ 60 nhãn, memo quyết định.",tasks:[
+ ["A",[{t:"(8′) Theo guideline v1, sửa các track bị ảnh hưởng trên bản <code>_ann1</code> của c01, c02 → export đè cùng tên.",d:"&lt;nhóm&gt;_c01_ann1.xml, _c02_ann1.xml (v1)."}]],
+ ["D",[{t:"(8′) Sửa theo v1 trên bản <code>_ann2</code> của c01, c02 → export đè cùng tên."}]],
+ ["E",[{t:"(8′) Sửa theo v1 trên bản <code>_ann3</code> của c01, c02 → export đè cùng tên. Commit 6 file:",c:"git add cvat_export && git commit -m \"Round 2\" && git push"}]],
+ ["B",[{t:"(Reviewer) So 3 bản, chốt <b>team-gold</b> cho c01, c02 (lấy bản tốt nhất + sửa) → export <code>&lt;nhóm&gt;_c01_gold.xml</code>, <code>&lt;nhóm&gt;_c02_gold.xml</code>."},
+       {t:"Đo đồng thuận v1 + so v0→v1 + so với gold:",c:"git pull\nmake iaa-v1 OVERLAP=\"c01 c02\"\nmake iaa-report          # reports/iaa_report.md (v0 → v1) — FILE NỘP\nmake gold OVERLAP=\"c01 c02\"   # F1 từng người vs gold + điểm 13đ",d:"iaa_report.md có cả v0 và v1."},
+       {t:"(8′) Kiểm mẫu <b>≥ 60 nhãn</b> lấy từ các clip riêng bằng Phiếu QC 2 (mã QC1-01…12, QC2-13…20, QCV-21…24); mỗi nhãn 1 dòng trong <code>reports/qc2_sheet.csv</code>: sample_id, clip, frame, track_id, label, error_code, severity (<code>ok</code>/<code>nhẹ</code>/<code>chính</code>/<code>nặng</code>), note, checked_by."},
+       {t:"Kiểm 3 mã dữ liệu QCD-25…27 trên toàn bộ sources.csv và frames/; lỗi nào thì thêm dòng vào qc2_sheet (error_code QCD-2x):",c:"make check",d:"qc2_sheet.csv ≥ 60 nhãn đã kiểm."}]],
+ ["C",[{t:"(Guideline owner mới) Chạy quyết định, đọc dòng QUYẾT ĐỊNH ở terminal:",c:"git pull\nmake decide     # Release / Hold / Rework + reports/decision.md\nmake report     # bảng tổng hợp ĐẠT / CHƯA ĐẠT mọi tiêu chí",d:"decision.md đủ 5 dòng."},
+       {t:"Mở <code>reports/decision.md</code>, điền tay dòng <b>Rủi ro còn lại</b> (vd: chưa có cảnh đêm/mưa; lớp nào kappa &lt; 0,8; form còn Need info). Kiểm quy tắc: &lt;60 nhãn → kiểm thêm · ≥1 lỗi nặng → Rework (QCD-25 thiếu thông tin nguồn → Hold) · lỗi chính &gt;5% → Rework · còn ca chờ duyệt → Hold · còn lại → Release.",c:"git add -A && git commit -m \"QC + decision\" && git push"}]]
+]},
+{id:"s10",dur:10,title:"Task 7 · Khuôn 5 slide",goal:"present.pdf: mỗi slide vài dòng + 1 bảng/biểu đồ nhỏ, có số liệu, ảnh đã làm mờ.",tasks:[
+ ["C",[{t:"Chạy <code>make report</code>, dán bảng tổng hợp (<code>reports/summary.md</code>) vào nhóm làm số liệu chung."}]],
+ ["A",[{t:"Slide 1 · Dữ liệu & pre-label: nguồn 10 clip (tự quay / dashcam / CC), loại cảnh, clip đã loại + lý do; model, tỉ lệ giữ / sửa / xoá / bỏ sót."}]],
+ ["E",[{t:"Slide 2 · Quy trình & phân vai: ai làm gì ở round 1, đổi vai thế nào ở round 2."}]],
+ ["B",[{t:"Slide 3 · Đồng thuận v0 → v1: bảng F1, độ lệch vạch, kappa, ID switch, flicker từ <code>reports/iaa_report.md</code>."}]],
+ ["D",[{t:"Slide 4 · 2 edge case tiêu biểu: ảnh (đã làm mờ), form đã gửi, kết quả duyệt."}]],
+ ["C",[{t:"Slide 5 · Quyết định Release / Hold / Rework + 1 bài học. Ghép 5 slide → <code>present.pdf</code>, bỏ vào Drive + repo <code>present/</code>.",d:"present.pdf đủ 5 slide."}]]
+]},
+{id:"s11",dur:30,title:"Present (4′ + 1′ hỏi đáp)",goal:"Xung phong +4 điểm. Coach chấm: số liệu cụ thể, quy trình rõ, bài học, phân vai.",tasks:[
+ ["ALL",[{t:"Giơ tay xung phong sớm. Mỗi người nói đúng slide của mình (~45 giây). Không đọc chi tiết kỹ thuật, chỉ số liệu + quyết định + bài học."},
+         {t:"Hỏi hoặc trả lời hay cho nhóm khác: +2."},
+         {t:"Ai cũng phải giải thích được code tính số liệu (xem <code>docs/giai_thich_code.md</code>): F1 = 2×khớp/(A+B), kappa = (pₒ−pₑ)/(1−pₑ), flicker = giá trị chỉ kéo dài 1 frame kẹp giữa 2 đoạn giống nhau."}]]
+]},
+{id:"s12",dur:10,title:"Nộp bài · Exit ticket · Retro",goal:"Tất cả file trong bảng nộp có trên Drive nhóm.",tasks:[
+ ["ALL",[{t:"<b>Từng người</b> làm exit ticket 3 câu (tính F1 từ số nhãn khớp, đếm flicker trên chuỗi frame, chọn nguồn video hợp lệ). Ôn nhanh: <code>make handcheck</code>."}]],
+ ["E",[{t:"Điền 3 câu retro trong <code>present/retro.md</code> cùng nhóm: chỉ số nào bất ngờ nhất · quy tắc nào đổi nhiều nhất v0→v1 · thu thập lại sẽ đổi gì."}]],
+ ["A",[{t:"Chạy lần cuối, mọi dòng quan trọng phải ĐẠT, rồi đẩy repo và upload <code>code/</code> + toàn bộ file nộp lên Drive:",c:"git pull\nmake check && make report\ngit add -A && git commit -m \"Nộp bài Lab Day 20\" && git push",d:"Bảng nộp bên dưới đủ hết."}]]
+]}
+];
+const DELIVER = [
+ ["sources.csv, contact_sheet.jpg, frames/ (10 × 20)","A","Task 0","make clips · make check"],
+ ["guideline_v0.pdf","E","Task 1","guideline/guideline_v0.md → PDF"],
+ ["guideline_v1.pdf, changelog.md","E","Task 5","guideline/ (mỗi dòng changelog có mã form)"],
+ ["cvat_export/ (mỗi clip 1 file; overlap mỗi người 1 file + team-gold)","E gom · B làm gold","Task 3, 6","CVAT → Export CVAT for video 1.1"],
+ ["prelabel_report.md","E (số liệu từ B)","Task 2","code/prelabel_acceptance.py"],
+ ["iaa_report.md (v0 và v1)","C (v0) · B (v1)","Task 4, 6","make iaa-v0 · make iaa-v1 · make iaa-report"],
+ ["edge_cases.csv (≥ 5 ca) + mã các form (≥ 3)","D · E","Task 5","reports/edge_cases.csv · reports/cr_forms.csv"],
+ ["qc2_sheet.csv","B","Task 6","reports/qc2_sheet.csv (≥ 60 nhãn)"],
+ ["decision.md (memo 5 dòng)","C","Task 6","make decide (+ điền Rủi ro còn lại)"],
+ ["present.pdf (5 slide)","C ghép · mỗi người 1 slide","Task 7","present/present_outline.md"],
+ ["code/ (code nhóm tự viết)","A","Cuối buổi","thư mục code/ của repo"],
+];
+
+const store = {get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+let filter = "ALL";
+function nm(p){ if(p==="ALL") return "Cả nhóm"; const v=(store.get("name_"+p)||"").trim(); return v? v : p; }
+function tag(p){ return `<span class="tag ${p}">${nm(p)}</span>`; }
+function fmt(min){ const h=Math.floor(min/60)%24, m=min%60; return String(h).padStart(2,"0")+":"+String(m).padStart(2,"0"); }
+
+function render(){
+  const st=document.getElementById("start").value||"09:30"; let [h,m]=st.split(":").map(Number); let t=h*60+m;
+  const box=document.getElementById("steps"); box.innerHTML="";
+  STEPS.forEach(s=>{
+    const t0=t, t1=t+s.dur; t=t1;
+    const tasks=s.tasks.filter(([p])=>filter==="ALL"||p===filter||p==="ALL");
+    if(filter!=="ALL" && !tasks.length && s.tasks.length) return;
+    let html=`<header onclick="this.nextElementSibling.classList.toggle('hidden')"><span class="time">${s.dur?fmt(t0)+"–"+fmt(t1):"trước "+fmt(t0)}</span><h2>${s.title}</h2><span class="dur">${s.dur?s.dur+"′":""}</span><span class="sdone" id="sd_${s.id}"></span></header><div class="body">`;
+    if(s.goal) html+=`<p class="goal"><b>Kết quả của bước:</b> ${s.goal}</p>`;
+    tasks.forEach(([p,cps],ti)=>{
+      html+=`<div class="task"><div class="who">${tag(p)}<div class="role">${P[p]||"mọi người"}</div></div><div>`;
+      cps.forEach((c,ci)=>{
+        const key=`cp_${s.id}_${p}_${ti}_${ci}`; const on=store.get(key)==="1";
+        html+=`<label class="cp ${on?"done":""}"><input type="checkbox" data-k="${key}" ${on?"checked":""}><span>${c.t}</span></label>`;
+        if(c.c) html+=`<pre><code>${c.c.replace(/</g,"&lt;").replace(/&lt;code>/g,"")}</code></pre>`;
+        if(c.d) html+=`<div class="done-when">✔ Xong khi: ${c.d}</div>`;
+      });
+      html+=`</div></div>`;
+    });
+    if(s.gate) html+=`<div class="gate"><b>Checkpoint:</b> ${s.gate}</div>`;
+    html+=`</div>`;
+    const el=document.createElement("section"); el.className="step"; el.innerHTML=html; box.appendChild(el);
+  });
+  box.querySelectorAll("input[type=checkbox]").forEach(cb=>cb.addEventListener("change",e=>{
+    store.set(e.target.dataset.k,e.target.checked?"1":"0"); e.target.parentElement.classList.toggle("done",e.target.checked); progress();
+  }));
+  const tb=document.getElementById("deliver"); tb.querySelectorAll("tr.d").forEach(r=>r.remove());
+  DELIVER.forEach(r=>{ const tr=document.createElement("tr"); tr.className="d";
+    tr.innerHTML=`<td><code>${r[0]}</code></td><td>${r[1].replace(/\b([A-E])\b/g,(x)=>tag(x))}</td><td>${r[2]}</td><td>${r[3]}</td>`; tb.appendChild(tr); });
+  progress();
+}
+function progress(){
+  const all=[...document.querySelectorAll("#steps input[type=checkbox]")]; const d=all.filter(x=>x.checked).length;
+  document.getElementById("prog").textContent=`Đã xong ${d}/${all.length} ô (${filter==="ALL"?"cả nhóm":nm(filter)})`;
+  STEPS.forEach(s=>{ const el=document.getElementById("sd_"+s.id); if(!el) return;
+    const cbs=[...document.querySelectorAll(`#steps input[data-k^="cp_${s.id}_"]`)]; el.textContent=cbs.length?`${cbs.filter(x=>x.checked).length}/${cbs.length} ✔`:""; });
+}
+document.querySelectorAll(".names input[data-p]").forEach(i=>{ i.value=store.get("name_"+i.dataset.p)||""; i.addEventListener("input",()=>{store.set("name_"+i.dataset.p,i.value); render(); updBtns();}); });
+const stI=document.getElementById("start"); stI.value=store.get("start")||"09:30"; stI.addEventListener("input",()=>{store.set("start",stI.value);render();});
+function updBtns(){ document.querySelectorAll("#filters [data-f]").forEach(b=>{ const f=b.dataset.f; b.textContent=f==="ALL"?"Cả nhóm":nm(f); b.className="btn"+(f===filter?" on "+f:""); }); }
+document.querySelectorAll("#filters [data-f]").forEach(b=>b.addEventListener("click",()=>{filter=b.dataset.f; updBtns(); render();}));
+document.getElementById("reset").addEventListener("click",()=>{ if(!confirm("Bỏ tick tất cả các ô?")) return; document.querySelectorAll("#steps input[type=checkbox]").forEach(cb=>store.set(cb.dataset.k,"0")); render(); });
+updBtns(); render();
+</script>
+</body>
+</html>

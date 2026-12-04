@@ -1,39 +1,50 @@
-# Guideline v0 · Nhóm `teamA` · Road v2.0 (bản rút gọn cho dữ liệu của nhóm)
+# Guideline v0 · Nhóm `teamA` · Lab Ngày 20 (video Road)
 
-> Một trang. Guideline owner giữ file này. Mọi thay đổi sau Task 1 đi qua **form** → ghi vào `changelog.md` → bản mới ở `guideline_v1.md`.
-> Nộp bản PDF: `guideline_v0.pdf`.
+**Dựa trên:** Road v1.0 (Ngày 11) cho cách vẽ và thuộc tính, cùng danh sách lớp Road v2.0 của đề Ngày 20. Chỗ nào khác Road v2.0 phát trong buổi thì **làm theo Road v2.0**.
+**Phạm vi:** 10 clip × 20 frame (4 s, 5 fps), camera trước gắn trên ô tô hoặc xe máy, đường Việt Nam. Xuất **CVAT for video 1.1**.
+**Không gán:** xe máy, ô tô, xe tải, xe buýt, người đi bộ, người đi xe đạp. Khi các vật này che phần tử đường thì bật `occluded` cho phần tử đó.
 
-## 1. Lớp đã chọn (4–5 lớp) và lý do
+## 1. Lớp chọn (5) và lý do
 
-| Lớp | Cách vẽ | Thuộc tính bắt buộc | Lý do chọn (có số liệu từ contact sheet) |
+| Label | Dạng CVAT | Thuộc tính (tên giữ như Road v1.0) | Lý do chọn |
 |---|---|---|---|
-| `lane` | polyline | `type` (solid/dashed/double_solid/solid_dashed), `color` (white/yellow), `occluded` | vd: 7/10 clip có vạch làn |
-| `drivable` | polygon | `occluded` | vd: 4/10 clip là hẻm không vạch |
-| `traffic_light` | box | `color` (red/yellow/green/off/unknown), `occluded` | vd: ≥2 giao lộ có đèn |
-| `traffic_sign` | box | `group` (cam/nguy_hiem/hieu_lenh/chi_dan/phu), `occluded` | vd: 2 đoạn nhiều biển |
-| `crosswalk` *(tuỳ chọn)* | polygon | `occluded` | |
+| `lane` | polyline | position L1/R1/L2/R2/other · style solid/dashed · color white/yellow/other · kind single/double | __/10 clip có vạch (c01 vạch mờ, c02 giao lộ) |
+| `drivable` | polygon | area_type direct/alternative | __/10 clip là hẻm hoặc không vạch: chỉ lớp này mô tả được đường |
+| `traffic_light` | rectangle | color red/yellow/green/off/unknown (**đổi theo frame**) · type vehicle/pedestrian/beacon · facing front/side/back | ≥ 2 giao lộ có đèn (c02, …) |
+| `traffic_sign` | rectangle | group prohibitory/mandatory/warning/information/supplementary/other · facing | ≥ 2 đoạn nhiều biển |
+| `crosswalk` | polygon | — | có ở giao lộ (c02 …) |
 
-Không gán: xe máy, ô tô, xe tải, xe buýt, người đi bộ, người đi xe đạp. Khi các vật này che phần tử đường → đánh dấu `occluded` cho phần tử đó.
+Không chọn `road_curb`, `stop_line`, `road_arrow`, `road_text`: xuất hiện trong ít hơn __/10 clip. Mép đường không sơn được tính vào biên của `drivable`.
+**group** theo QCVN 41:2024: prohibitory = biển cấm · mandatory = hiệu lệnh · warning = nguy hiểm và cảnh báo · information = chỉ dẫn · supplementary = biển phụ.
 
-## 2. Năm quy tắc quan trọng nhất cho video
+## 2. Cách vẽ (giữ nguyên Road v1.0)
 
-1. **Giữ ID:** vật còn trong cảnh thì giữ nguyên ID suốt clip.
-2. **Bị xe máy che:** bị che ≤ __ frame liên tiếp và chắc là cùng vật → giữ ID cũ, đánh dấu `occluded`; không chắc → mở track mới và ghi `edge_cases.csv`.
-3. **Kết thúc track:** khi vật ra khỏi khung hình (hoặc bị che quá __ frame) → đặt `outside` ở frame đầu tiên không còn thấy.
-4. **Mở track mới:** chỉ khi xuất hiện vật mới / sau khi đã kết thúc track cũ theo quy tắc 3.
-5. **Đổi thuộc tính theo thời gian:** chỉ đổi đúng tại frame thực tế đổi (vd đèn đỏ → xanh). Không để thuộc tính nhảy qua lại giữa 2 frame liền nhau.
+- **lane:** đặt trên tâm vệt sơn, vẽ từ gần xe ra xa. Vạch đứt vẽ thành **một** polyline. Đoạn bị che ngắn thì nối liền qua và bật `occluded`. Dừng ở điểm xa nhất còn thấy vạch. Lệch tối đa **5 px**. Position tính theo làn đang đi.
+- **drivable:** phần đường "đi được nếu đường trống". Không khoét lỗ quanh xe khác. Không gồm lề, vỉa hè, thân xe mình, dải đỗ sát lề.
+- **Đèn / biển:** vẽ khi cao **≥ 8 px**. Hộp sát vỏ đèn hoặc mép biển, không gồm cần treo. `color` là màu đang sáng trong frame đó. Biển phụ vẽ hộp riêng với group supplementary. Biển in trên xe hoặc ảnh phản chiếu thì không gán.
 
-Cách vẽ: vẽ ở **keyframe**, để CVAT nội suy; chỉ sửa frame bị lệch.
+## 3. Năm quy tắc cho video
 
-## 3. Vùng không gán
+1. **Giữ ID:** một vật một track suốt clip. Xe chuyển làn thì chỉ đổi thuộc tính `position`, ID giữ nguyên.
+2. **Bị xe máy che:** che (một phần hoặc toàn bộ) **≤ 5 frame liên tiếp (1 s)** và chắc là cùng vật thì giữ ID cũ. Các frame bị che vẫn vẽ hình ở vị trí ước lượng (để nội suy) và bật `occluded`. Che hơn 5 frame hoặc không chắc là cùng vật thì áp dụng quy tắc 3 và 4, và ghi vào `edge_cases.csv`.
+3. **Kết thúc track:** đặt `outside` ở frame đầu tiên vật ra khỏi khung hình, đèn/biển còn nhỏ hơn 8 px, hoặc vạch hết thấy.
+4. **Mở track mới:** khi có vật mới vào hình, hoặc sau khi track cũ đã kết thúc theo quy tắc 3.
+5. **Thuộc tính theo thời gian:** chỉ đổi đúng tại frame thực tế đổi (đèn đỏ → xanh). **Không** để thuộc tính đổi qua lại giữa hai frame liền nhau. Đèn LED nháy tối ở đúng 1 frame thì giữ màu của frame trước.
 
-- Chữ giờ, tốc độ, toạ độ GPS in trên hình (góc: ____)
-- Nắp capo / taplo xe ở mép dưới hình
-- Vết bẩn, phản chiếu trên kính
+**Cách vẽ:** đặt keyframe ở frame đầu, khoảng mỗi 5 frame và tại frame thuộc tính đổi. Để CVAT nội suy phần giữa. Chỉ sửa frame nào lệch quá 5 px.
 
-## 4. Ca còn chưa rõ (cập nhật trong Task 1, chuyển sang `reports/edge_cases.csv`)
+## 4. Vùng không gán
 
-- [ ] Vạch đứt bị xe máy che hơn __ frame: giữ ID hay mở mới?
-- [ ] Đèn đếm ngược: có gán là `traffic_light` không?
-- [ ] Biển phụ dưới biển chính: gộp 1 box hay tách?
-- [ ] Hẻm không vạch: mép `drivable` lấy theo mép bê tông hay theo vật cản?
+- Chữ giờ, tốc độ, toạ độ GPS, logo do camera in lên hình.
+- Nắp capo, taplo, thân xe mình ở mép dưới hình.
+- Vết bẩn, giọt nước, phản chiếu trên kính.
+- Không dùng tag ảnh trong CVAT video. Ghi `timeofday` và `weather` vào cột `conditions` của `sources.csv`, theo định nghĩa clear/overcast/rain/fog của Road v1.0.
+
+## 5. Ca còn chưa rõ (ghi vào `reports/edge_cases.csv`, sửa qua form)
+
+- Bảng đèn **đếm ngược** cạnh cụm đèn: gộp vào hộp `traffic_light` hay bỏ?
+- Vạch đôi một liền một đứt (QCVN 1.4): `style` chọn theo nửa nào?
+- Vạch **mờ chỉ còn vệt**: còn thấy bao nhiêu thì vẫn gán `lane`?
+- Hẻm không vạch, mép bê tông lẫn vỉa hè: biên `drivable` đặt ở đâu?
+- Biển cũ và biển mới cùng cột, hoặc biển bị quảng cáo che một phần.
+- Xe máy dừng trên vạch qua đường, che gần kín `crosswalk`.
