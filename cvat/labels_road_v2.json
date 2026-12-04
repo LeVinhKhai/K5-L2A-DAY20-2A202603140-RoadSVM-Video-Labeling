@@ -1,0 +1,107 @@
+[
+  {
+    "name": "lane",
+    "color": "#ffcc00",
+    "type": "polyline",
+    "attributes": [
+      {
+        "name": "type",
+        "mutable": false,
+        "input_type": "select",
+        "default_value": "solid",
+        "values": [
+          "solid",
+          "dashed",
+          "double_solid",
+          "solid_dashed"
+        ]
+      },
+      {
+        "name": "color",
+        "mutable": false,
+        "input_type": "select",
+        "default_value": "white",
+        "values": [
+          "white",
+          "yellow"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "road_curb",
+    "color": "#ff8800",
+    "type": "polyline",
+    "attributes": []
+  },
+  {
+    "name": "crosswalk",
+    "color": "#00ccff",
+    "type": "polygon",
+    "attributes": []
+  },
+  {
+    "name": "drivable",
+    "color": "#33cc33",
+    "type": "polygon",
+    "attributes": []
+  },
+  {
+    "name": "traffic_light",
+    "color": "#ff3333",
+    "type": "rectangle",
+    "attributes": [
+      {
+        "name": "color",
+        "mutable": true,
+        "input_type": "select",
+        "default_value": "red",
+        "values": [
+          "red",
+          "yellow",
+          "green",
+          "off",
+          "unknown"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "traffic_sign",
+    "color": "#3366ff",
+    "type": "rectangle",
+    "attributes": [
+      {
+        "name": "group",
+        "mutable": false,
+        "input_type": "select",
+        "default_value": "cam",
+        "values": [
+          "cam",
+          "nguy_hiem",
+          "hieu_lenh",
+          "chi_dan",
+          "phu"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "stop_line",
+    "color": "#ffffff",
+    "type": "polyline",
+    "attributes": []
+  },
+  {
+    "name": "road_arrow",
+    "color": "#cc66ff",
+    "type": "polygon",
+    "attributes": []
+  },
+  {
+    "name": "road_text",
+    "color": "#66ffcc",
+    "type": "polygon",
+    "attributes": []
+  }
+]

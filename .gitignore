@@ -1,0 +1,30 @@
+# ---- Dữ liệu: KHÔNG đẩy lên GitHub (đề: chỉ lưu Drive lớp, không đăng công khai) ----
+raw/*
+!raw/.gitkeep
+frames/*
+!frames/.gitkeep
+contact/
+contact_sheet.jpg
+*.mp4
+*.mov
+*.avi
+*.mkv
+*.webm
+*.jpg
+*.jpeg
+*.png
+*.heic
+*.zip
+*.tar
+*.tar.gz
+
+# ---- Máy / môi trường ----
+.DS_Store
+__pycache__/
+*.pyc
+.venv/
+venv/
+.ipynb_checkpoints/
+.tmp_sheet/
+.vscode/
+.idea/

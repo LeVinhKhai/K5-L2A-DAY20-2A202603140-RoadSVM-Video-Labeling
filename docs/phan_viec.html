@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phân việc nhóm 5 người · Lab Day 20</title>
+<style>
+  :root{
+    --bg:#f6f5f1; --card:#fff; --ink:#1d1d1b; --muted:#6b6a65; --line:#e2e0d8;
+    --A:#2563eb; --B:#0891b2; --C:#7c3aed; --D:#d97706; --E:#059669;
+    --warn:#b91c1c;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;font-size:15px}
+  .wrap{max-width:1080px;margin:0 auto;padding:32px 20px 64px}
+  h1{font-size:26px;margin:0 0 4px}
+  h2{font-size:19px;margin:36px 0 12px;padding-bottom:6px;border-bottom:2px solid var(--line)}
+  h3{font-size:16px;margin:0 0 6px}
+  .sub{color:var(--muted);margin:0 0 20px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin-bottom:12px}
+  table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;font-size:14px}
+  th,td{padding:9px 11px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+  th{background:#efede6;font-weight:600}
+  tr:last-child td{border-bottom:none}
+  code{background:#efede6;padding:1px 5px;border-radius:4px;font-size:13px}
+  .tag{display:inline-block;padding:1px 8px;border-radius:99px;font-size:12px;font-weight:600;color:#fff;white-space:nowrap}
+  .A{background:var(--A)} .B{background:var(--B)} .C{background:var(--C)} .D{background:var(--D)} .E{background:var(--E)}
+  .names{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
+  .names label{display:flex;flex-direction:column;font-size:13px;color:var(--muted);gap:4px}
+  .names input{font:inherit;padding:7px 9px;border:1px solid var(--line);border-radius:6px}
+  .people{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px}
+  .person{border-top:5px solid}
+  .person.pA{border-top-color:var(--A)} .person.pB{border-top-color:var(--B)} .person.pC{border-top-color:var(--C)} .person.pD{border-top-color:var(--D)} .person.pE{border-top-color:var(--E)}
+  .person ul{margin:6px 0 0;padding-left:18px}
+  .person li{margin-bottom:4px}
+  .role{font-size:13px;color:var(--muted);margin-bottom:6px}
+  .note{background:#fff8e6;border:1px solid #f1d58a;border-radius:8px;padding:10px 14px;font-size:14px;margin:10px 0}
+  .rule{background:#fdecec;border:1px solid #f3b4b4;border-radius:8px;padding:10px 14px;font-size:14px}
+  .rule li{margin-bottom:3px}
+  .sg{font-size:11px;font-weight:600;color:var(--muted);border:1px solid var(--line);border-radius:4px;padding:0 5px;margin-left:4px;white-space:nowrap}
+  .time{white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:600}
+  @media print{.names{display:none}body{background:#fff}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<h1>Phân việc nhóm 5 người · Lab Day 20</h1>
+<p class="sub">Xưởng nhãn video Road/SVM · 09:30–13:00 · 10 clip × 20 frame = 200 frame</p>
+
+<div class="card">
+  <h3>Điền tên thành viên (cả trang tự cập nhật)</h3>
+  <div class="names">
+    <label>Người A: gán nhãn kiêm Data lead<input data-p="A" value="A"></label>
+    <label>Người B: gán nhãn<input data-p="B" value="B"></label>
+    <label>Người C: gán nhãn<input data-p="C" value="C"></label>
+    <label>Người D: Reviewer<input data-p="D" value="D"></label>
+    <label>Người E: Guideline owner<input data-p="E" value="E"></label>
+  </div>
+</div>
+
+<div class="card" style="font-size:14px">
+  <b>Mục lục:</b>
+  <a href="#s1">1 Vai</a> · <a href="#s2">2 Chia clip</a> · <a href="#s3">3 Việc từng người</a> · <a href="#s4">4 Lịch</a> · <a href="#s5">5 File nộp</a> · <a href="#s6">6 Luật mất điểm</a> ·
+  <a href="#s7">7 Yêu cầu dữ liệu</a> · <a href="#s8">8 Lệnh ffmpeg</a> · <a href="#s9">9 Lớp nhãn &amp; guideline</a> · <a href="#s10">10 Pre-label</a> · <a href="#s11">11 Quy tắc gán video</a> ·
+  <a href="#s12">12 Đồng thuận</a> · <a href="#s13">13 Bất đồng &amp; form</a> · <a href="#s14">14 QC &amp; quyết định</a> · <a href="#s15">15 Mẫu file</a> · <a href="#s16">16 Slide</a> · <a href="#s17">17 Chấm điểm</a> · <a href="#s18">18 Lỗi hay gặp</a> · <a href="#s19">19 Tự viết code</a> · <a href="#s20">20 Thuật ngữ</a> · <a href="#s21">21 Chuẩn bị</a>
+</div>
+
+<div class="note">
+  Phần không đánh dấu là <b>yêu cầu trong đề</b>. Phần có nhãn <span class="sg">gợi ý</span> là đề không quy định cụ thể ai làm, nhóm có thể đổi lại.
+</div>
+
+<!-- ============ 1 ============ -->
+<h2 id="s1">1. Cơ cấu vai: 3 người gán nhãn + 1 Reviewer + 1 Guideline owner</h2>
+<table>
+  <tr><th>Người</th><th>Vai round 1</th><th>Vai round 2 (Task 6)</th></tr>
+  <tr><td><span class="tag A" data-n="A">A</span></td><td>Người gán nhãn <b>kiêm Data lead</b></td><td>Người gán nhãn <span class="sg">gợi ý</span></td></tr>
+  <tr><td><span class="tag B" data-n="B">B</span></td><td>Người gán nhãn</td><td><b>Reviewer</b> <span class="sg">gợi ý</span></td></tr>
+  <tr><td><span class="tag C" data-n="C">C</span></td><td>Người gán nhãn</td><td><b>Guideline owner</b> <span class="sg">gợi ý</span></td></tr>
+  <tr><td><span class="tag D" data-n="D">D</span></td><td><b>Reviewer</b></td><td>Người gán nhãn <span class="sg">gợi ý</span></td></tr>
+  <tr><td><span class="tag E" data-n="E">E</span></td><td><b>Guideline owner</b></td><td>Người gán nhãn <span class="sg">gợi ý</span></td></tr>
+</table>
+<div class="note">
+  Đề chỉ ghi: <i>"Đổi vai: người gán nhãn ↔ Reviewer ↔ Guideline owner"</i>, để mỗi người nhìn nhãn từ góc khác. Có 2 round và <b>đổi vai đúng 1 lần</b> ở Task 6. Round 2 vẫn cần 3 người gán nhãn mà chỉ có 2 người từ vai khác chuyển sang, nên <b>bắt buộc có 1 người giữ vai gán nhãn</b>. Gợi ý để A giữ vai này vì A đã bận phần dữ liệu suốt buổi.
+</div>
+
+<!-- ============ 2 ============ -->
+<h2 id="s2">2. Chia 10 clip (Round 1 gán hết cả 10)</h2>
+<table>
+  <tr><th>Clip</th><th>Loại</th><th>Ai gán</th><th>Task CVAT / file export</th></tr>
+  <tr><td><code>c01</code>, <code>c02</code></td><td><b>Overlap</b>: 2 clip khó nhất, ≥1 giao lộ có đèn và ≥1 đoạn vạch mờ hoặc bị xe máy che nhiều</td>
+      <td><span class="tag A" data-n="A">A</span> <span class="tag B" data-n="B">B</span> <span class="tag C" data-n="C">C</span>, mỗi người một bản riêng, <b>không trao đổi</b> cho tới Task 5</td>
+      <td>mỗi người một task: <code>nhom_c01_ann1</code>, <code>_ann2</code>, <code>_ann3</code> (tương tự c02)</td></tr>
+  <tr><td><code>c03</code>, <code>c04</code></td><td>Riêng</td><td><span class="tag A" data-n="A">A</span></td><td rowspan="5">1 task / clip · export <code>nhom_clip_nguoigan.xml</code> (CVAT for video 1.1)</td></tr>
+  <tr><td><code>c05</code>, <code>c06</code></td><td>Riêng</td><td><span class="tag B" data-n="B">B</span></td></tr>
+  <tr><td><code>c07</code>, <code>c08</code></td><td>Riêng</td><td><span class="tag C" data-n="C">C</span></td></tr>
+  <tr><td><code>c09</code></td><td>Riêng</td><td><span class="tag D" data-n="D">D</span> (Reviewer)</td></tr>
+  <tr><td><code>c10</code></td><td>Riêng</td><td><span class="tag E" data-n="E">E</span> (Guideline owner)</td></tr>
+</table>
+<p style="font-size:13px;color:var(--muted)">Số lượng đúng theo đề: mỗi người gán nhãn 2 clip riêng, Reviewer 1, Guideline owner 1. Số thứ tự clip là <span class="sg">gợi ý</span>. Khối lượng: A, B, C mỗi người khoảng 80 frame (40 overlap + 40 riêng); D, E mỗi người 20 frame.</p>
+
+<!-- ============ 3 ============ -->
+<h2 id="s3">3. Việc của từng người</h2>
+<div class="people">
+
+  <div class="card person pA">
+    <h3><span data-n="A">A</span></h3>
+    <div class="role">Người gán nhãn kiêm Data lead</div>
+    <ul>
+      <li><b>T0:</b> điều phối toàn bộ Task 0: lọc video trong <code>raw/</code> (đặt tên <code>v01.mp4…</code>), loại video sai quy cách, chạy ffmpeg / <code>code/make_clips.py</code> cắt 10 × 20 frame, tạo contact sheet, giữ <code>sources.csv</code>, tạo task CVAT, chạy <code>code/check_dataset.py</code>.</li>
+      <li><b>10:05:</b> trả lời coach về nguồn và giấy phép, và câu "Nhóm đã loại clip nào, vì sao?"</li>
+      <li><b>T1:</b> gán thử 1 frame theo v0 <span class="sg">gợi ý</span>.</li>
+      <li><b>T3:</b> gán c01, c02 trước (bản riêng), rồi c03, c04.</li>
+      <li><b>T5:</b> ghi lỗi dữ liệu loại D vào cột <code>note</code> của <code>sources.csv</code> <span class="sg">gợi ý</span>.</li>
+      <li><b>T6:</b> (vẫn gán nhãn) sửa các track bị ảnh hưởng trên c01, c02 theo v1.</li>
+    </ul>
+  </div>
+
+  <div class="card person pB">
+    <h3><span data-n="B">B</span></h3>
+    <div class="role">Người gán nhãn → Reviewer (round 2)</div>
+    <ul>
+      <li><b>T0:</b> hỗ trợ A: chọn đoạn 4 s, ghi <code>start_time</code>, đánh dấu loại cảnh; tìm video Creative Commons nếu thiếu (tối đa 7′) <span class="sg">gợi ý</span>.</li>
+      <li><b>T1:</b> gán thử 1 frame theo v0 <span class="sg">gợi ý</span>.</li>
+      <li><b>T2:</b> chạy model pre-label trên 1 clip có giao lộ, đếm giữ / sửa / xoá / bỏ sót trên 10 track đầu <span class="sg">gợi ý</span>.</li>
+      <li><b>T3:</b> gán c01, c02 trước, rồi c05, c06.</li>
+      <li><b>T6 (Reviewer):</b> so các bản overlap, chốt <b>team-gold</b>; QC ≥ 60 nhãn từ clip riêng bằng Phiếu QC 2; kiểm QCD-25…27; áp quy tắc Release / Hold / Rework.</li>
+    </ul>
+  </div>
+
+  <div class="card person pC">
+    <h3><span data-n="C">C</span></h3>
+    <div class="role">Người gán nhãn → Guideline owner (round 2)</div>
+    <ul>
+      <li><b>T0:</b> hỗ trợ cắt frame, kiểm <code>ls | wc -l</code> = 20 mỗi clip, xem contact sheet để loại clip mờ hoặc chói <span class="sg">gợi ý</span>.</li>
+      <li><b>T1:</b> gán thử 1 frame theo v0 <span class="sg">gợi ý</span>.</li>
+      <li><b>T3:</b> gán c01, c02 trước, rồi c07, c08.</li>
+      <li><b>T4:</b> chạy code đo đồng thuận <code>code/iaa_video.py</code> trên c01, c02, điền tab "Bảng đồng thuận" <span class="sg">gợi ý</span>.</li>
+      <li><b>T6 (Guideline owner):</b> giữ guideline v1 và changelog, điền đồng thuận v0 → v1, viết <code>decision.md</code> <span class="sg">gợi ý</span>.</li>
+    </ul>
+  </div>
+
+  <div class="card person pD">
+    <h3><span data-n="D">D</span></h3>
+    <div class="role">Reviewer → Người gán nhãn (round 2)</div>
+    <ul>
+      <li><b>T0:</b> kiểm chéo <code>sources.csv</code>: đủ nguồn và giấy phép, đủ 4 loại cảnh, không có clip quay khi đang lái <span class="sg">gợi ý</span>.</li>
+      <li><b>T2:</b> cùng B đánh giá pre-label, ghi 3 chỗ model bỏ sót vào edge-case log <span class="sg">gợi ý</span>.</li>
+      <li><b>T3:</b> gán clip riêng c09; xong thì <b>kiểm chéo clip riêng của người khác</b>, ghi lỗi theo mã QC (có thể chạy <code>code/check_tracks.py</code>).</li>
+      <li><b>T5:</b> dẫn việc phân loại bất đồng A / B / C / D <span class="sg">gợi ý</span>.</li>
+      <li><b>T6 (gán nhãn):</b> sửa các track bị ảnh hưởng trên c01, c02 theo v1.</li>
+    </ul>
+  </div>
+
+  <div class="card person pE">
+    <h3><span data-n="E">E</span></h3>
+    <div class="role">Guideline owner → Người gán nhãn (round 2)</div>
+    <ul>
+      <li><b>Cả buổi:</b> quản lý tên file, thư mục Drive, Sheet nhóm.</li>
+      <li><b>T1:</b> viết <b>guideline v0 một trang</b>: 4–5 lớp + lý do, thuộc tính bắt buộc, 5 quy tắc video, vùng không gán, ca chưa rõ; mở edge-case log (≥ 3 dòng).</li>
+      <li><b>T3:</b> gán clip riêng c10.</li>
+      <li><b>T5:</b> gửi <b>≥ 3 form</b> đề xuất sửa guideline; theo dõi coach duyệt; cập nhật <b>guideline v1 + changelog</b> (mỗi dòng ghi mã form).</li>
+      <li><b>T6 (gán nhãn):</b> sửa các track bị ảnh hưởng trên c01, c02 theo v1.</li>
+    </ul>
+  </div>
+
+</div>
+
+<!-- ============ 4 ============ -->
+<h2 id="s4">4. Lịch theo giờ</h2>
+<table>
+  <tr><th>Giờ</th><th>Task</th><th>Ai làm gì</th></tr>
+  <tr><td class="time">09:30–09:40</td><td>Kickoff</td><td>Chốt vai A–E; coach xem nhanh video mỗi người mang theo.</td></tr>
+  <tr><td class="time">09:40–10:05</td><td><b>T0</b> Thu thập dữ liệu</td><td>
+    <b>A</b> điều phối. Gom và lọc 7′ → chọn đoạn 6′ → cắt frame 7′ → điền <code>sources.csv</code> và tạo task CVAT 5′. Mọi người đưa video vào <code>raw/</code>. <b>Coach kiểm lúc 10:05.</b></td></tr>
+  <tr><td class="time">10:05–10:20</td><td><b>T1</b> Guideline v0</td><td><b>E</b> viết v0. Cả nhóm xem contact sheet, chọn 4–5 lớp. Gán thử 3 frame, mỗi người một frame khác nhau (gợi ý A, B, C).</td></tr>
+  <tr><td class="time">10:20–10:35</td><td><b>T2</b> Pre-label</td><td>Chạy model trên 1 clip riêng có giao lộ; đếm giữ / sửa / xoá / bỏ sót trên 10 track đầu; chốt pre-label và ghi 2 dòng lý do. (Gợi ý B và D.)</td></tr>
+  <tr><td class="time">10:35–11:05</td><td><b>T3</b> Round 1</td><td><b>A, B, C:</b> c01, c02 trước (không trao đổi), rồi clip riêng. <b>D:</b> c09 rồi kiểm chéo. <b>E:</b> c10. Export CVAT for video 1.1.</td></tr>
+  <tr><td class="time">11:05–11:20</td><td><b>T4</b> Đồng thuận v0</td><td>Chạy code đo đồng thuận nhóm tự viết (<code>code/iaa_video.py</code>) trên c01, c02: F1, độ lệch vạch, kappa, ID switch, flicker. Điền Sheet lớp, chọn 3 chỗ đồng thuận thấp nhất.</td></tr>
+  <tr><td class="time">11:20–11:30</td><td>Nghỉ</td><td></td></tr>
+  <tr><td class="time">11:30–11:50</td><td><b>T5</b> Bất đồng và sửa guideline</td><td>Phân loại A/B/C/D (8′); edge-case log ≥ 5 ca; <b>E</b> gửi ≥ 3 form; coach duyệt (8′); <b>E</b> ra v1 và changelog.</td></tr>
+  <tr><td class="time">11:50–12:10</td><td><b>T6</b> Round 2 + QC</td><td><b>Đổi vai.</b> A, D, E sửa track trên c01, c02 theo v1 (8′). B (Reviewer) chốt team-gold, đo đồng thuận v1, QC ≥ 60 nhãn (8′), quyết định và memo 5 dòng.</td></tr>
+  <tr><td class="time">12:10–12:20</td><td><b>T7</b> Slide</td><td>Điền khuôn 5 slide; ảnh phải làm mờ biển số và mặt người. Chia 5 slide cho 5 người <span class="sg">gợi ý</span>.</td></tr>
+  <tr><td class="time">12:20–12:50</td><td>Present</td><td>4′ trình bày + 1′ hỏi đáp. Xung phong được +4.</td></tr>
+  <tr><td class="time">12:50–13:00</td><td>Cuối buổi</td><td><b>Từng người</b> làm exit ticket 3 câu; cả nhóm làm retro 3 câu.</td></tr>
+</table>
+
+<!-- ============ 5 ============ -->
+<h2 id="s5">5. Sản phẩm nộp và người chịu trách nhiệm <span class="sg">gợi ý</span></h2>
+<table>
+  <tr><th>File</th><th>Phụ trách</th></tr>
+  <tr><td><code>sources.csv</code>, <code>contact_sheet.jpg</code>, <code>frames/</code> (10 × 20)</td><td><span class="tag A" data-n="A">A</span></td></tr>
+  <tr><td><code>guideline_v0.pdf</code>, <code>guideline_v1.pdf</code>, <code>changelog.md</code></td><td><span class="tag E" data-n="E">E</span></td></tr>
+  <tr><td><code>cvat_export/</code> (mỗi clip 1 file; overlap mỗi người 1 file + 1 file team-gold)</td><td>Từng người tự export · team-gold: <span class="tag B" data-n="B">B</span></td></tr>
+  <tr><td><code>prelabel_report.md</code></td><td><span class="tag B" data-n="B">B</span> <span class="tag D" data-n="D">D</span></td></tr>
+  <tr><td><code>iaa_report.md</code> (v0 và v1)</td><td><span class="tag C" data-n="C">C</span></td></tr>
+  <tr><td><code>edge_cases.csv</code> (≥ 5 ca) + mã form (≥ 3)</td><td><span class="tag E" data-n="E">E</span> <span class="tag D" data-n="D">D</span></td></tr>
+  <tr><td><code>qc2_sheet.csv</code>, <code>decision.md</code></td><td><span class="tag B" data-n="B">B</span> <span class="tag C" data-n="C">C</span></td></tr>
+  <tr><td><code>present.pdf</code></td><td>Cả nhóm</td></tr>
+  <tr><td><code>code/</code> (code nhóm tự viết, nộp kèm)</td><td><span class="tag A" data-n="A">A</span> + cả nhóm phải giải thích được</td></tr>
+</table>
+
+<!-- ============ 6 ============ -->
+<h2 id="s6">6. Luật dễ mất điểm</h2>
+<div class="rule"><ul>
+  <li>Clip quay khi người quay đang lái: clip bị loại và tiêu chí thu thập được <b>0/10</b>.</li>
+  <li>Đến 10:05 mà dưới 8 clip hợp lệ: phải dùng data dự phòng, tiêu chí thu thập tối đa <b>3/10</b>. Sau 10:05 không thu thập thêm.</li>
+  <li>Clip chưa có nguồn hợp lệ trong <code>sources.csv</code> thì <b>không đưa vào CVAT</b>.</li>
+  <li>Sửa quy tắc mà không qua form: <b>−5</b>. Kết luận không có số liệu: <b>−5 mỗi lần</b> (tối đa −10).</li>
+  <li>Overlap clip: A, B, C <b>không trao đổi</b> cho tới Task 5. Mỗi người ghi ≥ 2 chỗ đã sửa pre-label (F1 &gt; 0,95 là đáng ngờ).</li>
+  <li>Trễ Task 3 quá 5′ thì bớt clip riêng. <b>Không bao giờ</b> bớt overlap clip, Task 4 hay Task 5.</li>
+</ul></div>
+
+<div class="card" style="margin-top:12px">
+  <h3>Quy tắc buổi (đề)</h3>
+  <ul style="margin:4px 0 0;padding-left:18px">
+    <li>Mọi quyết định về quy tắc gán nhãn đều phải ghi lại.</li>
+    <li>Không sửa guideline bằng lời nói; mọi thay đổi đi qua form.</li>
+    <li>Mọi kết luận phải có số liệu cụ thể, không dùng "khoảng", "chắc là".</li>
+    <li>Clip chưa có nguồn hợp lệ thì chưa gán.</li>
+  </ul>
+</div>
+
+<!-- ============ 7 ============ -->
+<h2 id="s7">7. Yêu cầu dữ liệu</h2>
+<table>
+  <tr><th>Mục</th><th>Yêu cầu</th></tr>
+  <tr><td>Số video</td><td><b>10 video khác nhau</b>, mỗi video chỉ lấy 1 đoạn</td></tr>
+  <tr><td>Clip</td><td>Đoạn liên tục 4 s, 5 frame/giây → <b>20 frame/clip</b>, tổng 200 frame</td></tr>
+  <tr><td>Góc quay</td><td>Camera nhìn về phía trước, gắn trên ô tô hoặc xe máy (camera hành trình, action cam, điện thoại kẹp giá cố định). Quay ngang</td></tr>
+  <tr><td>Chất lượng</td><td>Video gốc từ 720p trở lên; frame xuất ra rộng 1280 px; nhìn rõ mặt đường ở nửa dưới hình</td></tr>
+  <tr><td>Loại cảnh (bắt buộc)</td><td>≥ 2 giao lộ có đèn · ≥ 2 đường có vạch rõ · ≥ 2 hẻm / vạch mờ / không vạch · ≥ 2 đoạn nhiều biển báo. Nên có ≥ 1 clip ban đêm hoặc trời mưa</td></tr>
+  <tr><td>Không dùng</td><td>Video tua nhanh · quay dọc · cầm tay rung mạnh · chữ, logo, sticker che quá 10% hình · camera trong xe quay người · cảnh tai nạn · video đã ghép hoặc chỉnh màu mạnh</td></tr>
+</table>
+
+<h3 style="margin-top:16px">Nguồn video</h3>
+<table>
+  <tr><th>Nguồn</th><th>Điều kiện</th><th>Ghi vào sources.csv</th></tr>
+  <tr><td><b>Tự quay</b> (nên dùng)</td><td>Người quay <b>không phải người lái</b>; điện thoại/camera kẹp giá cố định; tuân thủ luật giao thông</td><td>Người quay, ngày, quận/tỉnh, thiết bị</td></tr>
+  <tr><td>Camera hành trình người thân, người quen</td><td>Chủ xe đồng ý cho dùng trong lớp; chỉ dùng trong lớp</td><td>Chủ xe (viết tắt tên), "đồng ý dùng nội bộ", ngày quay</td></tr>
+  <tr><td>Video Creative Commons (YouTube lọc "Creative Commons")</td><td>Trang ghi rõ CC BY hoặc tương đương; chỉ dùng trong lớp</td><td>URL, tên kênh, giấy phép, thời điểm bắt đầu đoạn cắt</td></tr>
+  <tr><td style="color:var(--warn)"><b>Không được dùng</b></td><td colspan="2">YouTube giấy phép chuẩn · video đăng lại trên TikTok/Facebook không rõ chủ · clip tai nạn, "camera giao thông hài" · dataset có điều khoản riêng chưa đọc (WoodScape, BDD100K…)</td></tr>
+</table>
+
+<div class="rule" style="margin-top:12px"><b>An toàn và quyền riêng tư</b><ul>
+  <li>Không quay khi đang lái, không dừng đỗ sai luật để quay, không đứng dưới lòng đường.</li>
+  <li>Biển số và mặt người không gán nhưng vẫn là thông tin cá nhân. Dữ liệu chỉ lưu trong Drive của lớp, không đăng công khai.</li>
+  <li>Ảnh đưa vào slide, form, bảng chung phải <b>làm mờ biển số, mặt người</b> và <b>che toạ độ GPS</b> nếu camera in lên hình.</li>
+</ul></div>
+
+<!-- ============ 8 ============ -->
+<h2 id="s8">8. Lệnh cắt frame (Task 0)</h2>
+<div class="card">
+<p style="margin-top:0">Ví dụ video <code>v01.mp4</code>, đoạn bắt đầu ở 00:01:23:</p>
+<pre style="background:#1d1d1b;color:#f3f2ec;padding:12px 14px;border-radius:8px;overflow-x:auto;font-size:13px">mkdir -p frames/c01
+ffmpeg -ss 00:01:23 -i raw/v01.mp4 -vf "fps=5,scale=1280:-2" \
+  -frames:v 20 -q:v 2 frames/c01/teamA_c01_%03d.jpg
+ls frames/c01 | wc -l   # phải ra 20</pre>
+<ul style="padding-left:18px;margin:0">
+  <li><code>-ss</code>: thời điểm bắt đầu · <code>fps=5</code>: 5 frame/giây · <code>scale=1280:-2</code>: rộng 1280 px · <code>-frames:v 20</code>: đúng 20 frame.</li>
+  <li><code>%03d</code> đặt tên 001, 002… để CVAT xếp đúng thứ tự. Thay <code>teamA</code> bằng tên nhóm.</li>
+  <li>Video Creative Commons: <b>ghi giấy phép vào sources.csv trước</b> rồi mới tải:<br><code>yt-dlp -f "bv*[height&lt;=1080]" -o raw/v05.mp4 URL</code></li>
+  <li>Tạo contact sheet bằng code của nhóm (<code>code/make_clips.py</code>, mục 19), loại clip mờ, chói nắng, không thấy phần tử đường.</li>
+  <li>Mỗi clip một task CVAT 20 ảnh. Overlap clip: mỗi người gán nhãn một task (<code>teamA_c01_ann1</code>, <code>teamA_c01_ann2</code>…).</li>
+</ul>
+</div>
+<div class="note"><b>Coach kiểm lúc 10:05:</b> đủ 10 clip × 20 frame; mỗi clip có nguồn và giấy phép/đồng ý; đủ 4 loại cảnh; không clip nào quay khi người quay đang lái. Chuẩn bị trả lời: "Nhóm đã loại clip nào, vì sao?"<br>
+<b>Nếu trễ:</b> lúc 10:05 có ≥ 8 clip hợp lệ thì làm tiếp với số đó (vẫn đủ 2 overlap) và ghi vào memo; dưới 8 clip thì nhận data dự phòng (tối đa 3/10 điểm thu thập).</div>
+
+<!-- ============ 9 ============ -->
+<h2 id="s9">9. Lớp nhãn và guideline v0 (Task 1)</h2>
+<div class="card">
+<h3>Lớp nhãn (Guideline Road v2.0), chỉ gán phần tử đường</h3>
+<table>
+  <tr><th>Lớp</th><th>Mô tả / cách vẽ</th></tr>
+  <tr><td><code>lane</code></td><td>Vạch làn, vẽ polyline</td></tr>
+  <tr><td><code>road_curb</code></td><td>Mép đường</td></tr>
+  <tr><td><code>crosswalk</code></td><td>Vạch qua đường</td></tr>
+  <tr><td><code>drivable</code></td><td>Vùng xe chạy được, vẽ polygon</td></tr>
+  <tr><td><code>traffic_light</code></td><td>Khung chữ nhật + màu đèn</td></tr>
+  <tr><td><code>traffic_sign</code></td><td>Khung chữ nhật + nhóm biển</td></tr>
+  <tr><td><code>stop_line</code></td><td>Vạch dừng</td></tr>
+  <tr><td><code>road_arrow</code></td><td>Mũi tên trên mặt đường</td></tr>
+  <tr><td><code>road_text</code></td><td>Chữ trên mặt đường</td></tr>
+</table>
+<p style="margin-bottom:0"><b>Không gán</b> xe máy, ô tô, xe tải, xe buýt, người đi bộ, người đi xe đạp. Khi các vật này che phần tử đường thì đánh dấu phần tử đó là <code>occluded</code>. Nhóm chọn <b>4–5 lớp chính</b> và ghi lý do, không bắt buộc đủ 9 lớp. Thuộc tính từng lớp xem trong Guideline Road v2.0 phát trong buổi.</p>
+</div>
+
+<div class="card">
+<h3>Khung guideline v0 (một trang)</h3>
+<ol style="padding-left:20px;margin:4px 0">
+  <li><b>Lớp đã chọn + lý do.</b> Ví dụ: "4/10 clip là hẻm không vạch nên ưu tiên <code>drivable</code> và <code>traffic_sign</code>".</li>
+  <li><b>Thuộc tính bắt buộc</b> của từng lớp (màu đèn, kiểu/màu vạch, nhóm biển, occluded…).</li>
+  <li><b>5 quy tắc quan trọng nhất cho video:</b>
+    <ul>
+      <li>Giữ ID thế nào (vật còn trong cảnh thì giữ nguyên ID).</li>
+      <li>Xử lý khi bị xe máy che (bị che tối đa bao nhiêu frame thì vẫn giữ ID cũ).</li>
+      <li>Khi nào kết thúc một track (vật ra khỏi hình).</li>
+      <li>Khi nào mở track mới (không chắc là cùng vật thì mở mới và ghi log).</li>
+      <li>Đổi thuộc tính theo thời gian (chỉ đổi đúng tại frame thực tế đổi).</li>
+    </ul></li>
+  <li><b>Vùng không gán:</b> chữ giờ, tốc độ, GPS in trên hình; nắp capo; vết bẩn trên kính.</li>
+  <li><b>Danh sách ca còn chưa rõ.</b></li>
+</ol>
+<p style="margin-bottom:0">Gán thử 3 frame theo v0, mỗi người một frame khác nhau; chỗ phân vân ghi vào edge-case log. <b>Tự kiểm:</b> quy tắc nào có thể bị hai người hiểu theo hai cách? Nếu chưa thấy, thử frame khó nhất của overlap clip.<br>
+<b>Kết quả:</b> guideline v0 + edge-case log ≥ 3 dòng.</p>
+</div>
+
+<!-- ============ 10 ============ -->
+<h2 id="s10">10. Pre-label (Task 2)</h2>
+<table>
+  <tr><th>Loại nhãn</th><th>Gợi ý model</th><th>Hạn chế</th></tr>
+  <tr><td>Vạch làn, vùng xe chạy</td><td>YOLOP, CLRNet/UFLD, hoặc segmentation học trên Mapillary Vistas, BDD (OneFormer, SegFormer)</td><td>Hay sai khi vạch mờ, hẻm không vạch, xe máy che kín làn, đường ngập, ban đêm</td></tr>
+  <tr><td>Đèn, biển</td><td>YOLO học trên COCO (chỉ nhận ra traffic light và stop sign)</td><td>Không cho màu đèn, không biết nhóm biển VN, không đọc biển phụ, dễ nhầm đèn đếm ngược</td></tr>
+  <tr><td>Vùng, track theo điểm chọn</td><td>SAM2/SAM3 cho video (Hugging Face transformers)</td><td>Cần GPU; không tự biết lớp; CVAT bản miễn phí chỉ có SAM cho ảnh, chưa có cho video</td></tr>
+</table>
+<div class="card" style="margin-top:12px">
+<ol style="padding-left:20px;margin:0">
+  <li>Chạy model trên 1 clip 20 frame, nên chọn clip riêng có giao lộ. Không chạy được thì <b>đổi sang model nhẹ hơn chạy được trên CPU</b> (ví dụ YOLO bản nhỏ nhất), hoặc <b>gán tay clip đó</b> và ghi rõ trong báo cáo.</li>
+  <li>Đưa vào CVAT, xem <b>10 track đầu</b>, đếm: <b>giữ</b> (đúng, không sửa) · <b>sửa</b> (chỉnh hình hoặc thuộc tính) · <b>xoá</b> (sai hoặc không cần) · <b>bỏ sót</b> (model không thấy, người phải vẽ thêm).</li>
+  <li>Ghi lại: model nào cho lớp nào, tỉ lệ giữ/sửa/xoá, số ID switch trước khi sửa, 3 chỗ model bỏ sót (đưa vào edge-case log).</li>
+  <li>Chốt pre-label cho Round 1, ghi 2 dòng lý do.</li>
+</ol>
+</div>
+
+<!-- ============ 11 ============ -->
+<h2 id="s11">11. Quy tắc gán nhãn video (Task 3)</h2>
+<div class="card"><ul style="padding-left:18px;margin:0">
+  <li>Người gán nhãn làm <b>2 overlap clip trước</b>, trên task riêng, không trao đổi; xong mới làm clip riêng.</li>
+  <li>Vật còn trong cảnh thì giữ nguyên ID. Vạch bị xe máy che rồi hiện lại: chắc là cùng vạch thì giữ ID cũ; không chắc thì mở track mới và ghi edge-case log.</li>
+  <li>Đèn đổi màu thật thì đổi thuộc tính <code>color</code> đúng tại frame đổi. Không để màu nhảy qua lại giữa hai frame liền nhau.</li>
+  <li>Vẽ ở <b>keyframe</b> rồi để CVAT <b>nội suy</b>; chỉ sửa frame bị lệch. Không vẽ lại từ đầu mọi frame.</li>
+  <li>Không vẽ vào vùng không gán.</li>
+  <li>Export <b>CVAT for video 1.1</b>, tên <code>nhom_clip_nguoigan.xml</code> (ví dụ <code>teamA_c01_ann1.xml</code>).</li>
+  <li>Reviewer xong phần mình thì kiểm chéo clip riêng của người khác, ghi lỗi theo mã QC.</li>
+</ul></div>
+<div class="note"><b>Cẩn thận khi pre-label trông đã đẹp:</b> cả nhóm giữ nguyên pre-label thì đồng thuận cao nhưng sai (cùng giữ lỗi model). Tỉ lệ sửa = 0 thường là dấu hiệu chưa xem kỹ từng track.</div>
+
+<!-- ============ 12 ============ -->
+<h2 id="s12">12. Đo đồng thuận (Task 4 và Task 6)</h2>
+<p>Chạy code đo đồng thuận nhóm tự viết (<code>code/iaa_video.py</code>) trên 2 overlap clip, hoặc tính tay trên 10 frame cách đều (5 frame mỗi clip). Kiểm code trước bằng ví dụ tính tay (<code>code/hand_check.py</code>).</p>
+<table>
+  <tr><th>Chỉ số</th><th>Đo cái gì</th><th>Đọc kết quả</th></tr>
+  <tr><td><b>F1 theo lớp</b></td><td>Ghép nhãn hai người khi chồng nhau đủ nhiều (IoU ≥ 0,5); precision, recall, gộp thành F1</td><td>Gần 1 là giống. Lớp nào thấp thì quy tắc lớp đó chưa rõ</td></tr>
+  <tr><td><b>Độ lệch đường vạch</b></td><td>Khoảng cách trung bình (px) giữa hai đường vạch hai người vẽ cho cùng một vạch</td><td>Đạt khi <b>≤ 5 px</b></td></tr>
+  <tr><td><b>Cohen's kappa</b></td><td>Mức giống về thuộc tính (màu đèn, kiểu/màu vạch, nhóm biển), đã trừ phần giống ngẫu nhiên</td><td><b>≥ 0,8</b> tốt; <b>&lt; 0,6</b> cần sửa quy tắc</td></tr>
+  <tr><td><b>ID switch</b></td><td>Số lần cùng một vật bị đổi ID, hoặc hai người đặt ID khác nhau cho cùng vật</td><td>Cao là quy tắc nối track chưa rõ</td></tr>
+  <tr><td><b>Flicker</b></td><td>Số lần thuộc tính đổi giữa hai frame liền nhau mà thực tế không đổi</td><td>Cao là nhãn không ổn định theo thời gian</td></tr>
+</table>
+<div class="card" style="margin-top:12px"><ul style="padding-left:18px;margin:0">
+  <li>Điền tab <b>"Bảng đồng thuận"</b> trong Sheet lớp (mỗi nhóm một dòng; ghi cả loại cảnh của 2 overlap clip).</li>
+  <li>Chọn <b>3 chỗ đồng thuận thấp nhất</b> để xử lý ở Task 5.</li>
+  <li>So <b>v0 với v1 của chính nhóm</b>; chỉ so với nhóm khác khi cùng loại cảnh.</li>
+</ul></div>
+
+<!-- ============ 13 ============ -->
+<h2 id="s13">13. Xử lý bất đồng và form sửa guideline (Task 5)</h2>
+<table>
+  <tr><th>Loại</th><th>Nghĩa</th><th>Xử lý</th></tr>
+  <tr><td><b>A</b></td><td>Một người gán sai</td><td>Người đó sửa; <b>không</b> gửi form (gửi sẽ bị Reject)</td></tr>
+  <tr><td><b>B</b></td><td>Quy tắc chưa rõ, đọc ra hai cách</td><td>Sửa guideline (gửi form)</td></tr>
+  <tr><td><b>C</b></td><td>Hình quá mờ/khó, "không gán" cũng đúng</td><td>Sửa guideline (gửi form)</td></tr>
+  <tr><td><b>D</b></td><td>Lỗi dữ liệu: chữ in trên hình, chói nắng, kính bẩn, frame trùng</td><td>Ghi vào cột <code>note</code> của sources.csv, thêm vào vùng không gán; <b>không thay clip sau 10:05</b></td></tr>
+</table>
+<div class="card" style="margin-top:12px"><ul style="padding-left:18px;margin:0">
+  <li><b>Edge-case log ≥ 5 ca:</b> clip, frame, mô tả, cách gán của từng người, loại (A–D).</li>
+  <li><b>≥ 3 form</b> qua Google Form lớp, mỗi form có: bằng chứng (clip + frame, ảnh đã làm mờ), quy tắc đang dùng, quy tắc đề xuất, ảnh hưởng đến nhãn đã gán.</li>
+  <li>Coach trả lời <b>Approve / Reject / Need info</b>. Ca được duyệt vào tab <b>Edge Case Registry</b> chung.</li>
+  <li>Guideline owner cập nhật <b>v1 + changelog</b>, mỗi dòng ghi mã form.</li>
+</ul></div>
+<table style="margin-top:12px">
+  <tr><th>Kết quả</th><th>Khi nào</th></tr>
+  <tr><td><b>Approve</b></td><td>Có bằng chứng, quy tắc mới cụ thể và kiểm tra được</td></tr>
+  <tr><td><b>Need info</b></td><td>Chưa nói rõ ảnh hưởng đến nhãn đã gán</td></tr>
+  <tr><td><b>Reject</b></td><td>Không có bằng chứng, trái QCVN 41 hoặc Road v2.0, hoặc thực ra là loại A</td></tr>
+</table>
+
+<!-- ============ 14 ============ -->
+<h2 id="s14">14. Round 2, QC và quyết định (Task 6)</h2>
+<div class="card"><ol style="padding-left:20px;margin:0">
+  <li><b>Đổi vai.</b></li>
+  <li><b>Round 2 (8′):</b> theo v1, sửa các track bị ảnh hưởng trên 2 overlap clip. Reviewer so các bản, chốt <b>team-gold</b>.</li>
+  <li><b>Đo lại đồng thuận v1</b> trên cùng overlap clip, cùng chỉ số Task 4. Ghi v0 → v1.</li>
+  <li><b>Kiểm tra mẫu (8′):</b> ≥ 60 nhãn từ clip riêng bằng Phiếu QC 2 mở rộng; so overlap với team-gold; kiểm QCD-25…27 trên toàn bộ sources.csv và frames/.</li>
+  <li><b>Quyết định</b> theo quy tắc dưới, viết memo 5 dòng.</li>
+</ol></div>
+
+<h3 style="margin-top:16px">Phiếu QC 2 mở rộng</h3>
+<p style="font-size:14px;margin-top:0">Giữ nguyên QC1-01…QC1-12 (Day 11) và QC2-13…QC2-20 (Day 20), thêm:</p>
+<table>
+  <tr><th>Mã</th><th>Nhóm</th><th>Kiểm tra</th><th>Mức</th></tr>
+  <tr><td>QCV-21</td><td>ID</td><td>Một vật giữ một ID suốt clip; không gộp hai vật vào một ID</td><td>chính</td></tr>
+  <tr><td>QCV-22</td><td>Thuộc tính</td><td>Không flicker: thuộc tính chỉ đổi khi thực tế đổi</td><td>chính</td></tr>
+  <tr><td>QCV-23</td><td>Hình vẽ</td><td>Vạch, vùng không giật giữa hai frame liền nhau (nhảy &gt; 10 px không do xe di chuyển)</td><td>nhẹ</td></tr>
+  <tr><td>QCV-24</td><td>Vòng đời track</td><td>Track bắt đầu/kết thúc đúng lúc vật vào/ra hình; bị che thì đánh dấu occluded</td><td>chính</td></tr>
+  <tr><td>QCD-25</td><td>Nguồn</td><td>Mỗi clip có dòng sources.csv với nguồn hợp lệ + giấy phép/đồng ý. Thiếu thông tin → Hold; nguồn không được phép → loại clip</td><td><b>nặng</b></td></tr>
+  <tr><td>QCD-26</td><td>Quyền riêng tư</td><td>Ảnh đưa ra ngoài nhóm đã làm mờ biển số, mặt người; không lộ GPS</td><td>chính</td></tr>
+  <tr><td>QCD-27</td><td>Quy cách</td><td>Đúng 20 frame/clip, rộng 1280 px, đặt tên đúng, đúng thứ tự, không frame trùng</td><td>nhẹ</td></tr>
+</table>
+
+<h3 style="margin-top:16px">Quy tắc quyết định (xét theo thứ tự)</h3>
+<table>
+  <tr><th>#</th><th>Điều kiện</th><th>Kết quả</th></tr>
+  <tr><td>1</td><td>Mẫu kiểm dưới 60 nhãn</td><td>Kiểm thêm cho đủ</td></tr>
+  <tr><td>2</td><td>Có ≥ 1 lỗi nặng</td><td><b>Rework</b> (riêng QCD-25 do thiếu thông tin nguồn → <b>Hold</b>)</td></tr>
+  <tr><td>3</td><td>Lỗi chính &gt; 5% số nhãn đã kiểm</td><td><b>Rework</b></td></tr>
+  <tr><td>4</td><td>Còn ca chưa rõ chờ coach duyệt</td><td><b>Hold</b></td></tr>
+  <tr><td>5</td><td>Còn lại</td><td><b>Release</b></td></tr>
+</table>
+
+<!-- ============ 15 ============ -->
+<h2 id="s15">15. Mẫu file</h2>
+<h3>Cột của sources.csv</h3>
+<table>
+  <tr><th>Cột</th><th>Nội dung</th></tr>
+  <tr><td><code>clip_id</code>, <code>video_file</code></td><td>c01…c10; tên file video trong raw/</td></tr>
+  <tr><td><code>source_type</code></td><td><code>tu_quay</code> / <code>dashcam_nguoi_than</code> / <code>creative_commons</code></td></tr>
+  <tr><td><code>url_or_owner</code></td><td>URL video, hoặc tên viết tắt người quay / chủ xe</td></tr>
+  <tr><td><code>licence_or_consent</code></td><td>Ví dụ <code>CC BY 4.0</code>, <code>nhóm tự quay</code>, <code>chủ xe đồng ý dùng nội bộ</code></td></tr>
+  <tr><td><code>recorded_date</code>, <code>location</code></td><td>Ngày quay (nếu biết); quận/huyện, tỉnh/thành</td></tr>
+  <tr><td><code>start_time</code></td><td>Thời điểm bắt đầu đoạn 4 s (hh:mm:ss)</td></tr>
+  <tr><td><code>scene</code>, <code>conditions</code></td><td>Giao lộ có đèn / vạch rõ / hẻm–vạch mờ / nhiều biển; ngày / đêm / mưa</td></tr>
+  <tr><td><code>overlap</code></td><td><code>yes</code> cho 2 overlap clip</td></tr>
+  <tr><td><code>note</code></td><td>Chữ in trên hình, chói nắng, kính bẩn, vùng không gán; lỗi loại D tìm ở Task 5</td></tr>
+</table>
+
+<h3 style="margin-top:16px">Form đề xuất sửa guideline</h3>
+<table>
+  <tr><th>Cột</th><th>Nội dung</th></tr>
+  <tr><td><code>cr_id</code></td><td>Mã tự sinh (CR-nhóm-số)</td></tr>
+  <tr><td><code>team</code>, <code>proposer</code></td><td>Nhóm, người đề xuất</td></tr>
+  <tr><td><code>evidence</code></td><td>Clip + số frame (ví dụ <code>c03 f08–f15</code>), ảnh nếu cần (đã làm mờ)</td></tr>
+  <tr><td><code>current_rule</code></td><td>Quy tắc đang dùng</td></tr>
+  <tr><td><code>problem</code></td><td>Vì sao chưa đủ: hai cách hiểu khác nhau là gì</td></tr>
+  <tr><td><code>proposed_rule</code></td><td>Quy tắc đề xuất, cụ thể, kiểm tra được</td></tr>
+  <tr><td><code>impact</code></td><td>Nhãn đã gán bị ảnh hưởng: lớp nào, ước lượng bao nhiêu track</td></tr>
+  <tr><td><code>status</code>, <code>coach_note</code></td><td>Coach điền: Approve / Reject / Need info + lý do</td></tr>
+</table>
+
+<h3 style="margin-top:16px">Edge-case log (edge_cases.csv)</h3>
+<p style="font-size:14px;margin-top:0">Mỗi ca: clip, frame, mô tả, cách gán của từng người, loại (A–D). Tab <b>Edge Case Registry</b> chung của lớp do coach thêm dòng: mã ca, mã form gốc, mô tả, quyết định cuối, ví dụ (nhóm + clip + frame), loại cảnh, người duyệt, ngày.</p>
+
+<h3 style="margin-top:16px">Memo quyết định (decision.md, 5 dòng)</h3>
+<pre style="background:#1d1d1b;color:#f3f2ec;padding:12px 14px;border-radius:8px;overflow-x:auto;font-size:13px;white-space:pre-wrap">Nhóm: …  Guideline: v1  Ngày: …  Dữ liệu: … clip / … frame (… tự quay, … Creative Commons)
+Mẫu kiểm: … nhãn (≥ 60) · lỗi nặng: … · lỗi chính: …% · lỗi nhẹ: … · lỗi dữ liệu (QCD): …
+Đồng thuận (2 overlap clip): F1 … → …, kappa … → …, ID switch … → …
+Quyết định: Release / Hold / Rework — lý do: …
+Rủi ro còn lại: …</pre>
+
+<!-- ============ 16 ============ -->
+<h2 id="s16">16. Khuôn 5 slide (Task 7)</h2>
+<table>
+  <tr><th>Slide</th><th>Nội dung</th><th>Người trình bày <span class="sg">gợi ý</span></th></tr>
+  <tr><td>1</td><td>Dữ liệu và pre-label: nguồn 10 clip (tự quay / dashcam / CC), loại cảnh, clip đã loại; model đã dùng, tỉ lệ giữ/sửa/xoá</td><td><span class="tag A" data-n="A">A</span></td></tr>
+  <tr><td>2</td><td>Quy trình và phân vai: ai làm gì, đổi vai thế nào</td><td><span class="tag C" data-n="C">C</span></td></tr>
+  <tr><td>3</td><td>Đồng thuận v0 → v1, số liệu cụ thể</td><td><span class="tag D" data-n="D">D</span></td></tr>
+  <tr><td>4</td><td>2 edge case tiêu biểu, form đã gửi và kết quả duyệt</td><td><span class="tag E" data-n="E">E</span></td></tr>
+  <tr><td>5</td><td>Quyết định Release / Hold / Rework và 1 bài học</td><td><span class="tag B" data-n="B">B</span></td></tr>
+</table>
+<p style="font-size:14px">Mỗi slide vài dòng + một bảng hoặc biểu đồ nhỏ; ảnh frame phải làm mờ biển số, mặt người. Present tối đa 6 suất, mỗi suất 5′ (4′ + 1′ hỏi đáp). Coach chấm: số liệu cụ thể, quy trình rõ, bài học, phân vai.</p>
+
+<!-- ============ 17 ============ -->
+<h2 id="s17">17. Chấm điểm</h2>
+<table>
+  <tr><th>Tiêu chí</th><th>Cần có</th><th>Điểm</th></tr>
+  <tr><td>Thu thập dữ liệu</td><td>10 clip × 20 frame đúng quy cách; đủ 4 loại cảnh; sources.csv đủ nguồn + giấy phép/đồng ý; an toàn và quyền riêng tư</td><td>10</td></tr>
+  <tr><td>Guideline v0 → v1</td><td>v0 một trang, có lý do chọn lớp và vùng không gán; v1 có changelog ghi mã form</td><td>10</td></tr>
+  <tr><td>Đo đồng thuận</td><td>Đủ F1, kappa, ID switch, flicker; số đúng, giải thích được; có v0 và v1</td><td>12</td></tr>
+  <tr><td>Edge case và form</td><td>≥ 5 ca có bằng chứng; ≥ 3 form đúng mẫu, ≥ 1 form được duyệt</td><td>13</td></tr>
+  <tr><td>Kiểm tra và quyết định</td><td>Mẫu ≥ 60 nhãn, ghi đúng mã lỗi (kể cả QCD), quyết định khớp quy tắc và số liệu, memo đủ 5 dòng</td><td>13</td></tr>
+  <tr><td>Chất lượng nhãn</td><td>F1 so với team-gold (13đ): ≤ 0,50 → 0đ, ≥ 0,85 → 13đ, giữa tính tỉ lệ. Lỗi chính trong mẫu ≤ 5% (9đ)</td><td>22</td></tr>
+  <tr><td>Slide present</td><td>Đủ 5 slide, số liệu cụ thể, ảnh đã làm mờ</td><td>10</td></tr>
+  <tr><td>Exit ticket + retro</td><td>3 câu exit ticket (7) + 3 câu retro (3)</td><td>10</td></tr>
+  <tr><th colspan="2">Tổng (chưa kể điểm cộng)</th><th>100</th></tr>
+</table>
+<div class="card" style="margin-top:12px;font-size:14px">
+  <b>Điểm cộng present (tối đa +10):</b> xung phong +4 (bốc thăm +1); trình bày tốt +4; hỏi hay hoặc trả lời hay cho nhóm khác +2.<br>
+  <b>Trừ:</b> −5 mỗi kết luận không số liệu (tối đa −10) · −5 sửa quy tắc không qua form · dùng data dự phòng → thu thập tối đa 3/10 · có clip quay khi đang lái → thu thập 0/10.<br>
+  Điểm chất lượng nhãn tính chung cả nhóm; coach có thể cộng/trừ điểm cá nhân nếu một thành viên không tham gia.
+</div>
+
+<!-- ============ 18 ============ -->
+<h2 id="s18">18. Lỗi hay gặp</h2>
+<table>
+  <tr><th>Hiện tượng</th><th>Nguyên nhân</th><th>Cách xử lý</th></tr>
+  <tr><td>Không đủ 10 video đạt</td><td>Quay dọc, tua nhanh, đêm quá tối; nhiều người quay cùng tuyến</td><td>Loại sớm; 1–2 người tìm video CC tối đa 7′; 10:05 còn ≥ 8 clip thì làm tiếp</td></tr>
+  <tr><td>Hết giờ Task 0</td><td>Không mang video sẵn; xem hết video dài</td><td>Ưu tiên video mang theo; xem contact sheet; lấy đoạn đầu tiên đạt, không tìm đoạn "đẹp nhất"</td></tr>
+  <tr><td>Clip không đủ 20 frame, sai thứ tự</td><td>Quên <code>-frames:v 20</code>; tên không có số 0 đứng trước</td><td>Dùng lệnh mẫu (có <code>%03d</code>); kiểm <code>ls | wc -l</code> trước khi tạo task</td></tr>
+  <tr><td>Không ghi được nguồn/giấy phép</td><td>Video trên mạng không rõ chủ; chưa hỏi người thân</td><td>Không đưa vào CVAT; thay trước 10:05. Sau 10:05 thì ghi QCD-25 → Hold</td></tr>
+  <tr><td>Chữ giờ, tốc độ, GPS che góc hình</td><td>Dashcam bật in thông tin</td><td>Ghi là vùng không gán; che GPS khi đưa ảnh ra ngoài</td></tr>
+  <tr><td>Pre-label gần như không dùng được</td><td>Model học trên dữ liệu nước ngoài; xe máy che kín làn</td><td>Ghi đúng tỉ lệ xoá và bỏ sót (kết quả có giá trị, đưa vào slide); vẽ nhanh bằng keyframe + nội suy</td></tr>
+  <tr><td>Đồng thuận cao bất thường (F1 &gt; 0,95)</td><td>Giữ nguyên pre-label; nhìn bài nhau; overlap quá dễ</td><td>Mỗi người ghi ≥ 2 chỗ đã sửa; ngồi tách nhau; kiểm lại overlap có khó không</td></tr>
+  <tr><td>Không kịp Round 1</td><td>Vẽ lại từ đầu; không dùng nội suy</td><td>Sửa ở keyframe; bớt clip riêng nếu trễ &gt; 5′</td></tr>
+  <tr><td>Màu đèn flicker nhiều</td><td>Gán từng frame riêng lẻ</td><td>Chỉ đổi thuộc tính tại frame đèn đổi màu thật</td></tr>
+  <tr><td>Vạch bị ID switch nhiều</td><td>Bị che hoặc đứt đoạn rồi mở track mới</td><td>Viết quy tắc nối track: bị che tối đa bao nhiêu frame thì giữ ID cũ</td></tr>
+  <tr><td>Form bị "Need info"</td><td>Chỉ ghi "chưa rõ", thiếu bằng chứng hoặc quy tắc đề xuất</td><td>Bổ sung clip + frame, viết quy tắc cụ thể, gửi lại</td></tr>
+  <tr><td>Muốn sửa guideline ngay khi gán</td><td>Bàn miệng cho nhanh</td><td>Vẫn gửi form; không qua form −5</td></tr>
+  <tr><td>Model không chạy được</td><td>Không GPU hoặc thiếu thư viện</td><td>Đổi sang model nhẹ chạy được trên CPU, hoặc gán tay clip thử; ghi rõ trong báo cáo</td></tr>
+  <tr><td>Kappa thấp nhưng F1 cao</td><td>Khung khớp nhưng thuộc tính khác</td><td>Tập trung form vào thuộc tính; thêm ví dụ vào guideline</td></tr>
+  <tr><td>Hết giờ khi present</td><td>Slide quá dài</td><td>Bỏ chi tiết kỹ thuật; giữ số liệu, quyết định, bài học</td></tr>
+</table>
+
+<!-- ============ 19 ============ -->
+<h2 id="s19">19. Tự viết code (thư mục <code>code/</code>)</h2>
+<div class="rule" style="margin-bottom:12px"><b>Lớp không cung cấp sẵn script.</b> Mỗi nhóm tự viết code bằng Python và ffmpeg, nộp kèm trong thư mục <code>code/</code>. Code ngắn, chạy được và cho ra đúng số liệu là đủ; không cần đóng gói.</div>
+<table>
+  <tr><th>Việc cần làm bằng code</th><th>Dùng ở</th><th>Gợi ý (đề)</th><th>File trong repo nhóm</th></tr>
+  <tr><td>Cắt frame và tạo contact sheet</td><td>T0</td><td>Đọc sources.csv (<code>csv</code>), gọi lệnh ffmpeg mẫu cho từng dòng (<code>subprocess</code>). Contact sheet: lưới 5 × 4 bằng Pillow hoặc bộ lọc <code>tile=5x4</code> của ffmpeg</td><td><code>make_clips.py</code>, <code>import_frames.py</code></td></tr>
+  <tr><td>Kiểm quy cách dữ liệu</td><td>T0, T6</td><td>Đủ 20 frame mỗi clip, rộng 1280 px, tên và thứ tự file, frame trùng (so mã băm), sources.csv không thiếu cột nguồn và giấy phép (QCD-25, QCD-27)</td><td><code>check_dataset.py</code></td></tr>
+  <tr><td>Đọc file CVAT for video 1.1</td><td>T2, 4, 6</td><td>Mỗi <code>&lt;track&gt;</code> là một vật (id, label); bên trong là <code>&lt;box&gt;/&lt;polyline&gt;/&lt;polygon&gt;</code> theo frame, kèm <code>&lt;attribute&gt;</code>. Đọc bằng <code>xml.etree.ElementTree</code>; bỏ qua shape có <code>outside="1"</code></td><td><code>lab20/cvat_io.py</code></td></tr>
+  <tr><td>Đếm giữ / sửa / xoá / bỏ sót</td><td>T2</td><td>So pre-label với file đã sửa theo track: còn nguyên → giữ; đổi hình hoặc thuộc tính → sửa; mất → xoá; track mới → bỏ sót</td><td><code>prelabel_acceptance.py</code></td></tr>
+  <tr><td>Đo đồng thuận</td><td>T4, T6</td><td>IoU hai khung; ghép cặp IoU ≥ 0,5 (tham lam từ cao xuống); F1; Cohen's kappa trên cặp đã ghép; đếm ID switch và flicker theo định nghĩa Task 4</td><td><code>iaa_video.py</code>, <code>lab20/metrics.py</code></td></tr>
+  <tr><td>Kiểm lỗi track và so với team-gold</td><td>T3, T6</td><td>Thuộc tính nhảy qua lại (QCV-22), hình nhảy &gt; 10 px giữa hai frame liền nhau (QCV-23); so từng người với team-gold bằng chính code đo đồng thuận</td><td><code>check_tracks.py</code>, <code>gold_compare.py</code>, <code>decide.py</code></td></tr>
+</table>
+<div class="note" style="margin-top:12px"><b>Lưu ý (đề):</b> được dùng trợ lý AI để viết code, nhưng nhóm phải <b>giải thích được code tính số liệu thế nào</b> khi coach hỏi (xem <code>docs/giai_thich_code.md</code>). Kiểm code bằng một <b>ví dụ tính tay nhỏ</b> (ví dụ câu F1 và câu flicker ở exit ticket) trước khi chạy trên dữ liệu thật: <code>python3 code/hand_check.py</code>. Nếu code đo đồng thuận chưa chạy kịp, tính tay trên 10 frame (Task 4) và ghi rõ trong báo cáo.</div>
+
+<!-- ============ 20 ============ -->
+<h2 id="s20">20. Thuật ngữ</h2>
+<table>
+  <tr><th>Thuật ngữ</th><th>Nghĩa</th></tr>
+  <tr><td>frame, clip</td><td>Frame là một ảnh cắt từ video; clip là 20 frame liền nhau từ đoạn 4 s</td></tr>
+  <tr><td>track</td><td>Một vật được theo dõi qua nhiều frame, giữ cùng một ID</td></tr>
+  <tr><td>keyframe, nội suy</td><td>Chỉ vẽ ở vài frame; CVAT tự tính vị trí ở các frame giữa</td></tr>
+  <tr><td>pre-label</td><td>Nhãn máy gán sẵn để người kiểm và sửa</td></tr>
+  <tr><td>overlap clip</td><td>Clip mọi người gán nhãn cùng gán, mỗi người một bản, để so sánh</td></tr>
+  <tr><td>team-gold</td><td>Bản nhãn chuẩn của nhóm cho overlap clip, chốt sau khi thống nhất</td></tr>
+  <tr><td>đồng thuận (IAA)</td><td>Mức giống nhau giữa nhãn của các người gán (inter-annotator agreement)</td></tr>
+  <tr><td>ID switch</td><td>Cùng một vật bị đổi sang ID khác giữa chừng</td></tr>
+  <tr><td>flicker</td><td>Thuộc tính nhảy qua lại giữa các frame liền nhau dù thực tế không đổi</td></tr>
+  <tr><td>edge case</td><td>Ca khó mà quy tắc hiện tại chưa nói rõ</td></tr>
+  <tr><td>contact sheet</td><td>Ảnh ghép các frame thu nhỏ để xem nhanh cả clip</td></tr>
+  <tr><td>occluded</td><td>Vật còn trong cảnh nhưng bị xe hoặc người che một phần</td></tr>
+  <tr><td>Release / Hold / Rework</td><td>Bàn giao được / tạm giữ chờ bổ sung / phải làm lại</td></tr>
+</table>
+
+<!-- ============ 21 ============ -->
+<h2 id="s21">21. Chuẩn bị và cuối buổi</h2>
+<div class="card"><h3>Trước buổi</h3><ul style="padding-left:18px;margin:4px 0">
+  <li>Mỗi người mang <b>≥ 2 video</b> đúng yêu cầu (tự quay hoặc dashcam có đồng ý), hoặc ≥ 2 link Creative Commons. Video quay khi người quay đang lái bị loại.</li>
+  <li>Ghi sẵn nguồn từng video: ai quay, ngày, nơi quay, hoặc URL và giấy phép.</li>
+  <li>Cài <code>ffmpeg</code> (chạy thử <code>ffmpeg -version</code>); dùng video trên mạng thì cài thêm <code>yt-dlp</code>.</li>
+  <li>Đăng nhập được CVAT của lớp và Drive của nhóm.</li>
+  <li>Xem lại slide Day 11 (luật vạch, biển, đèn; Phiếu QC 1) và bài giảng Day 20.</li>
+  <li>Nhóm cần ≥ 1 người quen dòng lệnh để chạy ffmpeg.</li>
+</ul></div>
+<div class="card"><h3>Cuối buổi (12:50)</h3><ul style="padding-left:18px;margin:4px 0">
+  <li><b>Exit ticket</b> (từng người, 3 câu, 7 điểm, chấm tự động): tính F1 từ số nhãn khớp, đếm flicker trên một chuỗi frame, chọn nguồn video hợp lệ.</li>
+  <li><b>Retro</b> (3 câu, 3 điểm):
+    <ol style="padding-left:18px">
+      <li>Chỉ số nào làm nhóm bất ngờ nhất, vì sao?</li>
+      <li>Quy tắc nào trong guideline thay đổi nhiều nhất từ v0 sang v1?</li>
+      <li>Nếu thu thập lại dữ liệu, nhóm sẽ thay đổi gì (nguồn, loại cảnh, cách chọn overlap clip)?</li>
+    </ol></li>
+</ul></div>
+
+</div>
+<script>
+  const inputs = document.querySelectorAll('.names input');
+  function sync(){
+    inputs.forEach(inp=>{
+      const p = inp.dataset.p, v = inp.value.trim() || p;
+      document.querySelectorAll('[data-n="'+p+'"]').forEach(el=>el.textContent = v);
+    });
+  }
+  inputs.forEach(i=>i.addEventListener('input', sync));
+</script>
+</body>
+</html>

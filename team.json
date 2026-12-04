@@ -1,0 +1,16 @@
+{
+  "team": "teamA",
+  "repo": "K5-L2A-DAY20-2A202603140-RoadSVM-Video-Labeling",
+  "members": {
+    "A": "Người gán nhãn kiêm Data lead",
+    "B": "Người gán nhãn",
+    "C": "Người gán nhãn",
+    "D": "Reviewer",
+    "E": "Guideline owner"
+  },
+  "fps": 5,
+  "frames_per_clip": 20,
+  "frame_width": 1280,
+  "n_clips": 10,
+  "min_clips": 8
+}
