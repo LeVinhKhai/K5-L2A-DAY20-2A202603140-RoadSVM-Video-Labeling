@@ -1,6 +1,6 @@
 # Báo cáo pre-label c07 (candidate AI, chưa nghiệm thu)
 
-> Trạng thái: **HUMAN REVIEW REQUIRED**. Đây là candidate tự động. Chưa có bản fixed do chưa thể vào CVAT để người gán nhãn xem từng track. Không dùng số liệu này như kết quả chấp nhận pre-label hoặc nhãn đã được con người duyệt.
+> Status: **HUMAN REVIEW REQUIRED**. The original candidate is imported in CVAT task 29/job 29. Visual inspection indicates a likely crosswalk and a no-entry/mandatory sign pair missing from the candidate; confirm and correct these in CVAT at full resolution. No fixed/final XML or human sign-off exists.
 
 ## Thiết lập đã chạy
 
@@ -19,14 +19,14 @@
 
 ## Review chưa hoàn tất
 
-- Overlay nội bộ `.tmp_sheet/prelabel_c07_overlay.jpg` đã tạo để kiểm tra nhanh clip. Lane, drivable và đèn cần xem phóng lớn trên ảnh gốc; chưa xác nhận box sát vật thể, polygon đúng ranh giới, lifecycle của track, màu đèn, thuộc tính, hoặc biển/crosswalk bị bỏ sót.
+- Overlay: `.tmp_sheet/prelabel_c07_overlay.jpg`. Candidate imported to CVAT task 29/job 29. No human edits, fixed XML, or `prelabel_acceptance.py` results exist.
 - Ưu tiên người review: cả 14 lane, đặc biệt track ngắt/quay lại hoặc chỉ tồn tại một frame; polygon `drivable` ở mọi frame; 5 track đèn và các điểm bắt đầu/kết thúc giữa clip; tìm biển và crosswalk trên cả 20 frame.
 - Chưa tạo `teamA_c07_prelabel_fixed.xml`; chưa chạy `prelabel_acceptance.py`; chưa có số giữ/sửa/xóa/bỏ sót, tỷ lệ hoặc ID switch trước sửa đáng tin cậy. Chưa ghi nhận human-reviewed.
 
 ## Bước bàn giao
 
-1. Tạo/mở task CVAT `teamA_c07_prelabel` với 20 frame theo thứ tự Lexicographical.
-2. Import candidate; người review kiểm tra và sửa toàn bộ lớp, tự vẽ crosswalk khi bằng chứng rõ, ghi ít nhất ba miss thực tế nếu tìm thấy.
+1. CVAT task `teamA_c07_prelabel` (ID 29/job 29) already has 20 lexicographically sorted frames and the candidate. URL: http://localhost:8080/tasks/29/jobs/29.
+2. Review and correct all classes, confirm actual misses from the images, and add the crosswalk/signs only after frame-level validation.
 3. Export `cvat_export/teamA_c07_prelabel_fixed.xml`, chạy `code/prelabel_acceptance.py` với tên model thực tế ở trên, rồi cập nhật báo cáo bằng số liệu thật.
 
 Candidate hiện chưa đủ điều kiện bàn giao như pre-label đã được con người nghiệm thu.
