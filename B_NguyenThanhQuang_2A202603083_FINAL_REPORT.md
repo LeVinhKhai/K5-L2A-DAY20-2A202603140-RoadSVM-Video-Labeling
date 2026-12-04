@@ -12,10 +12,11 @@ Student: Nguyen Thanh Quang (2A202603083), teamA. Updated 2026-12-04.
 
 - CVAT 2.74.1, project ID 5. Tasks/jobs: c07 29/29, c02 30/30, c04 31/31, c05 32/32, c06 33/33. All are candidate annotations pending review.
 - c06: corrected drivable contour on all 20 frames; simple, positive-area, in-bounds polygons; imported and read back from task 33. Existing 10 other tracks preserved. Status: AI_FIXED_PENDING_REVIEW.
+- c02: two missed prohibitory signs (turn restriction and 40 km/h) added to task 30 as pending-review tracks; all 18 other tracks preserved and sign geometry/attributes verified by CVAT readback.
 - c07: two traffic-sign tracks added to a candidate. Automated comparison retains 20 source tracks and counts two additions; status PROVISIONAL, not accuracy or human acceptance.
 - c04: confirmed geometry defects in the live candidate: all 20 drivable polygons have out-of-frame coordinates and frame index 1 self-intersects. A correct replacement needs human confirmation of the ego-lane boundary.
 - c02 crosswalk is visible but partly occluded; c07 crosswalk is worn under night lighting. Both need Coach guidance for polygon extent.
-- Current checker queue: 272 warnings (QCV-21 54, QCV-22 4, QCV-23 122, QCV-24 92); 18 c04 drivable cases classified as confirmed geometry errors, 254 still need human review. See `reports/track_warning_audit.csv` and `reports/role_b_review_package.md`.
+- Current checker queue: 277 warnings (QCV-21 54, QCV-22 4, QCV-23 127, QCV-24 92); 18 c04 drivable cases classified as confirmed geometry errors, 5 c02 sign motion warnings are evidenced camera-motion false alarms, and 254 still need human review. See `reports/track_warning_audit.csv` and `reports/role_b_review_package.md`.
 
 ## Dataset and rubric blockers
 

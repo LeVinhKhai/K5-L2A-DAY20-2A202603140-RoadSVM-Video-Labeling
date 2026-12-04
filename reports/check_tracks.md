@@ -1,7 +1,7 @@
 # check_tracks (QCV-21…24) — gợi ý để Reviewer xem lại
 
-## teamA_c02_prelabel_candidate.xml
-18 track · 20 frame · 60 chỗ cần xem
+## teamA_c02_signs_pending_review.xml
+20 track · 20 frame · 65 chỗ cần xem
 
 | Mã | Mức | Track | Lớp | Frame | Ghi chú |
 |---|---|---|---|---|---|
@@ -62,6 +62,11 @@
 | QCV-24 | chính | 16 | traffic_light | 2 | track kết thúc giữa clip khi vật ở xa mép hình (vật còn trong cảnh?) |
 | QCV-21 | chính | 17 | traffic_light | 13 | track mất từ frame 13 đến 13 rồi xuất hiện lại (nếu bị che: giữ shape + occluded, nếu vật khác: tách track) |
 | QCV-24 | chính | 17 | traffic_light | 9 | track bắt đầu giữa clip khi vật ở xa mép hình (vật có sẵn từ trước? hay mới hết bị che?) |
+| QCV-23 | nhẹ | 18 | traffic_sign | 6 | nhảy 11px so với chuyển động trung bình của track |
+| QCV-23 | nhẹ | 18 | traffic_sign | 7 | nhảy 10px so với chuyển động trung bình của track |
+| QCV-23 | nhẹ | 18 | traffic_sign | 8 | nhảy 25px so với chuyển động trung bình của track |
+| QCV-23 | nhẹ | 19 | traffic_sign | 18 | nhảy 11px so với chuyển động trung bình của track |
+| QCV-23 | nhẹ | 19 | traffic_sign | 19 | nhảy 13px so với chuyển động trung bình của track |
 | QCV-22 | chính | 1 | lane | 8 | flicker position: other->L2->other |
 | QCV-22 | chính | 1 | lane | 9 | flicker position: L2->other->L2 |
 | QCV-21 | chính | 3 | lane | 3 | track 3 nối tiếp track 2 ở cùng vị trí (đổi ID giữa chừng?) |

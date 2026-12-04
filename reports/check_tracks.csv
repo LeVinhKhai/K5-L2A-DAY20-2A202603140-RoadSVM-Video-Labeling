@@ -1,64 +1,69 @@
 file,code,severity,track,label,frame,note
-teamA_c02_prelabel_candidate,QCV-23,nhẹ,0,drivable,1,nhảy 21px so với chuyển động trung bình của track
-teamA_c02_prelabel_candidate,QCV-23,nhẹ,0,drivable,2,nhảy 40px so với chuyển động trung bình của track
-teamA_c02_prelabel_candidate,QCV-23,nhẹ,0,drivable,3,nhảy 142px so với chuyển động trung bình của track
-teamA_c02_prelabel_candidate,QCV-23,nhẹ,0,drivable,4,nhảy 72px so với chuyển động trung bình của track
-teamA_c02_prelabel_candidate,QCV-23,nhẹ,0,drivable,5,nhảy 275px so với chuyển động trung bình của track
-teamA_c02_prelabel_candidate,QCV-23,nhẹ,0,drivable,6,nhảy 348px so với chuyển động trung bình của track
-teamA_c02_prelabel_candidate,QCV-23,nhẹ,0,drivable,7,nhảy 73px so với chuyển động trung bình của track
-teamA_c02_prelabel_candidate,QCV-23,nhẹ,0,drivable,8,nhảy 70px so với chuyển động trung bình của track
-teamA_c02_prelabel_candidate,QCV-23,nhẹ,0,drivable,9,nhảy 101px so với chuyển động trung bình của track
-teamA_c02_prelabel_candidate,QCV-23,nhẹ,0,drivable,11,nhảy 60px so với chuyển động trung bình của track
-teamA_c02_prelabel_candidate,QCV-23,nhẹ,0,drivable,12,nhảy 74px so với chuyển động trung bình của track
-teamA_c02_prelabel_candidate,QCV-23,nhẹ,0,drivable,13,nhảy 40px so với chuyển động trung bình của track
-teamA_c02_prelabel_candidate,QCV-23,nhẹ,0,drivable,14,nhảy 143px so với chuyển động trung bình của track
-teamA_c02_prelabel_candidate,QCV-23,nhẹ,0,drivable,15,nhảy 57px so với chuyển động trung bình của track
-teamA_c02_prelabel_candidate,QCV-23,nhẹ,0,drivable,16,nhảy 78px so với chuyển động trung bình của track
-teamA_c02_prelabel_candidate,QCV-23,nhẹ,0,drivable,17,nhảy 78px so với chuyển động trung bình của track
-teamA_c02_prelabel_candidate,QCV-23,nhẹ,0,drivable,18,nhảy 180px so với chuyển động trung bình của track
-teamA_c02_prelabel_candidate,QCV-23,nhẹ,0,drivable,19,nhảy 20px so với chuyển động trung bình của track
-teamA_c02_prelabel_candidate,QCV-21,chính,1,lane,12,"track mất từ frame 12 đến 12 rồi xuất hiện lại (nếu bị che: giữ shape + occluded, nếu vật khác: tách track)"
-teamA_c02_prelabel_candidate,QCV-23,nhẹ,1,lane,4,nhảy 14px so với chuyển động trung bình của track
-teamA_c02_prelabel_candidate,QCV-23,nhẹ,1,lane,6,nhảy 18px so với chuyển động trung bình của track
-teamA_c02_prelabel_candidate,QCV-23,nhẹ,1,lane,7,nhảy 37px so với chuyển động trung bình của track
-teamA_c02_prelabel_candidate,QCV-23,nhẹ,1,lane,9,nhảy 45px so với chuyển động trung bình của track
-teamA_c02_prelabel_candidate,QCV-23,nhẹ,1,lane,14,nhảy 36px so với chuyển động trung bình của track
-teamA_c02_prelabel_candidate,QCV-24,chính,2,lane,2,track kết thúc giữa clip khi vật ở xa mép hình (vật còn trong cảnh?)
-teamA_c02_prelabel_candidate,QCV-21,chính,3,lane,8,"track mất từ frame 8 đến 8 rồi xuất hiện lại (nếu bị che: giữ shape + occluded, nếu vật khác: tách track)"
-teamA_c02_prelabel_candidate,QCV-24,chính,3,lane,12,track kết thúc giữa clip khi vật ở xa mép hình (vật còn trong cảnh?)
-teamA_c02_prelabel_candidate,QCV-23,nhẹ,3,lane,5,nhảy 11px so với chuyển động trung bình của track
-teamA_c02_prelabel_candidate,QCV-23,nhẹ,3,lane,7,nhảy 11px so với chuyển động trung bình của track
-teamA_c02_prelabel_candidate,QCV-23,nhẹ,3,lane,11,nhảy 21px so với chuyển động trung bình của track
-teamA_c02_prelabel_candidate,QCV-24,chính,4,lane,6,track bắt đầu giữa clip khi vật ở xa mép hình (vật có sẵn từ trước? hay mới hết bị che?)
-teamA_c02_prelabel_candidate,QCV-24,chính,4,lane,9,track kết thúc giữa clip khi vật ở xa mép hình (vật còn trong cảnh?)
-teamA_c02_prelabel_candidate,QCV-23,nhẹ,4,lane,7,nhảy 14px so với chuyển động trung bình của track
-teamA_c02_prelabel_candidate,QCV-23,nhẹ,4,lane,8,nhảy 21px so với chuyển động trung bình của track
-teamA_c02_prelabel_candidate,QCV-24,chính,5,lane,7,track chỉ có 1 frame
-teamA_c02_prelabel_candidate,QCV-24,chính,5,lane,7,track bắt đầu giữa clip khi vật ở xa mép hình (vật có sẵn từ trước? hay mới hết bị che?)
-teamA_c02_prelabel_candidate,QCV-24,chính,5,lane,7,track kết thúc giữa clip khi vật ở xa mép hình (vật còn trong cảnh?)
-teamA_c02_prelabel_candidate,QCV-21,chính,6,lane,9,"track mất từ frame 9 đến 9 rồi xuất hiện lại (nếu bị che: giữ shape + occluded, nếu vật khác: tách track)"
-teamA_c02_prelabel_candidate,QCV-24,chính,6,lane,8,track bắt đầu giữa clip khi vật ở xa mép hình (vật có sẵn từ trước? hay mới hết bị che?)
-teamA_c02_prelabel_candidate,QCV-24,chính,6,lane,10,track kết thúc giữa clip khi vật ở xa mép hình (vật còn trong cảnh?)
-teamA_c02_prelabel_candidate,QCV-21,chính,7,lane,9,"track mất từ frame 9 đến 9 rồi xuất hiện lại (nếu bị che: giữ shape + occluded, nếu vật khác: tách track)"
-teamA_c02_prelabel_candidate,QCV-24,chính,7,lane,8,track bắt đầu giữa clip khi vật ở xa mép hình (vật có sẵn từ trước? hay mới hết bị che?)
-teamA_c02_prelabel_candidate,QCV-24,chính,7,lane,10,track kết thúc giữa clip khi vật ở xa mép hình (vật còn trong cảnh?)
-teamA_c02_prelabel_candidate,QCV-24,chính,8,lane,15,track chỉ có 1 frame
-teamA_c02_prelabel_candidate,QCV-24,chính,8,lane,15,track bắt đầu giữa clip khi vật ở xa mép hình (vật có sẵn từ trước? hay mới hết bị che?)
-teamA_c02_prelabel_candidate,QCV-24,chính,8,lane,15,track kết thúc giữa clip khi vật ở xa mép hình (vật còn trong cảnh?)
-teamA_c02_prelabel_candidate,QCV-24,chính,9,traffic_light,7,track kết thúc giữa clip khi vật ở xa mép hình (vật còn trong cảnh?)
-teamA_c02_prelabel_candidate,QCV-24,chính,10,traffic_light,0,track chỉ có 1 frame
-teamA_c02_prelabel_candidate,QCV-24,chính,10,traffic_light,0,track kết thúc giữa clip khi vật ở xa mép hình (vật còn trong cảnh?)
-teamA_c02_prelabel_candidate,QCV-21,chính,11,traffic_light,3,"track mất từ frame 3 đến 6 rồi xuất hiện lại (nếu bị che: giữ shape + occluded, nếu vật khác: tách track)"
-teamA_c02_prelabel_candidate,QCV-24,chính,12,traffic_light,0,track chỉ có 1 frame
-teamA_c02_prelabel_candidate,QCV-21,chính,14,traffic_light,3,"track mất từ frame 3 đến 3 rồi xuất hiện lại (nếu bị che: giữ shape + occluded, nếu vật khác: tách track)"
-teamA_c02_prelabel_candidate,QCV-24,chính,14,traffic_light,7,track kết thúc giữa clip khi vật ở xa mép hình (vật còn trong cảnh?)
-teamA_c02_prelabel_candidate,QCV-21,chính,15,traffic_light,4,"track mất từ frame 4 đến 4 rồi xuất hiện lại (nếu bị che: giữ shape + occluded, nếu vật khác: tách track)"
-teamA_c02_prelabel_candidate,QCV-24,chính,16,traffic_light,2,track kết thúc giữa clip khi vật ở xa mép hình (vật còn trong cảnh?)
-teamA_c02_prelabel_candidate,QCV-21,chính,17,traffic_light,13,"track mất từ frame 13 đến 13 rồi xuất hiện lại (nếu bị che: giữ shape + occluded, nếu vật khác: tách track)"
-teamA_c02_prelabel_candidate,QCV-24,chính,17,traffic_light,9,track bắt đầu giữa clip khi vật ở xa mép hình (vật có sẵn từ trước? hay mới hết bị che?)
-teamA_c02_prelabel_candidate,QCV-22,chính,1,lane,8,flicker position: other->L2->other
-teamA_c02_prelabel_candidate,QCV-22,chính,1,lane,9,flicker position: L2->other->L2
-teamA_c02_prelabel_candidate,QCV-21,chính,3,lane,3,track 3 nối tiếp track 2 ở cùng vị trí (đổi ID giữa chừng?)
+teamA_c02_signs_pending_review,QCV-23,nhẹ,0,drivable,1,nhảy 21px so với chuyển động trung bình của track
+teamA_c02_signs_pending_review,QCV-23,nhẹ,0,drivable,2,nhảy 40px so với chuyển động trung bình của track
+teamA_c02_signs_pending_review,QCV-23,nhẹ,0,drivable,3,nhảy 142px so với chuyển động trung bình của track
+teamA_c02_signs_pending_review,QCV-23,nhẹ,0,drivable,4,nhảy 72px so với chuyển động trung bình của track
+teamA_c02_signs_pending_review,QCV-23,nhẹ,0,drivable,5,nhảy 275px so với chuyển động trung bình của track
+teamA_c02_signs_pending_review,QCV-23,nhẹ,0,drivable,6,nhảy 348px so với chuyển động trung bình của track
+teamA_c02_signs_pending_review,QCV-23,nhẹ,0,drivable,7,nhảy 73px so với chuyển động trung bình của track
+teamA_c02_signs_pending_review,QCV-23,nhẹ,0,drivable,8,nhảy 70px so với chuyển động trung bình của track
+teamA_c02_signs_pending_review,QCV-23,nhẹ,0,drivable,9,nhảy 101px so với chuyển động trung bình của track
+teamA_c02_signs_pending_review,QCV-23,nhẹ,0,drivable,11,nhảy 60px so với chuyển động trung bình của track
+teamA_c02_signs_pending_review,QCV-23,nhẹ,0,drivable,12,nhảy 74px so với chuyển động trung bình của track
+teamA_c02_signs_pending_review,QCV-23,nhẹ,0,drivable,13,nhảy 40px so với chuyển động trung bình của track
+teamA_c02_signs_pending_review,QCV-23,nhẹ,0,drivable,14,nhảy 143px so với chuyển động trung bình của track
+teamA_c02_signs_pending_review,QCV-23,nhẹ,0,drivable,15,nhảy 57px so với chuyển động trung bình của track
+teamA_c02_signs_pending_review,QCV-23,nhẹ,0,drivable,16,nhảy 78px so với chuyển động trung bình của track
+teamA_c02_signs_pending_review,QCV-23,nhẹ,0,drivable,17,nhảy 78px so với chuyển động trung bình của track
+teamA_c02_signs_pending_review,QCV-23,nhẹ,0,drivable,18,nhảy 180px so với chuyển động trung bình của track
+teamA_c02_signs_pending_review,QCV-23,nhẹ,0,drivable,19,nhảy 20px so với chuyển động trung bình của track
+teamA_c02_signs_pending_review,QCV-21,chính,1,lane,12,"track mất từ frame 12 đến 12 rồi xuất hiện lại (nếu bị che: giữ shape + occluded, nếu vật khác: tách track)"
+teamA_c02_signs_pending_review,QCV-23,nhẹ,1,lane,4,nhảy 14px so với chuyển động trung bình của track
+teamA_c02_signs_pending_review,QCV-23,nhẹ,1,lane,6,nhảy 18px so với chuyển động trung bình của track
+teamA_c02_signs_pending_review,QCV-23,nhẹ,1,lane,7,nhảy 37px so với chuyển động trung bình của track
+teamA_c02_signs_pending_review,QCV-23,nhẹ,1,lane,9,nhảy 45px so với chuyển động trung bình của track
+teamA_c02_signs_pending_review,QCV-23,nhẹ,1,lane,14,nhảy 36px so với chuyển động trung bình của track
+teamA_c02_signs_pending_review,QCV-24,chính,2,lane,2,track kết thúc giữa clip khi vật ở xa mép hình (vật còn trong cảnh?)
+teamA_c02_signs_pending_review,QCV-21,chính,3,lane,8,"track mất từ frame 8 đến 8 rồi xuất hiện lại (nếu bị che: giữ shape + occluded, nếu vật khác: tách track)"
+teamA_c02_signs_pending_review,QCV-24,chính,3,lane,12,track kết thúc giữa clip khi vật ở xa mép hình (vật còn trong cảnh?)
+teamA_c02_signs_pending_review,QCV-23,nhẹ,3,lane,5,nhảy 11px so với chuyển động trung bình của track
+teamA_c02_signs_pending_review,QCV-23,nhẹ,3,lane,7,nhảy 11px so với chuyển động trung bình của track
+teamA_c02_signs_pending_review,QCV-23,nhẹ,3,lane,11,nhảy 21px so với chuyển động trung bình của track
+teamA_c02_signs_pending_review,QCV-24,chính,4,lane,6,track bắt đầu giữa clip khi vật ở xa mép hình (vật có sẵn từ trước? hay mới hết bị che?)
+teamA_c02_signs_pending_review,QCV-24,chính,4,lane,9,track kết thúc giữa clip khi vật ở xa mép hình (vật còn trong cảnh?)
+teamA_c02_signs_pending_review,QCV-23,nhẹ,4,lane,7,nhảy 14px so với chuyển động trung bình của track
+teamA_c02_signs_pending_review,QCV-23,nhẹ,4,lane,8,nhảy 21px so với chuyển động trung bình của track
+teamA_c02_signs_pending_review,QCV-24,chính,5,lane,7,track chỉ có 1 frame
+teamA_c02_signs_pending_review,QCV-24,chính,5,lane,7,track bắt đầu giữa clip khi vật ở xa mép hình (vật có sẵn từ trước? hay mới hết bị che?)
+teamA_c02_signs_pending_review,QCV-24,chính,5,lane,7,track kết thúc giữa clip khi vật ở xa mép hình (vật còn trong cảnh?)
+teamA_c02_signs_pending_review,QCV-21,chính,6,lane,9,"track mất từ frame 9 đến 9 rồi xuất hiện lại (nếu bị che: giữ shape + occluded, nếu vật khác: tách track)"
+teamA_c02_signs_pending_review,QCV-24,chính,6,lane,8,track bắt đầu giữa clip khi vật ở xa mép hình (vật có sẵn từ trước? hay mới hết bị che?)
+teamA_c02_signs_pending_review,QCV-24,chính,6,lane,10,track kết thúc giữa clip khi vật ở xa mép hình (vật còn trong cảnh?)
+teamA_c02_signs_pending_review,QCV-21,chính,7,lane,9,"track mất từ frame 9 đến 9 rồi xuất hiện lại (nếu bị che: giữ shape + occluded, nếu vật khác: tách track)"
+teamA_c02_signs_pending_review,QCV-24,chính,7,lane,8,track bắt đầu giữa clip khi vật ở xa mép hình (vật có sẵn từ trước? hay mới hết bị che?)
+teamA_c02_signs_pending_review,QCV-24,chính,7,lane,10,track kết thúc giữa clip khi vật ở xa mép hình (vật còn trong cảnh?)
+teamA_c02_signs_pending_review,QCV-24,chính,8,lane,15,track chỉ có 1 frame
+teamA_c02_signs_pending_review,QCV-24,chính,8,lane,15,track bắt đầu giữa clip khi vật ở xa mép hình (vật có sẵn từ trước? hay mới hết bị che?)
+teamA_c02_signs_pending_review,QCV-24,chính,8,lane,15,track kết thúc giữa clip khi vật ở xa mép hình (vật còn trong cảnh?)
+teamA_c02_signs_pending_review,QCV-24,chính,9,traffic_light,7,track kết thúc giữa clip khi vật ở xa mép hình (vật còn trong cảnh?)
+teamA_c02_signs_pending_review,QCV-24,chính,10,traffic_light,0,track chỉ có 1 frame
+teamA_c02_signs_pending_review,QCV-24,chính,10,traffic_light,0,track kết thúc giữa clip khi vật ở xa mép hình (vật còn trong cảnh?)
+teamA_c02_signs_pending_review,QCV-21,chính,11,traffic_light,3,"track mất từ frame 3 đến 6 rồi xuất hiện lại (nếu bị che: giữ shape + occluded, nếu vật khác: tách track)"
+teamA_c02_signs_pending_review,QCV-24,chính,12,traffic_light,0,track chỉ có 1 frame
+teamA_c02_signs_pending_review,QCV-21,chính,14,traffic_light,3,"track mất từ frame 3 đến 3 rồi xuất hiện lại (nếu bị che: giữ shape + occluded, nếu vật khác: tách track)"
+teamA_c02_signs_pending_review,QCV-24,chính,14,traffic_light,7,track kết thúc giữa clip khi vật ở xa mép hình (vật còn trong cảnh?)
+teamA_c02_signs_pending_review,QCV-21,chính,15,traffic_light,4,"track mất từ frame 4 đến 4 rồi xuất hiện lại (nếu bị che: giữ shape + occluded, nếu vật khác: tách track)"
+teamA_c02_signs_pending_review,QCV-24,chính,16,traffic_light,2,track kết thúc giữa clip khi vật ở xa mép hình (vật còn trong cảnh?)
+teamA_c02_signs_pending_review,QCV-21,chính,17,traffic_light,13,"track mất từ frame 13 đến 13 rồi xuất hiện lại (nếu bị che: giữ shape + occluded, nếu vật khác: tách track)"
+teamA_c02_signs_pending_review,QCV-24,chính,17,traffic_light,9,track bắt đầu giữa clip khi vật ở xa mép hình (vật có sẵn từ trước? hay mới hết bị che?)
+teamA_c02_signs_pending_review,QCV-23,nhẹ,18,traffic_sign,6,nhảy 11px so với chuyển động trung bình của track
+teamA_c02_signs_pending_review,QCV-23,nhẹ,18,traffic_sign,7,nhảy 10px so với chuyển động trung bình của track
+teamA_c02_signs_pending_review,QCV-23,nhẹ,18,traffic_sign,8,nhảy 25px so với chuyển động trung bình của track
+teamA_c02_signs_pending_review,QCV-23,nhẹ,19,traffic_sign,18,nhảy 11px so với chuyển động trung bình của track
+teamA_c02_signs_pending_review,QCV-23,nhẹ,19,traffic_sign,19,nhảy 13px so với chuyển động trung bình của track
+teamA_c02_signs_pending_review,QCV-22,chính,1,lane,8,flicker position: other->L2->other
+teamA_c02_signs_pending_review,QCV-22,chính,1,lane,9,flicker position: L2->other->L2
+teamA_c02_signs_pending_review,QCV-21,chính,3,lane,3,track 3 nối tiếp track 2 ở cùng vị trí (đổi ID giữa chừng?)
 teamA_c04_prelabel_candidate,QCV-23,nhẹ,0,drivable,1,nhảy 98px so với chuyển động trung bình của track
 teamA_c04_prelabel_candidate,QCV-23,nhẹ,0,drivable,2,nhảy 79px so với chuyển động trung bình của track
 teamA_c04_prelabel_candidate,QCV-23,nhẹ,0,drivable,4,nhảy 83px so với chuyển động trung bình của track
