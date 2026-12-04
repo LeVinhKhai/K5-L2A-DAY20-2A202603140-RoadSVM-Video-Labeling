@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <annotations>
   <version>1.1</version>
   <meta>
@@ -8,13 +8,13 @@
       <size>20</size>
       <mode>annotation</mode>
       <overlap>0</overlap>
-      <bugtracker></bugtracker>
+      <bugtracker />
       <created>2026-12-04 07:51:18.842347+00:00</created>
       <updated>2026-12-04 09:02:19.708995+00:00</updated>
       <subset>default</subset>
       <start_frame>0</start_frame>
       <stop_frame>19</stop_frame>
-      <frame_filter></frame_filter>
+      <frame_filter />
       <segments>
         <segment>
           <id>41</id>
@@ -27,7 +27,7 @@
         <username>levinhkhai</username>
         <email>levinhkhai17092005@gmail.com</email>
       </owner>
-      <assignee></assignee>
+      <assignee />
       <labels>
         <label>
           <name>lane</name>
@@ -228,87 +228,87 @@ back</values>
     <box frame="0" keyframe="1" outside="0" occluded="0" xtl="626.92" ytl="478.40" xbr="640.69" ybr="490.55" z_order="0">
       <attribute name="color">off</attribute>
       <attribute name="type">vehicle</attribute>
-      <attribute name="facing">back</attribute>
+      <attribute name="facing">front</attribute>
     </box>
     <box frame="1" keyframe="0" outside="0" occluded="0" xtl="627.44" ytl="471.23" xbr="641.21" ybr="483.38" z_order="0">
       <attribute name="color">off</attribute>
       <attribute name="type">vehicle</attribute>
-      <attribute name="facing">back</attribute>
+      <attribute name="facing">front</attribute>
     </box>
     <box frame="2" keyframe="1" outside="0" occluded="0" xtl="627.97" ytl="464.05" xbr="641.74" ybr="476.20" z_order="0">
       <attribute name="color">off</attribute>
       <attribute name="type">vehicle</attribute>
-      <attribute name="facing">back</attribute>
+      <attribute name="facing">front</attribute>
     </box>
     <box frame="3" keyframe="0" outside="0" occluded="0" xtl="628.49" ytl="452.85" xbr="642.26" ybr="465.00" z_order="0">
       <attribute name="color">off</attribute>
       <attribute name="type">vehicle</attribute>
-      <attribute name="facing">back</attribute>
+      <attribute name="facing">front</attribute>
     </box>
     <box frame="4" keyframe="1" outside="0" occluded="0" xtl="629.02" ytl="441.65" xbr="642.79" ybr="453.80" z_order="0">
       <attribute name="color">off</attribute>
       <attribute name="type">vehicle</attribute>
-      <attribute name="facing">back</attribute>
+      <attribute name="facing">front</attribute>
     </box>
     <box frame="5" keyframe="0" outside="0" occluded="0" xtl="627.79" ytl="425.73" xbr="643.29" ybr="439.65" z_order="0">
       <attribute name="color">off</attribute>
       <attribute name="type">vehicle</attribute>
-      <attribute name="facing">back</attribute>
+      <attribute name="facing">front</attribute>
     </box>
     <box frame="6" keyframe="1" outside="0" occluded="0" xtl="626.57" ytl="409.80" xbr="643.80" ybr="425.50" z_order="0">
       <attribute name="color">off</attribute>
       <attribute name="type">vehicle</attribute>
-      <attribute name="facing">back</attribute>
+      <attribute name="facing">front</attribute>
     </box>
     <box frame="7" keyframe="0" outside="0" occluded="0" xtl="625.52" ytl="389.32" xbr="643.60" ybr="407.45" z_order="0">
       <attribute name="color">off</attribute>
       <attribute name="type">vehicle</attribute>
-      <attribute name="facing">back</attribute>
+      <attribute name="facing">front</attribute>
     </box>
     <box frame="8" keyframe="1" outside="0" occluded="0" xtl="624.46" ytl="368.85" xbr="643.40" ybr="389.40" z_order="0">
       <attribute name="color">off</attribute>
       <attribute name="type">vehicle</attribute>
-      <attribute name="facing">back</attribute>
+      <attribute name="facing">front</attribute>
     </box>
     <box frame="9" keyframe="0" outside="0" occluded="0" xtl="621.49" ytl="340.15" xbr="641.85" ybr="365.05" z_order="0">
       <attribute name="color">off</attribute>
       <attribute name="type">vehicle</attribute>
-      <attribute name="facing">back</attribute>
+      <attribute name="facing">front</attribute>
     </box>
     <box frame="10" keyframe="1" outside="0" occluded="0" xtl="618.51" ytl="311.44" xbr="640.30" ybr="340.70" z_order="0">
       <attribute name="color">off</attribute>
       <attribute name="type">vehicle</attribute>
-      <attribute name="facing">back</attribute>
+      <attribute name="facing">front</attribute>
     </box>
     <box frame="11" keyframe="0" outside="0" occluded="0" xtl="613.46" ytl="272.66" xbr="639.75" ybr="305.85" z_order="0">
       <attribute name="color">off</attribute>
       <attribute name="type">vehicle</attribute>
-      <attribute name="facing">back</attribute>
+      <attribute name="facing">front</attribute>
     </box>
     <box frame="12" keyframe="1" outside="0" occluded="0" xtl="608.40" ytl="233.87" xbr="639.20" ybr="271.00" z_order="0">
       <attribute name="color">off</attribute>
       <attribute name="type">vehicle</attribute>
-      <attribute name="facing">back</attribute>
+      <attribute name="facing">front</attribute>
     </box>
     <box frame="13" keyframe="0" outside="0" occluded="0" xtl="603.07" ytl="177.69" xbr="636.47" ybr="220.56" z_order="0">
       <attribute name="color">off</attribute>
       <attribute name="type">vehicle</attribute>
-      <attribute name="facing">back</attribute>
+      <attribute name="facing">front</attribute>
     </box>
     <box frame="14" keyframe="1" outside="0" occluded="0" xtl="597.73" ytl="121.51" xbr="633.74" ybr="170.12" z_order="0">
       <attribute name="color">off</attribute>
       <attribute name="type">vehicle</attribute>
-      <attribute name="facing">back</attribute>
+      <attribute name="facing">front</attribute>
     </box>
     <box frame="15" keyframe="0" outside="0" occluded="0" xtl="597.73" ytl="121.51" xbr="633.74" ybr="170.12" z_order="0">
       <attribute name="color">off</attribute>
       <attribute name="type">vehicle</attribute>
-      <attribute name="facing">back</attribute>
+      <attribute name="facing">front</attribute>
     </box>
     <box frame="16" keyframe="1" outside="1" occluded="0" xtl="597.73" ytl="121.51" xbr="633.74" ybr="170.12" z_order="0">
       <attribute name="color">off</attribute>
       <attribute name="type">vehicle</attribute>
-      <attribute name="facing">back</attribute>
+      <attribute name="facing">front</attribute>
     </box>
   </track>
   <track id="2" label="traffic_light" source="manual">

@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <annotations>
   <version>1.1</version>
   <meta>
@@ -8,13 +8,13 @@
       <size>20</size>
       <mode>annotation</mode>
       <overlap>0</overlap>
-      <bugtracker></bugtracker>
+      <bugtracker />
       <created>2026-12-04 05:18:35.465108+00:00</created>
       <updated>2026-12-04 09:46:06.171056+00:00</updated>
       <subset>default</subset>
       <start_frame>0</start_frame>
       <stop_frame>19</stop_frame>
-      <frame_filter></frame_filter>
+      <frame_filter />
       <segments>
         <segment>
           <id>40</id>
@@ -27,7 +27,7 @@
         <username>levinhkhai</username>
         <email>levinhkhai17092005@gmail.com</email>
       </owner>
-      <assignee></assignee>
+      <assignee />
       <labels>
         <label>
           <name>lane</name>
@@ -769,7 +769,7 @@ back</values>
       <attribute name="type">vehicle</attribute>
       <attribute name="facing">front</attribute>
     </box>
-    <box frame="4" keyframe="1" outside="1" occluded="0" xtl="746.63" ytl="359.68" xbr="754.53" ybr="375.21" z_order="0">
+    <box frame="4" keyframe="1" outside="0" occluded="0" xtl="747.99" ytl="360.11" xbr="755.42" ybr="374.62" z_order="0">
       <attribute name="color">green</attribute>
       <attribute name="type">vehicle</attribute>
       <attribute name="facing">front</attribute>
@@ -1054,130 +1054,6 @@ back</values>
       <attribute name="facing">front</attribute>
     </box>
   </track>
-  <track id="10" label="drivable" source="manual">
-    <polygon frame="0" keyframe="1" outside="0" occluded="0" points="216.90,720.00;449.60,554.60;589.60,457.30;483.90,462.10;204.20,523.80;0.00,567.90;0.00,649.73;0.00,717.64" z_order="0">
-      <attribute name="area_type">alternative</attribute>
-    </polygon>
-    <polygon frame="1" keyframe="1" outside="0" occluded="0" points="157.40,720.00;446.65,554.10;589.60,457.30;486.03,461.45;204.20,523.80;0.00,567.90;0.00,649.73;0.00,717.64" z_order="0">
-      <attribute name="area_type">alternative</attribute>
-    </polygon>
-    <polygon frame="2" keyframe="1" outside="0" occluded="0" points="189.10,720.00;443.70,553.60;589.60,457.30;488.17,460.79;204.20,523.80;0.00,567.90;0.00,649.73;0.00,717.64" z_order="0">
-      <attribute name="area_type">alternative</attribute>
-    </polygon>
-    <polygon frame="3" keyframe="0" outside="0" occluded="0" points="191.24,720.00;444.15,553.68;589.60,457.30;490.30,460.14;204.20,523.80;0.00,567.90;0.00,649.73;0.00,717.64" z_order="0">
-      <attribute name="area_type">alternative</attribute>
-    </polygon>
-    <polygon frame="4" keyframe="0" outside="0" occluded="0" points="193.38,720.00;444.61,553.75;589.60,457.30;492.43,459.49;204.20,523.80;0.00,567.90;0.00,649.73;0.00,717.64" z_order="0">
-      <attribute name="area_type">alternative</attribute>
-    </polygon>
-    <polygon frame="5" keyframe="0" outside="0" occluded="0" points="195.52,720.00;445.06,553.83;589.60,457.30;494.57,458.83;204.20,523.80;0.00,567.90;0.00,649.73;0.00,717.64" z_order="0">
-      <attribute name="area_type">alternative</attribute>
-    </polygon>
-    <polygon frame="6" keyframe="0" outside="0" occluded="0" points="197.65,720.00;445.52,553.91;589.60,457.30;496.70,458.18;204.20,523.80;0.00,567.90;0.00,649.73;0.00,717.64" z_order="0">
-      <attribute name="area_type">alternative</attribute>
-    </polygon>
-    <polygon frame="7" keyframe="0" outside="0" occluded="0" points="199.79,720.00;445.97,553.98;589.60,457.30;498.83,457.53;204.20,523.80;0.00,567.90;0.00,649.73;0.00,717.64" z_order="0">
-      <attribute name="area_type">alternative</attribute>
-    </polygon>
-    <polygon frame="8" keyframe="0" outside="0" occluded="0" points="201.93,720.00;446.42,554.06;589.60,457.30;500.97,456.87;204.20,523.80;0.00,567.90;0.00,649.73;0.00,717.64" z_order="0">
-      <attribute name="area_type">alternative</attribute>
-    </polygon>
-    <polygon frame="9" keyframe="0" outside="0" occluded="0" points="204.07,720.00;446.88,554.14;589.60,457.30;503.10,456.22;204.20,523.80;0.00,567.90;0.00,649.73;0.00,717.64" z_order="0">
-      <attribute name="area_type">alternative</attribute>
-    </polygon>
-    <polygon frame="10" keyframe="0" outside="0" occluded="0" points="206.21,720.00;447.33,554.22;589.60,457.30;505.23,455.57;204.20,523.80;0.00,567.90;0.00,649.73;0.00,717.64" z_order="0">
-      <attribute name="area_type">alternative</attribute>
-    </polygon>
-    <polygon frame="11" keyframe="0" outside="0" occluded="0" points="208.35,720.00;447.78,554.29;589.60,457.30;507.37,454.91;204.20,523.80;0.00,567.90;0.00,649.73;0.00,717.64" z_order="0">
-      <attribute name="area_type">alternative</attribute>
-    </polygon>
-    <polygon frame="12" keyframe="0" outside="0" occluded="0" points="210.48,720.00;448.24,554.37;589.60,457.30;509.50,454.26;204.20,523.80;0.00,567.90;0.00,649.73;0.00,717.64" z_order="0">
-      <attribute name="area_type">alternative</attribute>
-    </polygon>
-    <polygon frame="13" keyframe="0" outside="0" occluded="0" points="212.62,720.00;448.69,554.45;589.60,457.30;511.63,453.61;204.20,523.80;0.00,567.90;0.00,649.73;0.00,717.64" z_order="0">
-      <attribute name="area_type">alternative</attribute>
-    </polygon>
-    <polygon frame="14" keyframe="0" outside="0" occluded="0" points="214.76,720.00;449.15,554.52;589.60,457.30;513.77,452.95;204.20,523.80;0.00,567.90;0.00,649.73;0.00,717.64" z_order="0">
-      <attribute name="area_type">alternative</attribute>
-    </polygon>
-    <polygon frame="15" keyframe="1" outside="0" occluded="0" points="216.90,720.00;449.60,554.60;589.60,457.30;515.90,452.30;204.20,523.80;0.00,567.90;0.00,649.73;0.00,717.64" z_order="0">
-      <attribute name="area_type">alternative</attribute>
-    </polygon>
-    <polygon frame="16" keyframe="0" outside="0" occluded="0" points="216.90,720.00;449.60,554.60;589.60,457.30;515.90,452.30;204.20,523.80;0.00,567.90;0.00,649.73;0.00,717.64" z_order="0">
-      <attribute name="area_type">alternative</attribute>
-    </polygon>
-    <polygon frame="17" keyframe="0" outside="0" occluded="0" points="216.90,720.00;449.60,554.60;589.60,457.30;515.90,452.30;204.20,523.80;0.00,567.90;0.00,649.73;0.00,717.64" z_order="0">
-      <attribute name="area_type">alternative</attribute>
-    </polygon>
-    <polygon frame="18" keyframe="0" outside="0" occluded="0" points="216.90,720.00;449.60,554.60;589.60,457.30;515.90,452.30;204.20,523.80;0.00,567.90;0.00,649.73;0.00,717.64" z_order="0">
-      <attribute name="area_type">alternative</attribute>
-    </polygon>
-    <polygon frame="19" keyframe="0" outside="0" occluded="0" points="216.90,720.00;449.60,554.60;589.60,457.30;515.90,452.30;204.20,523.80;0.00,567.90;0.00,649.73;0.00,717.64" z_order="0">
-      <attribute name="area_type">alternative</attribute>
-    </polygon>
-  </track>
-  <track id="11" label="drivable" source="manual">
-    <polygon frame="0" keyframe="1" outside="0" occluded="0" points="1280.00,718.50;1278.82,611.22;933.18,484.88;796.67,454.38;692.11,454.38;851.30,622.60;919.50,719.60;1073.61,720.00" z_order="0">
-      <attribute name="area_type">alternative</attribute>
-    </polygon>
-    <polygon frame="1" keyframe="0" outside="0" occluded="0" points="1280.00,718.50;1278.82,611.22;935.38,487.76;795.42,455.05;692.06,454.73;851.30,622.60;919.50,719.60;1073.61,720.00" z_order="0">
-      <attribute name="area_type">alternative</attribute>
-    </polygon>
-    <polygon frame="2" keyframe="0" outside="0" occluded="0" points="1280.00,718.50;1278.82,611.22;937.57,490.65;794.17,455.71;692.02,455.09;851.30,622.60;919.50,719.60;1073.61,720.00" z_order="0">
-      <attribute name="area_type">alternative</attribute>
-    </polygon>
-    <polygon frame="3" keyframe="0" outside="0" occluded="0" points="1280.00,718.50;1278.82,611.22;939.77,493.54;792.92,456.38;691.97,455.44;851.30,622.60;919.50,719.60;1073.61,720.00" z_order="0">
-      <attribute name="area_type">alternative</attribute>
-    </polygon>
-    <polygon frame="4" keyframe="0" outside="0" occluded="0" points="1280.00,718.50;1278.82,611.22;941.96,496.43;791.67,457.05;691.92,455.80;851.30,622.60;919.50,719.60;1073.61,720.00" z_order="0">
-      <attribute name="area_type">alternative</attribute>
-    </polygon>
-    <polygon frame="5" keyframe="0" outside="0" occluded="0" points="1280.00,718.50;1278.82,611.22;944.16,499.32;790.42,457.72;691.87,456.15;851.30,622.60;919.50,719.60;1073.61,720.00" z_order="0">
-      <attribute name="area_type">alternative</attribute>
-    </polygon>
-    <polygon frame="6" keyframe="0" outside="0" occluded="0" points="1280.00,718.50;1278.82,611.22;946.35,502.21;789.16,458.39;691.83,456.51;851.30,622.60;919.50,719.60;1073.61,720.00" z_order="0">
-      <attribute name="area_type">alternative</attribute>
-    </polygon>
-    <polygon frame="7" keyframe="0" outside="0" occluded="0" points="1280.00,718.50;1278.82,611.22;948.55,505.10;787.91,459.05;691.78,456.86;851.30,622.60;919.50,719.60;1073.61,720.00" z_order="0">
-      <attribute name="area_type">alternative</attribute>
-    </polygon>
-    <polygon frame="8" keyframe="0" outside="0" occluded="0" points="1280.00,718.50;1278.82,611.22;950.74,507.99;786.66,459.72;691.73,457.22;851.30,622.60;919.50,719.60;1073.61,720.00" z_order="0">
-      <attribute name="area_type">alternative</attribute>
-    </polygon>
-    <polygon frame="9" keyframe="0" outside="0" occluded="0" points="1280.00,718.50;1278.82,611.22;952.94,510.88;785.41,460.39;691.68,457.57;851.30,622.60;919.50,719.60;1073.61,720.00" z_order="0">
-      <attribute name="area_type">alternative</attribute>
-    </polygon>
-    <polygon frame="10" keyframe="0" outside="0" occluded="0" points="1280.00,718.50;1278.82,611.22;955.13,513.77;784.16,461.06;691.64,457.93;851.30,622.60;919.50,719.60;1073.61,720.00" z_order="0">
-      <attribute name="area_type">alternative</attribute>
-    </polygon>
-    <polygon frame="11" keyframe="0" outside="0" occluded="0" points="1280.00,718.50;1278.82,611.22;957.33,516.66;782.91,461.73;691.59,458.28;851.30,622.60;919.50,719.60;1073.61,720.00" z_order="0">
-      <attribute name="area_type">alternative</attribute>
-    </polygon>
-    <polygon frame="12" keyframe="0" outside="0" occluded="0" points="1280.00,718.50;1278.82,611.22;959.52,519.55;781.65,462.40;691.54,458.64;851.30,622.60;919.50,719.60;1073.61,720.00" z_order="0">
-      <attribute name="area_type">alternative</attribute>
-    </polygon>
-    <polygon frame="13" keyframe="0" outside="0" occluded="0" points="1280.00,718.50;1278.82,611.22;961.72,522.44;780.40,463.06;691.49,458.99;851.30,622.60;919.50,719.60;1073.61,720.00" z_order="0">
-      <attribute name="area_type">alternative</attribute>
-    </polygon>
-    <polygon frame="14" keyframe="0" outside="0" occluded="0" points="1280.00,718.50;1278.82,611.22;963.91,525.33;779.15,463.73;691.45,459.35;851.30,622.60;919.50,719.60;1073.61,720.00" z_order="0">
-      <attribute name="area_type">alternative</attribute>
-    </polygon>
-    <polygon frame="15" keyframe="1" outside="0" occluded="0" points="1280.00,718.50;1278.82,611.22;966.11,528.22;777.90,464.40;691.40,459.70;851.30,622.60;919.50,719.60;1073.61,720.00" z_order="0">
-      <attribute name="area_type">alternative</attribute>
-    </polygon>
-    <polygon frame="16" keyframe="0" outside="0" occluded="0" points="1280.00,718.50;1278.82,611.22;968.30,531.11;792.20,475.10;694.70,467.85;851.30,622.60;919.50,719.60;1073.61,720.00" z_order="0">
-      <attribute name="area_type">alternative</attribute>
-    </polygon>
-    <polygon frame="17" keyframe="1" outside="0" occluded="0" points="1280.00,718.50;1278.82,611.22;970.50,534.00;806.50,485.80;698.00,476.00;851.30,622.60;919.50,719.60;1073.61,720.00" z_order="0">
-      <attribute name="area_type">alternative</attribute>
-    </polygon>
-    <polygon frame="18" keyframe="0" outside="0" occluded="0" points="1280.00,718.50;1278.82,611.22;970.50,534.00;793.75,477.95;695.05,470.10;851.30,622.60;919.50,719.60;1073.61,720.00" z_order="0">
-      <attribute name="area_type">alternative</attribute>
-    </polygon>
-    <polygon frame="19" keyframe="1" outside="0" occluded="0" points="1280.00,718.50;1278.82,611.22;970.50,534.00;781.00,470.10;692.10,464.20;851.30,622.60;919.50,719.60;1073.61,720.00" z_order="0">
-      <attribute name="area_type">alternative</attribute>
-    </polygon>
-  </track>
   <track id="12" label="traffic_sign" source="manual">
     <box frame="0" keyframe="1" outside="0" occluded="0" xtl="215.49" ytl="282.45" xbr="261.90" ybr="326.97" z_order="0">
       <attribute name="facing">front</attribute>
@@ -1408,21 +1284,21 @@ back</values>
     </polygon>
     <polygon frame="8" keyframe="1" outside="0" occluded="0" points="80.40,554.10;1014.40,568.00;1280.00,574.90;1278.00,510.20;296.90,505.70" z_order="0">
     </polygon>
-    <polygon frame="9" keyframe="0" outside="0" occluded="0" points="40.20,569.50;1018.25,583.40;1279.25,589.55;1275.70,534.10;247.60,514.15" z_order="0">
+    <polygon frame="9" keyframe="0" outside="0" occluded="1" points="40.20,569.50;1018.25,583.40;1279.25,589.55;1275.70,534.10;247.60,514.15" z_order="0">
     </polygon>
-    <polygon frame="10" keyframe="1" outside="0" occluded="0" points="0.00,584.90;1022.10,598.80;1278.50,604.20;1273.40,558.00;198.30,522.60" z_order="0">
+    <polygon frame="10" keyframe="1" outside="0" occluded="1" points="0.00,584.90;1022.10,598.80;1278.50,604.20;1273.40,558.00;198.30,522.60" z_order="0">
     </polygon>
-    <polygon frame="11" keyframe="0" outside="0" occluded="0" points="0.00,610.30;1028.25,620.35;1279.25,627.30;1279.05,584.95;1276.50,561.85;197.35,530.35;0.00,583.84;0.35,599.25" z_order="0">
+    <polygon frame="11" keyframe="0" outside="0" occluded="1" points="0.00,610.30;1028.25,620.35;1279.25,627.30;1279.05,584.95;1276.50,561.85;197.35,530.35;0.00,583.84;0.35,599.25" z_order="0">
     </polygon>
-    <polygon frame="12" keyframe="1" outside="0" occluded="0" points="0.00,635.70;1034.40,641.90;1280.00,650.40;1279.60,565.70;196.40,538.10;0.00,582.78;0.71,613.60" z_order="0">
+    <polygon frame="12" keyframe="1" outside="0" occluded="1" points="0.00,635.70;1034.40,641.90;1280.00,650.40;1279.60,565.70;196.40,538.10;0.00,582.78;0.71,613.60" z_order="0">
     </polygon>
-    <polygon frame="13" keyframe="0" outside="0" occluded="0" points="0.00,677.85;1045.20,680.95;1280.00,685.05;1279.80,578.05;107.80,555.05;0.00,582.78;0.35,598.19;0.35,666.80" z_order="0">
+    <polygon frame="13" keyframe="0" outside="0" occluded="1" points="0.00,677.85;1045.20,680.95;1280.00,685.05;1279.80,578.05;107.80,555.05;0.00,582.78;0.35,598.19;0.35,666.80" z_order="0">
     </polygon>
-    <polygon frame="14" keyframe="1" outside="0" occluded="0" points="0.00,720.00;1056.00,720.00;1280.00,719.70;1280.00,590.40;19.20,572.00;0.00,582.78;0.71,613.60" z_order="0">
+    <polygon frame="14" keyframe="1" outside="0" occluded="1" points="0.00,720.00;1056.00,720.00;1280.00,719.70;1280.00,590.40;19.20,572.00;0.00,582.78;0.71,613.60" z_order="0">
     </polygon>
-    <polygon frame="15" keyframe="0" outside="0" occluded="0" points="0.00,720.00;1056.00,720.00;1280.00,719.70;1280.00,617.35;107.00,602.05;38.85,596.65;0.35,598.19;0.71,613.60" z_order="0">
+    <polygon frame="15" keyframe="0" outside="0" occluded="1" points="0.00,720.00;1056.00,720.00;1280.00,719.70;1280.00,617.35;107.00,602.05;38.85,596.65;0.35,598.19;0.71,613.60" z_order="0">
     </polygon>
-    <polygon frame="16" keyframe="1" outside="0" occluded="0" points="0.00,720.00;1056.00,720.00;1280.00,719.70;1280.00,644.30;194.80,632.10;58.50,621.30;0.71,613.60" z_order="0">
+    <polygon frame="16" keyframe="1" outside="0" occluded="1" points="0.00,720.00;1056.00,720.00;1280.00,719.70;1280.00,644.30;194.80,632.10;58.50,621.30;0.71,613.60" z_order="0">
     </polygon>
     <polygon frame="17" keyframe="1" outside="0" occluded="0" points="0.00,720.00;1056.00,720.00;1280.00,719.70;1278.50,689.00;202.50,675.20;70.80,675.20;0.00,658.30" z_order="0">
     </polygon>
