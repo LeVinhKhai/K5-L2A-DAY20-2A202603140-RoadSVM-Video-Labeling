@@ -92,8 +92,8 @@ def make(variant, seed):
 
 def run(root, args):
     r = subprocess.run([sys.executable, str(root / "code" / args[0]), *args[1:]],
-                       capture_output=True, text=True, cwd=root)
-    return r.returncode, r.stdout + r.stderr
+                       capture_output=True, text=True, encoding="utf-8", errors="replace", cwd=root)
+    return r.returncode, (r.stdout or "") + (r.stderr or "")
 
 
 def main():
@@ -174,12 +174,12 @@ def main():
         w = csv.writer(f)
         w.writerow(["sample_id", "clip", "frame", "track_id", "label", "error_code", "severity", "note", "checked_by"])
         for i in range(60):
-            code_, sev = ("", "ok")
+            code_, sev = ("OK", "ok")
             if i in (3, 9):
                 code_, sev = "QCV-22", "chính"
             if i == 20:
                 code_, sev = "QCV-23", "nhẹ"
-            w.writerow([i + 1, "c05", i % 20, i, "lane", code_, sev, "", "R"])
+            w.writerow([i + 1, "c05", i % 20, i, "lane", code_, sev, "Reviewed against synthetic fixture", "Reviewer R"])
     with open(rep / "cr_forms.csv", "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f)
         w.writerow(["cr_id", "team", "proposer", "evidence", "current_rule", "problem", "proposed_rule", "impact", "status", "coach_note"])
@@ -194,7 +194,7 @@ def main():
     step("decide: còn form Need info -> Hold", "Quyết định: Hold" in out, out)
 
     code, out = run(root, ["report.py"])
-    step("report: bảng tổng hợp + quyết định ra terminal", code == 0 and "QUYẾT ĐỊNH: Hold" in out and "ĐẠT" in out, out)
+    step("report summary and decision", code == 0 and "QUY\u1ebeT \u0110\u1ecaNH: Hold" in out and "\u0110\u1ea0T" in out, out)
     code, out = run(root, ["hand_check.py"])
     step("hand_check: ví dụ tính tay khớp code", code == 0, out)
 

@@ -18,6 +18,7 @@ Kết quả: reports/prelabel_<clip>.md và cập nhật reports/prelabel_report
 from __future__ import annotations
 
 import argparse
+import hashlib
 import sys
 from collections import Counter, defaultdict
 from pathlib import Path
@@ -104,9 +105,15 @@ def main():
     n = len(pre_tracks)
     pct = lambda x: f"{100 * x / n:.0f}%" if n else "-"
     clip = Path(a.fixed).stem.split("_")[1] if "_" in Path(a.fixed).stem else Path(a.fixed).stem
+    pre_hash = hashlib.sha256(Path(a.pre).read_bytes()).hexdigest()
+    fixed_hash = hashlib.sha256(Path(a.fixed).read_bytes()).hexdigest()
     md = [f"# Đánh giá pre-label · clip {clip}", "",
+          "Acceptance status: PROVISIONAL", "",
+          "> So sánh tự động chỉ là kết quả provisional; không xác nhận human review hay nghiệm thu chính thức.", "",
           f"- Model: {a.model}",
           f"- File pre-label: `{Path(a.pre).name}` · file đã sửa: `{Path(a.fixed).name}`",
+          f"- SHA-256 pre-label: `{pre_hash}`",
+          f"- SHA-256 fixed: `{fixed_hash}`",
           f"- Số track pre-label xét: {n}" + (f" (10 track đầu)" if a.first == 10 else ""), "",
           "| Kết quả | Số track | Tỉ lệ |", "|---|---|---|",
           f"| Giữ (accept) | {tot['accept']} | {pct(tot['accept'])} |",
