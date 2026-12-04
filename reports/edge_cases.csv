@@ -1,1 +1,2 @@
 case_id,clip,frame,description,annotator_1,annotator_2,annotator_3,type_ABCD,cr_id,resolution
+B-T1-c02-f11,c02,11,"Crosswalk rõ nhưng bị phương tiện che một phần; cần chốt polygon theo phần nhìn thấy hay nối qua vùng khuất và dùng cờ occluded",,,,,,"B ghi nhận bằng chứng ảnh; chuyển Coach/D xác nhận, chưa suy ra quy tắc mới"
